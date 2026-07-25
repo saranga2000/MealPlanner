@@ -210,26 +210,38 @@ struct RecipeBrowserView: View {
             Image(systemName: "book.closed")
                 .font(.system(size: 60))
                 .foregroundColor(.secondary)
-            
-            Text("No recipes found")
-                .font(.title2)
-                .fontWeight(.semibold)
-            
-            Text("Search online or generate recipes from your inventory")
-                .font(.body)
-                .foregroundColor(.secondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 40)
-            
-            Button {
-                generateRecipesFromInventory()
-            } label: {
-                Label("Generate Recipes", systemImage: "sparkles")
-                    .font(.headline)
-                    .padding()
-                    .background(Color.accentColor)
-                    .foregroundColor(.white)
-                    .cornerRadius(12)
+
+            if let cuisine = selectedCuisine {
+                Text("No \(cuisine.rawValue) recipes yet")
+                    .font(.title2)
+                    .fontWeight(.semibold)
+
+                Text("Try selecting additional cuisines in Settings, or check back after an update.")
+                    .font(.body)
+                    .foregroundColor(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 40)
+            } else {
+                Text("No recipes found")
+                    .font(.title2)
+                    .fontWeight(.semibold)
+
+                Text("Search online or generate recipes from your inventory")
+                    .font(.body)
+                    .foregroundColor(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 40)
+
+                Button {
+                    generateRecipesFromInventory()
+                } label: {
+                    Label("Generate Recipes", systemImage: "sparkles")
+                        .font(.headline)
+                        .padding()
+                        .background(Color.accentColor)
+                        .foregroundColor(.white)
+                        .cornerRadius(12)
+                }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

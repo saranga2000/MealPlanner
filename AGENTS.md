@@ -141,7 +141,7 @@ MealPlanner/
 
 ## Current Module In Progress
 
-Module 0 complete. Module 1 (Stabilization and QA) is next. See ROADMAP.md.
+Modules 0 and 1 complete. Module 2 (Seed Data Expansion) is next. See ROADMAP.md.
 
 ## Known Bugs
 

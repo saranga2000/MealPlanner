@@ -54,3 +54,28 @@ Append-only log. Never edit past entries.
 **Summary:** Executed all 9 steps of Module 0 spec. Renamed AgentError→AppError (new file, 17+ call sites updated). Extracted CategoryInference.inferCategory() from InventoryManagerAgent (3 call sites). Extracted ShoppingListService with generateShoppingList() and inferAisle() from ShoppingListAgent. Fixed ShoppingListView data-casting bug (was silently failing: agent returned [ShoppingListItem] but view expected [String:Any] dict). Replaced MasterAgent with simplified AppState ObservableObject (8 view files updated). Added nutritional fields (caloriesPerServing, proteinGrams, carbsGrams, fatGrams) to Recipe model + RecipeSnapshot. Deleted all 5 Agent files, Agents/ directory, and SpoonacularService.swift. Updated pbxproj (hand-edited: added 4 file refs, removed 6 + group). Updated reset flag to v3_NutritionFields. Fixed 2 pre-existing test failures: MealPlanGeneratorService.generateRecipe() had no template fallback when allRecipes was empty (returned "No Recipes" placeholder), and ensureTemplates() never populated its template cache. Added template fallback with dietary filtering and pool padding via generatePlaceholderTemplates().
 
 **Blockers:** None. Module 0 complete. Next step: Module 1 (Stabilization and QA).
+
+---
+
+## Session 4 - 2026-07-25 (Opus 4.6)
+
+**Module:** Module 1 — Stabilization and QA
+**Files created:** MealPlannerTests/ShoppingListServiceTests.swift (4 test methods), MealPlannerTests/CategoryInferenceTests.swift (6 test methods)
+**Files modified:** Views/Recipes/RecipeBrowserView.swift (added cuisine-specific empty state message), project.pbxproj (added 2 test file refs)
+**Tests run:** 13 tests, 13 passed
+
+**Validation flows (all via code review):**
+- Flow 1 (Onboarding): PASS — ContentView checks @Query preferences.isEmpty, OnboardingView creates UserPreferences with modelContext.insert/save
+- Flow 2 (Inventory): PASS — InventoryView has +/edit/delete, AddIngredientModal creates InventoryItem
+- Flow 3 (Camera): PASS — CameraScanView handles simulator gracefully, no force-unwraps on camera optionals
+- Flow 4 (Recipe Browser): PASS — @Query fetches recipes, cuisine filter works, RecipeDetailView renders ingredients/instructions
+- Flow 5 (Meal Plan): PASS — HomeView shows meals from currentWeekStart, MealPlanGeneratorView calls generateMealPlan and saves
+- Flow 6 (Shopping List): PASS — ShoppingListView calls ShoppingListService.generateShoppingList directly (Module 0 fix verified), items inserted to context, grouped by aisle
+- Flow 7 (Export): PASS — ExportShoppingListSheet has Reminders/Clipboard/Share, UIPasteboard for clipboard
+- Flow 8 (Settings): PASS — SettingsView edits household size, servings, meal toggles with modelContext.save
+
+**Bug fixes:**
+- Bug 1: Added cuisine-specific empty state to RecipeBrowserView (shows "No [Cuisine] recipes yet" when filter returns zero)
+- Bug 2: Grep confirmed zero references to MasterAgent/AgentError/AgentProtocol/etc. in Swift files
+
+**Blockers:** None. Module 1 complete. Next step: Module 2 (Seed Data Expansion).

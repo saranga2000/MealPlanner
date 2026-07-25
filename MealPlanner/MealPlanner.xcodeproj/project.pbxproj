@@ -51,6 +51,8 @@
 		E91000B02D4A001300000100 /* MealPlanGeneratorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000AF2D4A001300000100 /* MealPlanGeneratorView.swift */; };
 		E91000C52D4A001400000120 /* DataResetter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000C42D4A001400000120 /* DataResetter.swift */; };
 		E9A000022D4A100000000000 /* MealPlanGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A000032D4A100000000000 /* MealPlanGeneratorTests.swift */; };
+		B10000022D4C000100000001 /* ShoppingListServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000012D4C000100000001 /* ShoppingListServiceTests.swift */; };
+		B10000042D4C000100000002 /* CategoryInferenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000032D4C000100000002 /* CategoryInferenceTests.swift */; };
 		A10000022D4B000100000001 /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012D4B000100000001 /* AppError.swift */; };
 		A10000042D4B000100000002 /* CategoryInference.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000032D4B000100000002 /* CategoryInference.swift */; };
 		A10000062D4B000100000003 /* ShoppingListService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000052D4B000100000003 /* ShoppingListService.swift */; };
@@ -104,6 +106,8 @@
 		E91000C42D4A001400000120 /* DataResetter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataResetter.swift; sourceTree = "<group>"; };
 		E9A000012D4A100000000000 /* MealPlannerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MealPlannerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E9A000032D4A100000000000 /* MealPlanGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPlanGeneratorTests.swift; sourceTree = "<group>"; };
+		B10000012D4C000100000001 /* ShoppingListServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListServiceTests.swift; sourceTree = "<group>"; };
+		B10000032D4C000100000002 /* CategoryInferenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryInferenceTests.swift; sourceTree = "<group>"; };
 		A10000012D4B000100000001 /* AppError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppError.swift; sourceTree = "<group>"; };
 		A10000032D4B000100000002 /* CategoryInference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryInference.swift; sourceTree = "<group>"; };
 		A10000052D4B000100000003 /* ShoppingListService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListService.swift; sourceTree = "<group>"; };
@@ -308,6 +312,8 @@
 			isa = PBXGroup;
 			children = (
 				E9A000032D4A100000000000 /* MealPlanGeneratorTests.swift */,
+				B10000012D4C000100000001 /* ShoppingListServiceTests.swift */,
+				B10000032D4C000100000002 /* CategoryInferenceTests.swift */,
 			);
 			path = MealPlannerTests;
 			sourceTree = "<group>";
@@ -457,6 +463,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				E9A000022D4A100000000000 /* MealPlanGeneratorTests.swift in Sources */,
+				B10000022D4C000100000001 /* ShoppingListServiceTests.swift in Sources */,
+				B10000042D4C000100000002 /* CategoryInferenceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
