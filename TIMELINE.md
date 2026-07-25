@@ -114,3 +114,31 @@ MealPlanGeneratorTests (4 new, 7 total):
 **Bug fix:** ShoppingListService.generateShoppingList did not skip empty ingredient names (produced ShoppingListItem with ingredientName ""). Added `guard !key.isEmpty else { continue }` after lowercasing.
 
 **Blockers:** None. Module 1 edge case testing complete. Next step: Module 2 (Seed Data Expansion).
+
+---
+
+## Session 6 - 2026-07-25 (Opus 4.6)
+
+**Module:** Module 1 (continued) — Integration tests
+**Files created:** MealPlannerTests/IntegrationTests.swift (6 test methods)
+**Files modified:** project.pbxproj (added IntegrationTests.swift file ref + build file), TIMELINE.md (this entry)
+**Tests run:** 33 tests, 33 passed
+
+**New tests added (6 integration tests using in-memory SwiftData):**
+
+IntegrationTests (6 new, uses `ModelContainer(isStoredInMemoryOnly: true)`):
+- testMealPlanToShoppingListFlow — creates 3 recipes + 2 inventory items, generates meal plan, bridges to MealPlan via `saveMealPlan()`, generates shopping list, verifies inventory exclusion
+- testDietaryFilteringEndToEnd — 5 recipes (3 veg, 2 non-veg), vegetarian preferences, verifies no meat ingredients in any generated meal
+- testCuisineFilteringEndToEnd — 15 recipes across 3 cuisines (Indian/Italian/Mexican), preferences set to Indian+Italian only, verifies no Mexican recipes appear
+- testInventoryAwarePlanningPrefersAvailableIngredients — 10 recipes (5 with inventory overlap, 5 without), verifies plan uses available ingredients (`isAvailable` flag set)
+- testShoppingListCombinesQuantitiesAcrossMultipleMeals — 3 meals all needing Onion (1+2+1), verifies single combined entry with amount 4
+- testFullFlowFromPreferencesToShoppingList — full end-to-end: vegetarian Indian+Italian preferences, 10 mixed recipes, inventory of rice/onion/tomatoes, verifies dietary+cuisine filtering on plan AND inventory exclusion+aisle assignment on shopping list
+
+**Test suite summary:**
+- IntegrationTests: 6 tests
+- MealPlanGeneratorTests: 7 tests
+- ShoppingListServiceTests: 10 tests
+- CategoryInferenceTests: 10 tests
+- **Total: 33 tests, 33 passed**
+
+**Blockers:** None. Module 1 integration testing complete. Next step: Module 2 (Seed Data Expansion).

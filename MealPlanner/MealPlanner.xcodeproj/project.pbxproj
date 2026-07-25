@@ -53,6 +53,7 @@
 		E9A000022D4A100000000000 /* MealPlanGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A000032D4A100000000000 /* MealPlanGeneratorTests.swift */; };
 		B10000022D4C000100000001 /* ShoppingListServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000012D4C000100000001 /* ShoppingListServiceTests.swift */; };
 		B10000042D4C000100000002 /* CategoryInferenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000032D4C000100000002 /* CategoryInferenceTests.swift */; };
+		B10000062D4C000100000003 /* IntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000052D4C000100000003 /* IntegrationTests.swift */; };
 		A10000022D4B000100000001 /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012D4B000100000001 /* AppError.swift */; };
 		A10000042D4B000100000002 /* CategoryInference.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000032D4B000100000002 /* CategoryInference.swift */; };
 		A10000062D4B000100000003 /* ShoppingListService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000052D4B000100000003 /* ShoppingListService.swift */; };
@@ -108,6 +109,7 @@
 		E9A000032D4A100000000000 /* MealPlanGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPlanGeneratorTests.swift; sourceTree = "<group>"; };
 		B10000012D4C000100000001 /* ShoppingListServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListServiceTests.swift; sourceTree = "<group>"; };
 		B10000032D4C000100000002 /* CategoryInferenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryInferenceTests.swift; sourceTree = "<group>"; };
+		B10000052D4C000100000003 /* IntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationTests.swift; sourceTree = "<group>"; };
 		A10000012D4B000100000001 /* AppError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppError.swift; sourceTree = "<group>"; };
 		A10000032D4B000100000002 /* CategoryInference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryInference.swift; sourceTree = "<group>"; };
 		A10000052D4B000100000003 /* ShoppingListService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListService.swift; sourceTree = "<group>"; };
@@ -314,6 +316,7 @@
 				E9A000032D4A100000000000 /* MealPlanGeneratorTests.swift */,
 				B10000012D4C000100000001 /* ShoppingListServiceTests.swift */,
 				B10000032D4C000100000002 /* CategoryInferenceTests.swift */,
+				B10000052D4C000100000003 /* IntegrationTests.swift */,
 			);
 			path = MealPlannerTests;
 			sourceTree = "<group>";
@@ -465,6 +468,7 @@
 				E9A000022D4A100000000000 /* MealPlanGeneratorTests.swift in Sources */,
 				B10000022D4C000100000001 /* ShoppingListServiceTests.swift in Sources */,
 				B10000042D4C000100000002 /* CategoryInferenceTests.swift in Sources */,
+				B10000062D4C000100000003 /* IntegrationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
