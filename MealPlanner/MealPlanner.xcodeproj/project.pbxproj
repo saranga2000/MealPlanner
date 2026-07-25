@@ -56,6 +56,7 @@
 		B10000062D4C000100000003 /* IntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000052D4C000100000003 /* IntegrationTests.swift */; };
 		A10000022D4B000100000001 /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012D4B000100000001 /* AppError.swift */; };
 		A10000042D4B000100000002 /* CategoryInference.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000032D4B000100000002 /* CategoryInference.swift */; };
+		C10000022D4D000100000001 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000012D4D000100000001 /* DesignSystem.swift */; };
 		A10000062D4B000100000003 /* ShoppingListService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000052D4B000100000003 /* ShoppingListService.swift */; };
 		A10000082D4B000100000004 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000072D4B000100000004 /* AppState.swift */; };
 /* End PBXBuildFile section */
@@ -114,6 +115,7 @@
 		A10000032D4B000100000002 /* CategoryInference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryInference.swift; sourceTree = "<group>"; };
 		A10000052D4B000100000003 /* ShoppingListService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListService.swift; sourceTree = "<group>"; };
 		A10000072D4B000100000004 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		C10000012D4D000100000001 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -298,6 +300,7 @@
 				E91000C42D4A001400000120 /* DataResetter.swift */,
 				A10000012D4B000100000001 /* AppError.swift */,
 				A10000032D4B000100000002 /* CategoryInference.swift */,
+				C10000012D4D000100000001 /* DesignSystem.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -458,6 +461,7 @@
 				A10000042D4B000100000002 /* CategoryInference.swift in Sources */,
 				A10000062D4B000100000003 /* ShoppingListService.swift in Sources */,
 				A10000082D4B000100000004 /* AppState.swift in Sources */,
+				C10000022D4D000100000001 /* DesignSystem.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
