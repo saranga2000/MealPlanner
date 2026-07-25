@@ -1,0 +1,754 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		E91000012D4A000100000001 /* MealPlannerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000002D4A000100000001 /* MealPlannerApp.swift */; };
+		E91000032D4A000100000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000022D4A000100000002 /* ContentView.swift */; };
+		E91000052D4A000200000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E91000042D4A000200000003 /* Assets.xcassets */; };
+		E91000072D4A000200000004 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E91000062D4A000200000004 /* Preview Assets.xcassets */; };
+		E91000102D4A000300000005 /* UserPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = E910000F2D4A000300000005 /* UserPreferences.swift */; };
+		E91000112D4A000300000006 /* InventoryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000102D4A000300000006 /* InventoryItem.swift */; };
+		E91000122D4A000300000007 /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000112D4A000300000007 /* Recipe.swift */; };
+		E91000132D4A000300000008 /* MealPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000122D4A000300000008 /* MealPlan.swift */; };
+		E91000142D4A000300000009 /* ShoppingListItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000132D4A000300000009 /* ShoppingListItem.swift */; };
+		E91000302D4A000500000020 /* VisionAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E910002F2D4A000500000020 /* VisionAPIService.swift */; };
+		E91000322D4A000500000022 /* LLMService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000312D4A000500000022 /* LLMService.swift */; };
+		E91000332D4A000500000023 /* RemindersService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000322D4A000500000023 /* RemindersService.swift */; };
+		E91000342D4A000500000024 /* BarcodeProductService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000332D4A000500000024 /* BarcodeProductService.swift */; };
+		E91000352D4A000500000025 /* CommonIngredientsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000342D4A000500000025 /* CommonIngredientsService.swift */; };
+		E91000362D4A000500000026 /* MealPlanGeneratorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000352D4A000500000026 /* MealPlanGeneratorService.swift */; };
+		E91000372D4A000500000027 /* ImageCacheService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000362D4A000500000027 /* ImageCacheService.swift */; };
+		E91000D62D4A001500000130 /* RecipePreloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000D52D4A001500000130 /* RecipePreloader.swift */; };
+		E91000D82D4A001600000140 /* ExternalRecipeSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000D72D4A001600000140 /* ExternalRecipeSeeder.swift */; };
+		E91000C32D4A001400000110 /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000C22D4A001400000110 /* CalendarService.swift */; };
+		E91000402D4A000600000030 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E910003F2D4A000600000030 /* HomeView.swift */; };
+		E91000412D4A000600000031 /* WeekSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000402D4A000600000031 /* WeekSelectorView.swift */; };
+		E91000422D4A000600000032 /* DayRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000412D4A000600000032 /* DayRowView.swift */; };
+		E91000432D4A000600000033 /* MealCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000422D4A000600000033 /* MealCardView.swift */; };
+		E91000502D4A000700000040 /* InventoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E910004F2D4A000700000040 /* InventoryView.swift */; };
+		E91000512D4A000700000041 /* IngredientChipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000502D4A000700000041 /* IngredientChipView.swift */; };
+		E91000522D4A000700000042 /* AddIngredientModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000512D4A000700000042 /* AddIngredientModal.swift */; };
+		E91000532D4A000700000043 /* CameraScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000522D4A000700000043 /* CameraScanView.swift */; };
+		E91000542D4A000700000044 /* CameraPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000532D4A000700000044 /* CameraPreviewView.swift */; };
+		E91000552D4A000700000045 /* BoundingBoxOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000542D4A000700000045 /* BoundingBoxOverlay.swift */; };
+		E91000562D4A000700000046 /* RecognizedItemChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000552D4A000700000046 /* RecognizedItemChip.swift */; };
+		E91000602D4A000800000050 /* RecipeBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E910005F2D4A000800000050 /* RecipeBrowserView.swift */; };
+		E91000612D4A000800000051 /* RecipeCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000602D4A000800000051 /* RecipeCardView.swift */; };
+		E91000622D4A000800000052 /* RecipeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000612D4A000800000052 /* RecipeDetailView.swift */; };
+		E91000702D4A000900000060 /* ShoppingListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E910006F2D4A000900000060 /* ShoppingListView.swift */; };
+		E91000712D4A000900000061 /* ShoppingItemRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000702D4A000900000061 /* ShoppingItemRow.swift */; };
+		E91000802D4A001000000070 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E910007F2D4A001000000070 /* SettingsView.swift */; };
+		E91000902D4A001100000080 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E910008F2D4A001100000080 /* OnboardingView.swift */; };
+		E91000912D4A001100000081 /* ChipSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000902D4A001100000081 /* ChipSelectionView.swift */; };
+		E91000A02D4A001200000090 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = E910009F2D4A001200000090 /* Constants.swift */; };
+		E91000A12D4A001200000091 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000A02D4A001200000091 /* Extensions.swift */; };
+		E91000A22D4A001200000092 /* CameraManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000A12D4A001200000092 /* CameraManager.swift */; };
+		E91000B02D4A001300000100 /* MealPlanGeneratorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000AF2D4A001300000100 /* MealPlanGeneratorView.swift */; };
+		E91000C52D4A001400000120 /* DataResetter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91000C42D4A001400000120 /* DataResetter.swift */; };
+		E9A000022D4A100000000000 /* MealPlanGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A000032D4A100000000000 /* MealPlanGeneratorTests.swift */; };
+		A10000022D4B000100000001 /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000012D4B000100000001 /* AppError.swift */; };
+		A10000042D4B000100000002 /* CategoryInference.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000032D4B000100000002 /* CategoryInference.swift */; };
+		A10000062D4B000100000003 /* ShoppingListService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000052D4B000100000003 /* ShoppingListService.swift */; };
+		A10000082D4B000100000004 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000072D4B000100000004 /* AppState.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		E90FFFFD2D4A000000000000 /* MealPlanner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MealPlanner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E91000002D4A000100000001 /* MealPlannerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPlannerApp.swift; sourceTree = "<group>"; };
+		E91000022D4A000100000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		E91000042D4A000200000003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E91000062D4A000200000004 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		E910000F2D4A000300000005 /* UserPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPreferences.swift; sourceTree = "<group>"; };
+		E91000102D4A000300000006 /* InventoryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryItem.swift; sourceTree = "<group>"; };
+		E91000112D4A000300000007 /* Recipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recipe.swift; sourceTree = "<group>"; };
+		E91000122D4A000300000008 /* MealPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPlan.swift; sourceTree = "<group>"; };
+		E91000132D4A000300000009 /* ShoppingListItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListItem.swift; sourceTree = "<group>"; };
+		E910002F2D4A000500000020 /* VisionAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionAPIService.swift; sourceTree = "<group>"; };
+		E91000312D4A000500000022 /* LLMService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMService.swift; sourceTree = "<group>"; };
+		E91000322D4A000500000023 /* RemindersService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemindersService.swift; sourceTree = "<group>"; };
+		E91000332D4A000500000024 /* BarcodeProductService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeProductService.swift; sourceTree = "<group>"; };
+		E91000342D4A000500000025 /* CommonIngredientsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonIngredientsService.swift; sourceTree = "<group>"; };
+		E91000352D4A000500000026 /* MealPlanGeneratorService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPlanGeneratorService.swift; sourceTree = "<group>"; };
+		E91000362D4A000500000027 /* ImageCacheService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCacheService.swift; sourceTree = "<group>"; };
+		E91000D52D4A001500000130 /* RecipePreloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipePreloader.swift; sourceTree = "<group>"; };
+		E91000D72D4A001600000140 /* ExternalRecipeSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalRecipeSeeder.swift; sourceTree = "<group>"; };
+		E91000C22D4A001400000110 /* CalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarService.swift; sourceTree = "<group>"; };
+		E910003F2D4A000600000030 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		E91000402D4A000600000031 /* WeekSelectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekSelectorView.swift; sourceTree = "<group>"; };
+		E91000412D4A000600000032 /* DayRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayRowView.swift; sourceTree = "<group>"; };
+		E91000422D4A000600000033 /* MealCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealCardView.swift; sourceTree = "<group>"; };
+		E910004F2D4A000700000040 /* InventoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryView.swift; sourceTree = "<group>"; };
+		E91000502D4A000700000041 /* IngredientChipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientChipView.swift; sourceTree = "<group>"; };
+		E91000512D4A000700000042 /* AddIngredientModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddIngredientModal.swift; sourceTree = "<group>"; };
+		E91000522D4A000700000043 /* CameraScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraScanView.swift; sourceTree = "<group>"; };
+		E91000532D4A000700000044 /* CameraPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreviewView.swift; sourceTree = "<group>"; };
+		E91000542D4A000700000045 /* BoundingBoxOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoundingBoxOverlay.swift; sourceTree = "<group>"; };
+		E91000552D4A000700000046 /* RecognizedItemChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecognizedItemChip.swift; sourceTree = "<group>"; };
+		E910005F2D4A000800000050 /* RecipeBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeBrowserView.swift; sourceTree = "<group>"; };
+		E91000602D4A000800000051 /* RecipeCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeCardView.swift; sourceTree = "<group>"; };
+		E91000612D4A000800000052 /* RecipeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeDetailView.swift; sourceTree = "<group>"; };
+		E910006F2D4A000900000060 /* ShoppingListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListView.swift; sourceTree = "<group>"; };
+		E91000702D4A000900000061 /* ShoppingItemRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingItemRow.swift; sourceTree = "<group>"; };
+		E910007F2D4A001000000070 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		E910008F2D4A001100000080 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		E91000902D4A001100000081 /* ChipSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChipSelectionView.swift; sourceTree = "<group>"; };
+		E910009F2D4A001200000090 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		E91000A02D4A001200000091 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		E91000A12D4A001200000092 /* CameraManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraManager.swift; sourceTree = "<group>"; };
+		E91000AF2D4A001300000100 /* MealPlanGeneratorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPlanGeneratorView.swift; sourceTree = "<group>"; };
+		E91000C42D4A001400000120 /* DataResetter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataResetter.swift; sourceTree = "<group>"; };
+		E9A000012D4A100000000000 /* MealPlannerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MealPlannerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E9A000032D4A100000000000 /* MealPlanGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPlanGeneratorTests.swift; sourceTree = "<group>"; };
+		A10000012D4B000100000001 /* AppError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppError.swift; sourceTree = "<group>"; };
+		A10000032D4B000100000002 /* CategoryInference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryInference.swift; sourceTree = "<group>"; };
+		A10000052D4B000100000003 /* ShoppingListService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingListService.swift; sourceTree = "<group>"; };
+		A10000072D4B000100000004 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E90FFFFA2D4A000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E9A000052D4A100000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E90FFFF42D49FFFF00000000 = {
+			isa = PBXGroup;
+			children = (
+				E90FFFFF2D4A000000000001 /* MealPlanner */,
+				E9A0000B2D4A100000000000 /* MealPlannerTests */,
+				E90FFFFE2D4A000000000000 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E90FFFFE2D4A000000000000 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E90FFFFD2D4A000000000000 /* MealPlanner.app */,
+				E9A000012D4A100000000000 /* MealPlannerTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E90FFFFF2D4A000000000001 /* MealPlanner */ = {
+			isa = PBXGroup;
+			children = (
+				E91000002D4A000100000001 /* MealPlannerApp.swift */,
+				E91000022D4A000100000002 /* ContentView.swift */,
+				E910000E2D4A000300000000 /* Models */,
+				E910002E2D4A000500000000 /* Services */,
+				E910003E2D4A000600000000 /* Views */,
+				E910009E2D4A001200000000 /* Utilities */,
+				E91000042D4A000200000003 /* Assets.xcassets */,
+				E91000082D4A000200000005 /* Preview Content */,
+			);
+			path = MealPlanner;
+			sourceTree = "<group>";
+		};
+		E91000082D4A000200000005 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				E91000062D4A000200000004 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		E910000E2D4A000300000000 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E910000F2D4A000300000005 /* UserPreferences.swift */,
+				E91000102D4A000300000006 /* InventoryItem.swift */,
+				E91000112D4A000300000007 /* Recipe.swift */,
+				E91000122D4A000300000008 /* MealPlan.swift */,
+				E91000132D4A000300000009 /* ShoppingListItem.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		E910002E2D4A000500000000 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				E910002F2D4A000500000020 /* VisionAPIService.swift */,
+				E91000312D4A000500000022 /* LLMService.swift */,
+				E91000322D4A000500000023 /* RemindersService.swift */,
+				E91000332D4A000500000024 /* BarcodeProductService.swift */,
+				E91000342D4A000500000025 /* CommonIngredientsService.swift */,
+				E91000352D4A000500000026 /* MealPlanGeneratorService.swift */,
+				E91000362D4A000500000027 /* ImageCacheService.swift */,
+				E91000D72D4A001600000140 /* ExternalRecipeSeeder.swift */,
+				E91000D52D4A001500000130 /* RecipePreloader.swift */,
+				E91000C22D4A001400000110 /* CalendarService.swift */,
+				A10000052D4B000100000003 /* ShoppingListService.swift */,
+				A10000072D4B000100000004 /* AppState.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		E910003D2D4A000600000001 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				E910003F2D4A000600000030 /* HomeView.swift */,
+				E91000402D4A000600000031 /* WeekSelectorView.swift */,
+				E91000412D4A000600000032 /* DayRowView.swift */,
+				E91000422D4A000600000033 /* MealCardView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		E910003E2D4A000600000000 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				E910003D2D4A000600000001 /* Home */,
+				E910004E2D4A000700000000 /* Inventory */,
+				E910005E2D4A000800000000 /* Recipes */,
+				E91000AE2D4A001300000099 /* MealPlan */,
+				E910006E2D4A000900000000 /* Shopping */,
+				E910007E2D4A001000000000 /* Settings */,
+				E910008E2D4A001100000000 /* Onboarding */,
+				E910009D2D4A001100000082 /* Components */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E910004E2D4A000700000000 /* Inventory */ = {
+			isa = PBXGroup;
+			children = (
+				E910004F2D4A000700000040 /* InventoryView.swift */,
+				E91000502D4A000700000041 /* IngredientChipView.swift */,
+				E91000512D4A000700000042 /* AddIngredientModal.swift */,
+				E91000522D4A000700000043 /* CameraScanView.swift */,
+				E91000532D4A000700000044 /* CameraPreviewView.swift */,
+				E91000542D4A000700000045 /* BoundingBoxOverlay.swift */,
+				E91000552D4A000700000046 /* RecognizedItemChip.swift */,
+			);
+			path = Inventory;
+			sourceTree = "<group>";
+		};
+		E910005E2D4A000800000000 /* Recipes */ = {
+			isa = PBXGroup;
+			children = (
+				E910005F2D4A000800000050 /* RecipeBrowserView.swift */,
+				E91000602D4A000800000051 /* RecipeCardView.swift */,
+				E91000612D4A000800000052 /* RecipeDetailView.swift */,
+			);
+			path = Recipes;
+			sourceTree = "<group>";
+		};
+		E910006E2D4A000900000000 /* Shopping */ = {
+			isa = PBXGroup;
+			children = (
+				E910006F2D4A000900000060 /* ShoppingListView.swift */,
+				E91000702D4A000900000061 /* ShoppingItemRow.swift */,
+			);
+			path = Shopping;
+			sourceTree = "<group>";
+		};
+		E910007E2D4A001000000000 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				E910007F2D4A001000000070 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		E910008E2D4A001100000000 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				E910008F2D4A001100000080 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		E910009D2D4A001100000082 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				E91000902D4A001100000081 /* ChipSelectionView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		E910009E2D4A001200000000 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				E910009F2D4A001200000090 /* Constants.swift */,
+				E91000A02D4A001200000091 /* Extensions.swift */,
+				E91000A12D4A001200000092 /* CameraManager.swift */,
+				E91000C42D4A001400000120 /* DataResetter.swift */,
+				A10000012D4B000100000001 /* AppError.swift */,
+				A10000032D4B000100000002 /* CategoryInference.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		E91000AE2D4A001300000099 /* MealPlan */ = {
+			isa = PBXGroup;
+			children = (
+				E91000AF2D4A001300000100 /* MealPlanGeneratorView.swift */,
+			);
+			path = MealPlan;
+			sourceTree = "<group>";
+		};
+		E9A0000B2D4A100000000000 /* MealPlannerTests */ = {
+			isa = PBXGroup;
+			children = (
+				E9A000032D4A100000000000 /* MealPlanGeneratorTests.swift */,
+			);
+			path = MealPlannerTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E90FFFFC2D4A000000000000 /* MealPlanner */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E910000B2D4A000200000006 /* Build configuration list for PBXNativeTarget "MealPlanner" */;
+			buildPhases = (
+				E90FFFF92D4A000000000000 /* Sources */,
+				E90FFFFA2D4A000000000000 /* Frameworks */,
+				E90FFFFB2D4A000000000000 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MealPlanner;
+			productName = MealPlanner;
+			productReference = E90FFFFD2D4A000000000000 /* MealPlanner.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E9A000002D4A100000000000 /* MealPlannerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E9A000062D4A100000000000 /* Build configuration list for PBXNativeTarget "MealPlannerTests" */;
+			buildPhases = (
+				E9A000042D4A100000000000 /* Sources */,
+				E9A000052D4A100000000000 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E9A0000A2D4A100000000000 /* PBXTargetDependency */,
+			);
+			name = MealPlannerTests;
+			productName = MealPlannerTests;
+			productReference = E9A000012D4A100000000000 /* MealPlannerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E90FFFF52D49FFFF00000000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 2620;
+				TargetAttributes = {
+					E90FFFFC2D4A000000000000 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					E9A000002D4A100000000000 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = E90FFFFC2D4A000000000000;
+					};
+				};
+			};
+			buildConfigurationList = E90FFFF82D49FFFF00000000 /* Build configuration list for PBXProject "MealPlanner" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E90FFFF42D49FFFF00000000;
+			productRefGroup = E90FFFFE2D4A000000000000 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E90FFFFC2D4A000000000000 /* MealPlanner */,
+				E9A000002D4A100000000000 /* MealPlannerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E90FFFFB2D4A000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E91000072D4A000200000004 /* Preview Assets.xcassets in Resources */,
+				E91000052D4A000200000003 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E90FFFF92D4A000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E91000012D4A000100000001 /* MealPlannerApp.swift in Sources */,
+				E91000032D4A000100000002 /* ContentView.swift in Sources */,
+				E91000102D4A000300000005 /* UserPreferences.swift in Sources */,
+				E91000112D4A000300000006 /* InventoryItem.swift in Sources */,
+				E91000122D4A000300000007 /* Recipe.swift in Sources */,
+				E91000132D4A000300000008 /* MealPlan.swift in Sources */,
+				E91000142D4A000300000009 /* ShoppingListItem.swift in Sources */,
+				E91000302D4A000500000020 /* VisionAPIService.swift in Sources */,
+				E91000322D4A000500000022 /* LLMService.swift in Sources */,
+				E91000332D4A000500000023 /* RemindersService.swift in Sources */,
+				E91000342D4A000500000024 /* BarcodeProductService.swift in Sources */,
+				E91000352D4A000500000025 /* CommonIngredientsService.swift in Sources */,
+				E91000362D4A000500000026 /* MealPlanGeneratorService.swift in Sources */,
+				E91000372D4A000500000027 /* ImageCacheService.swift in Sources */,
+				E91000D62D4A001500000130 /* RecipePreloader.swift in Sources */,
+				E91000D82D4A001600000140 /* ExternalRecipeSeeder.swift in Sources */,
+				E91000C32D4A001400000110 /* CalendarService.swift in Sources */,
+				E91000402D4A000600000030 /* HomeView.swift in Sources */,
+				E91000412D4A000600000031 /* WeekSelectorView.swift in Sources */,
+				E91000422D4A000600000032 /* DayRowView.swift in Sources */,
+				E91000432D4A000600000033 /* MealCardView.swift in Sources */,
+				E91000502D4A000700000040 /* InventoryView.swift in Sources */,
+				E91000512D4A000700000041 /* IngredientChipView.swift in Sources */,
+				E91000522D4A000700000042 /* AddIngredientModal.swift in Sources */,
+				E91000532D4A000700000043 /* CameraScanView.swift in Sources */,
+				E91000542D4A000700000044 /* CameraPreviewView.swift in Sources */,
+				E91000552D4A000700000045 /* BoundingBoxOverlay.swift in Sources */,
+				E91000562D4A000700000046 /* RecognizedItemChip.swift in Sources */,
+				E91000602D4A000800000050 /* RecipeBrowserView.swift in Sources */,
+				E91000612D4A000800000051 /* RecipeCardView.swift in Sources */,
+				E91000622D4A000800000052 /* RecipeDetailView.swift in Sources */,
+				E91000702D4A000900000060 /* ShoppingListView.swift in Sources */,
+				E91000712D4A000900000061 /* ShoppingItemRow.swift in Sources */,
+				E91000802D4A001000000070 /* SettingsView.swift in Sources */,
+				E91000902D4A001100000080 /* OnboardingView.swift in Sources */,
+				E91000912D4A001100000081 /* ChipSelectionView.swift in Sources */,
+				E91000A02D4A001200000090 /* Constants.swift in Sources */,
+				E91000A12D4A001200000091 /* Extensions.swift in Sources */,
+				E91000A22D4A001200000092 /* CameraManager.swift in Sources */,
+				E91000C52D4A001400000120 /* DataResetter.swift in Sources */,
+				E91000B02D4A001300000100 /* MealPlanGeneratorView.swift in Sources */,
+				A10000022D4B000100000001 /* AppError.swift in Sources */,
+				A10000042D4B000100000002 /* CategoryInference.swift in Sources */,
+				A10000062D4B000100000003 /* ShoppingListService.swift in Sources */,
+				A10000082D4B000100000004 /* AppState.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E9A000042D4A100000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E9A000022D4A100000000000 /* MealPlanGeneratorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E9A0000A2D4A100000000000 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E90FFFFC2D4A000000000000 /* MealPlanner */;
+			targetProxy = E9A0000A2D4A100000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXContainerItemProxy section */
+		E9A0000A2D4A100000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E90FFFF52D49FFFF00000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E90FFFFC2D4A000000000000;
+			remoteInfo = MealPlanner;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin XCBuildConfiguration section */
+		E91000092D4A000200000006 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = N452BC284H;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E910000A2D4A000200000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = N452BC284H;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E910000C2D4A000200000006 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"MealPlanner/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MealPlanner/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "MealPlanner needs camera access to scan and identify your grocery items and receipts.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mealplannerclaude.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E910000D2D4A000200000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"MealPlanner/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MealPlanner/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "MealPlanner needs camera access to scan and identify your grocery items and receipts.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mealplannerclaude.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E9A000072D4A100000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = N452BC284H;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleName = MealPlannerTests;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mealplannerclaude.appTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MealPlanner.app/MealPlanner";
+			};
+			name = Debug;
+		};
+		E9A000082D4A100000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = N452BC284H;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleName = MealPlannerTests;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mealplannerclaude.appTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MealPlanner.app/MealPlanner";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E90FFFF82D49FFFF00000000 /* Build configuration list for PBXProject "MealPlanner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E91000092D4A000200000006 /* Debug */,
+				E910000A2D4A000200000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E910000B2D4A000200000006 /* Build configuration list for PBXNativeTarget "MealPlanner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E910000C2D4A000200000006 /* Debug */,
+				E910000D2D4A000200000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E9A000062D4A100000000000 /* Build configuration list for PBXNativeTarget "MealPlannerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E9A000072D4A100000000000 /* Debug */,
+				E9A000082D4A100000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E90FFFF52D49FFFF00000000 /* Project object */;
+}

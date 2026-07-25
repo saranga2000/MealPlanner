@@ -1,0 +1,56 @@
+# TIMELINE.md
+
+Append-only log. Never edit past entries.
+
+---
+
+## Session 0 - 2026-07-24 (Sonnet 4.6)
+
+**Module:** Pre-Module 0, architecture audit
+**Files created:** AGENTS.md (v1), ROADMAP.md (v1), TIMELINE.md
+**Files modified:** None (no Swift/Xcode files touched)
+**Tests run:** None
+
+**Summary:** Extracted and reviewed project zip from previous abandoned attempt. Traced call sites across all 48 Swift files to determine live vs. dead code. Confirmed build succeeds (per build_log.txt from 2026-01-16). Identified multi-agent layer as mostly dead. Established two-tier product vision (free/local + paid/cloud). Researched Instacart Developer Platform API and affiliate program. Recommended Apple-only platform scope via CloudKit.
+
+**Deviation from spec:** Significant. See AGENTS.md "Key Architecture Decisions."
+
+---
+
+## Session 1 - 2026-07-24 (Opus 4.6)
+
+**Module:** Pre-Module 0, vision alignment and artifact correction
+**Files created:** AGENTS.md (v2, full rewrite), ROADMAP.md (v2, full rewrite), CLAUDE.md (stub), .continue/rules/orientation.md
+**Files modified:** TIMELINE.md (this entry appended)
+**Tests run:** None
+
+**Summary:** Reviewed all Session 0 artifacts for correctness. Found and corrected factual errors: ShoppingListAgent IS live (called from ShoppingListView:274) but has a data-casting bug causing silent failure; InventoryManagerAgent is partially live (inferCategory used, scanImage is a stub). Captured founder's vision (meal kit replacement at grocery prices for underserved cuisines/diets, health-goal roadmap). Researched competitive landscape (Jow, useLadle, Eat This Much, Plan to Eat). Discovered TheMealDB has zero nutritional data, meaning Recipe model needs calorie/macro fields added now. Found seed data gaps: zero recipes for Korean, Chinese, Mediterranean, French. Found no UI for user recipe creation despite model support. Decided: nutritional fields added to model in Module 0; basic calorie display is free tier, goal-based planning is paid; user recipe creation via manual entry + URL import (JSON-LD) for free tier, photo/OCR for paid. Added stabilization/QA module to roadmap before Instacart integration. Fixed .continue config to use working rules mechanism instead of buggy file:// relative paths.
+
+**Blockers:** None. Next step: execute Module 0 cleanup.
+
+---
+
+## Session 2 - 2026-07-25 (Opus 4.6)
+
+**Module:** Pre-Module 0, remaining spec writing and grocery provider research
+**Files created:** specs/MODULE-2-SEED-DATA.md, specs/MODULE-3-RECIPE-CREATION.md, specs/MODULE-5-CALORIE-DISPLAY.md, specs/MODULE-6-ANALYTICS.md, specs/MODULE-7-APPSTORE.md
+**Files modified:** AGENTS.md (added grocery provider research findings), specs/MODULE-4-INSTACART.md (updated to "Instacart primary + export fallback" framing), TIMELINE.md (this entry)
+**Tests run:** None
+
+**Summary:** Researched DoorDash, Walmart, and Grubhub as alternative grocery delivery providers. Found that none have an API equivalent to Instacart's "send ingredients, get checkout URL" pattern. DoorDash developer platform is merchant-facing. Walmart Commerce API requires special approval. Grubhub is restaurant-only. Decided: Instacart is the deep integration (API-based, commission-earning), other providers supported via existing clipboard/Reminders/share sheet export. Updated Module 4 spec and AGENTS.md accordingly. Wrote all remaining free-tier module specs: Module 2 (seed data expansion, 33 new recipes across 7 cuisines, nutritional data for all), Module 3 (user recipe creation via manual form + URL import via JSON-LD parser), Module 5 (calorie and macro display in recipe cards, detail view, daily totals, weekly summary), Module 6 (TelemetryDeck analytics, 16 events across activation/retention/monetization), Module 7 (App Store submission prep including icon, launch screen, privacy labels, code signing, listing copy). All 7 free-tier module specs are now written. Phase 2 (paid tier, Modules 8-14) specs are not yet written.
+
+**Blockers:** None. Next step: execute Module 0 cleanup, then hand Module 1 to the coding agent.
+
+---
+
+## Session 3 - 2026-07-25 (Opus 4.6)
+
+**Module:** Module 0 — Codebase cleanup
+**Files created:** Utilities/AppError.swift, Utilities/CategoryInference.swift, Services/ShoppingListService.swift, Services/AppState.swift
+**Files deleted:** Agents/AgentProtocol.swift, Agents/MasterAgent.swift, Agents/InventoryManagerAgent.swift, Agents/RecipeAgent.swift, Agents/ShoppingListAgent.swift, Agents/ directory, Services/SpoonacularService.swift
+**Files modified:** Recipe.swift (nutritional fields), MealPlannerApp.swift (AppState + reset flag v3), ContentView.swift, HomeView.swift, InventoryView.swift, RecipeBrowserView.swift, RecipeDetailView.swift, MealPlanGeneratorView.swift, AddIngredientModal.swift, ShoppingListView.swift (fixed data-casting bug + AppState), VisionAPIService.swift, BarcodeProductService.swift, CalendarService.swift, RemindersService.swift, LLMService.swift, CameraManager.swift, MealPlanGeneratorService.swift (CategoryInference rename + template fallback fix + ensureTemplates pool padding), ExternalRecipeSeeder.swift (removed SpoonacularService comment), project.pbxproj (added 4 new files, removed 6 deleted files + Agents group), AGENTS.md (v3), ROADMAP.md, TIMELINE.md
+**Tests run:** 3 tests, 3 passed (MealPlanGeneratorTests)
+
+**Summary:** Executed all 9 steps of Module 0 spec. Renamed AgentError→AppError (new file, 17+ call sites updated). Extracted CategoryInference.inferCategory() from InventoryManagerAgent (3 call sites). Extracted ShoppingListService with generateShoppingList() and inferAisle() from ShoppingListAgent. Fixed ShoppingListView data-casting bug (was silently failing: agent returned [ShoppingListItem] but view expected [String:Any] dict). Replaced MasterAgent with simplified AppState ObservableObject (8 view files updated). Added nutritional fields (caloriesPerServing, proteinGrams, carbsGrams, fatGrams) to Recipe model + RecipeSnapshot. Deleted all 5 Agent files, Agents/ directory, and SpoonacularService.swift. Updated pbxproj (hand-edited: added 4 file refs, removed 6 + group). Updated reset flag to v3_NutritionFields. Fixed 2 pre-existing test failures: MealPlanGeneratorService.generateRecipe() had no template fallback when allRecipes was empty (returned "No Recipes" placeholder), and ensureTemplates() never populated its template cache. Added template fallback with dietary filtering and pool padding via generatePlaceholderTemplates().
+
+**Blockers:** None. Module 0 complete. Next step: Module 1 (Stabilization and QA).

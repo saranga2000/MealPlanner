@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<true/>
+	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>We need camera access to scan ingredients and receipts.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We need photo library access to import ingredient photos.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>We need access to your reminders to export your shopping list.</string>
+	<key>UILaunchScreen</key>
+	<dict/>
+</dict>
+</plist>
