@@ -34,5 +34,26 @@ final class CategoryInferenceTests: XCTestCase {
     func testUnknownDefaultsToOther() {
         XCTAssertEqual(CategoryInference.inferCategory(from: "xylophone"), .other)
     }
+
+    func testEmptyStringReturnsOther() {
+        XCTAssertEqual(CategoryInference.inferCategory(from: ""), .other)
+    }
+
+    func testMixedCaseMatching() {
+        XCTAssertEqual(CategoryInference.inferCategory(from: "GARAM MASALA"), .spices)
+        XCTAssertEqual(CategoryInference.inferCategory(from: "PANEER"), .dairy)
+        XCTAssertEqual(CategoryInference.inferCategory(from: "BASMATI RICE"), .grains)
+    }
+
+    func testIngredientWithExtraWhitespace() {
+        XCTAssertEqual(CategoryInference.inferCategory(from: "  rice  "), .grains)
+        XCTAssertEqual(CategoryInference.inferCategory(from: "  tomato  "), .produce)
+    }
+
+    func testSubstringMatching() {
+        XCTAssertEqual(CategoryInference.inferCategory(from: "paneer tikka"), .dairy)
+        XCTAssertEqual(CategoryInference.inferCategory(from: "chicken tikka masala"), .protein)
+        XCTAssertEqual(CategoryInference.inferCategory(from: "garlic naan"), .produce)
+    }
 }
 #endif

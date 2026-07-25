@@ -16,6 +16,7 @@ final class ShoppingListService {
 
             for ingredient in recipe.ingredients {
                 let key = ingredient.name.lowercased()
+                guard !key.isEmpty else { continue }
 
                 if var existing = ingredientNeeds[key] {
                     // Add to existing

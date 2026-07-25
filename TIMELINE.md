@@ -79,3 +79,38 @@ Append-only log. Never edit past entries.
 - Bug 2: Grep confirmed zero references to MasterAgent/AgentError/AgentProtocol/etc. in Swift files
 
 **Blockers:** None. Module 1 complete. Next step: Module 2 (Seed Data Expansion).
+
+---
+
+## Session 5 - 2026-07-25 (Opus 4.6)
+
+**Module:** Module 1 (continued) — Edge case test expansion
+**Files created:** None
+**Files modified:** MealPlannerTests/ShoppingListServiceTests.swift (6 new test methods), MealPlannerTests/CategoryInferenceTests.swift (4 new test methods), MealPlannerTests/MealPlanGeneratorTests.swift (4 new test methods), Services/ShoppingListService.swift (added empty ingredient name guard), TIMELINE.md (this entry)
+**Tests run:** 27 tests, 27 passed
+
+**New tests added (14 total):**
+
+ShoppingListServiceTests (6 new, 10 total):
+- testEmptyIngredientNameIsSkipped — empty ingredient names filtered out (required code fix: added `guard !key.isEmpty else { continue }` in ShoppingListService)
+- testCaseSensitiveInventoryMatching — "TOMATOES" in inventory matches "tomatoes" in recipe
+- testAllItemsInInventoryReturnsEmptyList — all ingredients in inventory produces empty shopping list
+- testDuplicateIngredientsCombineCorrectly — same ingredient across 3 recipes sums quantities (3+2+1=6)
+- testSpecialCharactersInIngredientName — unicode characters (Jalapeño, Crème fraîche) handled correctly
+- testVeryLargeShoppingList — 50 ingredients, none dropped
+
+CategoryInferenceTests (4 new, 10 total):
+- testEmptyStringReturnsOther — empty string returns .other
+- testMixedCaseMatching — "GARAM MASALA" → .spices, "PANEER" → .dairy, "BASMATI RICE" → .grains
+- testIngredientWithExtraWhitespace — "  rice  " → .grains, "  tomato  " → .produce
+- testSubstringMatching — "paneer tikka" → .dairy, "chicken tikka masala" → .protein
+
+MealPlanGeneratorTests (4 new, 7 total):
+- testGenerateMealPlanWithNoMatchingRecipes — no external recipes, template fallback produces valid meals without crash
+- testGenerateMealPlanWithAllMealsDisabled — breakfast/lunch/dinner all false → empty plan
+- testGenerateMealPlanRespectsServingSize — defaultServings=6 propagated to generated meal
+- testInventoryCoverageCalculation — 3 available + 2 missing = 60.0% coverage via MealPlanSummary
+
+**Bug fix:** ShoppingListService.generateShoppingList did not skip empty ingredient names (produced ShoppingListItem with ingredientName ""). Added `guard !key.isEmpty else { continue }` after lowercasing.
+
+**Blockers:** None. Module 1 edge case testing complete. Next step: Module 2 (Seed Data Expansion).

@@ -95,6 +95,104 @@ final class MealPlanGeneratorTests: XCTestCase {
         assertWeeklyRepetitionCap(meals, maxPerRecipe: 2)
     }
     
+    func testGenerateMealPlanWithNoMatchingRecipes() {
+        // No external recipes passed — generator should use template fallback, not crash
+        let prefs = UserPreferences(
+            householdSize: 2,
+            dietaryRestrictions: [.vegetarian],
+            cuisinePreferences: [.indian],
+            defaultServings: 2,
+            breakfastEnabled: false,
+            lunchEnabled: true,
+            dinnerEnabled: true
+        )
+
+        let meals = MealPlanGeneratorService.generateMealPlan(
+            scope: .fullWeek,
+            inventory: [],
+            preferences: prefs,
+            weekStart: Date(),
+            excludeTitles: [],
+            recipes: []   // no external recipes
+        )
+
+        // Template fallback produces meals even with no external recipes
+        XCTAssertFalse(meals.isEmpty, "Template fallback should produce meals even with no external recipes")
+        XCTAssertTrue(meals.allSatisfy { !$0.recipe.title.isEmpty }, "All template meals should have titles")
+    }
+
+    func testGenerateMealPlanWithAllMealsDisabled() {
+        let prefs = UserPreferences(
+            householdSize: 2,
+            dietaryRestrictions: [.none],
+            cuisinePreferences: [.indian],
+            defaultServings: 2,
+            breakfastEnabled: false,
+            lunchEnabled: false,
+            dinnerEnabled: false
+        )
+
+        let meals = MealPlanGeneratorService.generateMealPlan(
+            scope: .fullWeek,
+            inventory: baselineInventory,
+            preferences: prefs,
+            weekStart: Date(),
+            excludeTitles: []
+        )
+
+        XCTAssertTrue(meals.isEmpty, "All meals disabled should produce empty plan")
+    }
+
+    func testGenerateMealPlanRespectsServingSize() {
+        let prefs = UserPreferences(
+            householdSize: 4,
+            dietaryRestrictions: [.none],
+            cuisinePreferences: [.indian],
+            defaultServings: 6,
+            breakfastEnabled: false,
+            lunchEnabled: false,
+            dinnerEnabled: true
+        )
+
+        let meals = MealPlanGeneratorService.generateMealPlan(
+            scope: .singleMeal(Date(), .dinner),
+            inventory: baselineInventory,
+            preferences: prefs,
+            weekStart: Date(),
+            excludeTitles: []
+        )
+
+        XCTAssertEqual(meals.count, 1, "Single meal scope should produce exactly one meal")
+        XCTAssertEqual(meals.first?.servings, 6, "Serving size should match defaultServings from preferences")
+    }
+
+    func testInventoryCoverageCalculation() {
+        // MealPlanSummary with 3 available + 2 missing = 60%
+        let available = [
+            GeneratedIngredient(name: "Tomatoes", amount: 1, unit: "pcs", isAvailable: true, category: .produce),
+            GeneratedIngredient(name: "Rice", amount: 1, unit: "cup", isAvailable: true, category: .grains),
+            GeneratedIngredient(name: "Onion", amount: 1, unit: "pcs", isAvailable: true, category: .produce)
+        ]
+        let missing = [
+            GeneratedIngredient(name: "Cream", amount: 1, unit: "cup", isAvailable: false, category: .dairy),
+            GeneratedIngredient(name: "Paneer", amount: 1, unit: "pcs", isAvailable: false, category: .dairy)
+        ]
+
+        let summary = MealPlanSummary(
+            totalMeals: 1,
+            mealsToCoook: 1,
+            eatingOutMeals: 0,
+            uniqueRecipes: 1,
+            availableIngredientsCount: 3,
+            missingIngredientsCount: 2,
+            availableIngredients: available,
+            missingIngredients: missing,
+            cuisineCoverage: [.indian: 1]
+        )
+
+        XCTAssertEqual(summary.inventoryCoverage, 60.0, accuracy: 0.01, "3 available / 5 total = 60%")
+    }
+
     // MARK: - Helpers
     private func randomPreferences() -> UserPreferences {
         let household = Int.random(in: 1...6)
