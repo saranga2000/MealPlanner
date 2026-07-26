@@ -142,3 +142,20 @@ IntegrationTests (6 new, uses `ModelContainer(isStoredInMemoryOnly: true)`):
 - **Total: 33 tests, 33 passed**
 
 **Blockers:** None. Module 1 integration testing complete. Next step: Module 2 (Seed Data Expansion).
+
+---
+
+## Session 7 - 2026-07-25 (Opus 4.6)
+
+**Module:** Module 2 — Seed Data Expansion
+**Files created:** tools/recipe_pipeline.py, tools/pipeline_output.swift (150 auto-generated recipes), tools/pipeline_output.json (reference)
+**Files modified:** Services/ExternalRecipeSeeder.swift (makeSimpleRecipe signature update + 65 seed recipes with dietary tags and nutrition), TIMELINE.md (this entry)
+**Tests run:** 33 tests, 33 passed
+
+**Summary:** Created Python recipe pipeline (`tools/recipe_pipeline.py`) that fetches recipes from TheMealDB API, auto-tags dietary info by scanning ingredients for meat/fish/dairy/egg keywords, estimates per-serving nutritional data using a hardcoded lookup table of ~200 common ingredients, and outputs Swift `makeSimpleRecipe()` calls. Pipeline fetched 150 recipes across 7 cuisines (Chinese 27, Italian 21, Thai 27, Japanese 9, Mexican 6, Mediterranean 16, Middle Eastern 44). TheMealDB returned 0 results for Indian, French, American, and Korean areas.
+
+Updated `makeSimpleRecipe()` signature to accept dietary, prepMinutes, cookMinutes, servings, calories, protein, carbs, fat parameters (all with defaults for backward compatibility). Updated all original 22 seed recipes with proper dietary tags and estimated nutritional data. Added 43 new seed recipes: 5 additional Indian vegetarian (Baingan Bharta, Rajma Masala, Vegetable Biryani, Samosa, Paneer Tikka), 4 more Thai (Green Curry, Tom Yum, Massaman, Pumpkin Soup), 4 more Japanese (Karaage, Teriyaki Salmon, Gohan Rice, Katsu Curry), 5 Chinese (Beef & Broccoli, Kung Pao, Egg Drop Soup, Mapo Tofu, Sesame Cucumber), 5 Mediterranean (Greek Salad, Moussaka, Spanakopita, Souvlaki, Gigantes Plaki), 5 French (Ratatouille, Quiche Lorraine, Coq au Vin, French Onion Soup, Crêpes), 5 Middle Eastern (Falafel, Shakshuka, Hummus, Lamb Tagine, Tabbouleh), 10 Korean (Bibimbap, Kimchi Jjigae, Japchae, Korean Fried Chicken, Bulgogi, Tteokbokki, Kimchi Fried Rice, Doenjang Jjigae, Pajeon, Sundubu Jjigae). Renamed seed_asia_1→seed_th_1, seed_asia_2→seed_jp_1.
+
+**Final recipe count:** 65 seed recipes across all 11 cuisines (Indian 10, Korean 10, all others 5 each). Every recipe has dietary tags and estimated nutritional data (calories, protein, carbs, fat per serving).
+
+**Blockers:** None. Module 2 complete. Next step: Module 3 (User Recipe Creation).
