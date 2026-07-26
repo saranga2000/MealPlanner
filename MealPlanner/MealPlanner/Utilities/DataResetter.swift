@@ -14,7 +14,9 @@ struct DataResetter {
             try context.save()
         } catch {
             // Keep silent in production; better than crashing during startup clean.
+            #if DEBUG
             print("DataResetter wipeAllData error: \(error)")
+            #endif
         }
     }
     
@@ -26,7 +28,9 @@ struct DataResetter {
             try context.delete(model: ShoppingListItem.self)
             try context.save()
         } catch {
+            #if DEBUG
             print("DataResetter wipePreferenceDependentData error: \(error)")
+            #endif
         }
     }
 }

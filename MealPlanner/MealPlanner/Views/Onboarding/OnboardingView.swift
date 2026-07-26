@@ -245,7 +245,9 @@ struct OnboardingView: View {
         do {
             try modelContext.save()
         } catch {
+            #if DEBUG
             print("Error saving preferences: \(error)")
+            #endif
         }
     }
 

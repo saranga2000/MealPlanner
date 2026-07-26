@@ -47,7 +47,9 @@ struct ExternalRecipeSeeder {
 
         // 2. Initial Batch (Fast Fetch) - Only if we are below the initial "usable" threshold
         if existingIds.count < initialBatchTarget {
+            #if DEBUG
             print("Fetching initial batch to reach \(initialBatchTarget)...")
+            #endif
             let needed = initialBatchTarget - existingIds.count
             
             // Fetch enough to reach 60 (approx)
@@ -59,7 +61,9 @@ struct ExternalRecipeSeeder {
                 }
             }
             try? context.save()
+            #if DEBUG
             print("Initial batch complete. Total recipes: \(existingIds.count)")
+            #endif
         }
 
         // 3. Background Backfill (Slow Stream) - Fill up to totalTargetCount (300)
@@ -67,7 +71,9 @@ struct ExternalRecipeSeeder {
         if existingIds.count < totalTargetCount {
             let currentCount = existingIds.count
             let neededTotal = totalTargetCount - currentCount
+            #if DEBUG
             print("Starting background fill for remaining \(neededTotal) recipes...")
+            #endif
             
             Task.detached(priority: .background) {
                 // We need a new ModelContainer/Context for this background task since ModelContext is not thread-safe
@@ -98,7 +104,9 @@ struct ExternalRecipeSeeder {
             let newRecipes = await fetchExternalRecipes(excluding: currentIds, limit: batchSize)
             
             if newRecipes.isEmpty {
+                #if DEBUG
                 print("No more recipes found from external sources.")
+                #endif
                 break
             }
             
@@ -113,15 +121,21 @@ struct ExternalRecipeSeeder {
             
             do {
                 try context.save()
+                #if DEBUG
                 print("Background fill: Saved \(newRecipes.count) recipes. Total: \(currentIds.count)")
+                #endif
             } catch {
+                #if DEBUG
                 print("Background save failed: \(error)")
+                #endif
             }
             
             // Sleep briefly to be nice to the network and CPU
             try? await Task.sleep(nanoseconds: 5 * 1_000_000_000) // 5 seconds delay to prevent OOM
         }
+        #if DEBUG
         print("Background backfill complete.")
+        #endif
     }
 
     // MARK: - Public Fetch
@@ -185,7 +199,9 @@ struct ExternalRecipeSeeder {
                     }
                 }
             } catch {
+                #if DEBUG
                 print("MealDB fetch error: \(error)")
+                #endif
             }
         }
         return recipes
@@ -212,7 +228,9 @@ struct ExternalRecipeSeeder {
                 }
             }
         } catch {
+            #if DEBUG
             print("Spoonacular fetch error: \(error)")
+            #endif
         }
         return recipes
     }
@@ -233,7 +251,9 @@ struct ExternalRecipeSeeder {
         var currentIds = idsSeen
         let cuisineName = cuisine.rawValue
         
+        #if DEBUG
         print("Fetching targeted recipes for \(cuisineName)...")
+        #endif
         
         // 1. TheMealDB (Filter by Area)
         let apiKey = "1"
@@ -261,7 +281,9 @@ struct ExternalRecipeSeeder {
                     }
                 }
              } catch {
+                 #if DEBUG
                  print("MealDB area fetch failed: \(error)")
+                 #endif
              }
         }
         
@@ -289,7 +311,9 @@ struct ExternalRecipeSeeder {
                              }
                          }
                      } catch {
+                         #if DEBUG
                          print("Spoonacular cuisine fetch failed: \(error)")
+                         #endif
                      }
                  }
              }

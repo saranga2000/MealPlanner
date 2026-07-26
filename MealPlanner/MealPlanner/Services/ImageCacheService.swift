@@ -66,7 +66,9 @@ final class ImageCacheService {
             
             return image
         } catch {
+            #if DEBUG
             print("Image download failed: \(error)")
+            #endif
             return nil
         }
     }

@@ -761,7 +761,9 @@ struct MealPlanGeneratorView: View {
                             
                             // STRICT CHECK: If we still got a duplicate title for this day, force download
                             if dayUsedTitles.contains(meal.recipe.title) {
+                                #if DEBUG
                                 print("Duplicate detected: \(meal.recipe.title). Fetching fresh recipes...")
+                                #endif
                                 // Fetch more recipes!
                                 // Pick a random cuisine to diversify
                                 let cuisines: [CuisineType] = [.italian, .mexican, .american, .indian, .thai, .chinese]

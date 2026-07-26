@@ -549,8 +549,12 @@ struct IngredientRow: View {
 
 #Preview {
     AddIngredientModal(onAdd: { name, category, quantity, unit, expiry in
+        #if DEBUG
         print("Added: \(name)")
+        #endif
     }, onAddMultiple: { ingredients in
+        #if DEBUG
         print("Added \(ingredients.count) ingredients")
+        #endif
     })
 }

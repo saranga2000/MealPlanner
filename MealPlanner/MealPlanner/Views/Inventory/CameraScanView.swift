@@ -476,7 +476,9 @@ class CameraScanViewModel: ObservableObject, CameraFrameHandler {
         } catch {
             // Don't show errors for real-time analysis - just continue
             cameraManager.status = .ready
+            #if DEBUG
             print("Real-time analysis error: \(error.localizedDescription)")
+            #endif
         }
         
         isAnalyzingRealTimeFrame = false
@@ -664,6 +666,8 @@ struct ConfidenceBadge: View {
 
 #Preview {
     CameraScanView { items in
+        #if DEBUG
         print("Recognized: \(items)")
+        #endif
     }
 }
