@@ -14,7 +14,7 @@ struct RecipeBrowserView: View {
     private var favoriteIds: Set<String> {
         Set(userPreferences.favoriteRecipeIds)
     }
-    
+
     @State private var searchText = ""
     @State private var selectedCuisine: CuisineType? = nil
     @State private var selectedDietary: DietaryType? = nil
@@ -22,26 +22,26 @@ struct RecipeBrowserView: View {
     @State private var isSearching = false
     @State private var showFilters = false
     @State private var selectedRecipe: Recipe?
-    
+
     private var filteredRecipes: [Recipe] {
         applyFilters(to: savedRecipes)
     }
-    
+
     private var displayedRecipes: [Recipe] {
         let base = searchResults.isEmpty ? savedRecipes : searchResults
-        // Allow AI-generated results when showing search/generated output, but still filter saved list.
         return searchResults.isEmpty ? applyFilters(to: base) : applyFilters(to: base, excludeAIGenerated: false)
     }
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
                 // Search and filters
                 searchBar
-                
+
                 if showFilters {
                     filtersSection
                 }
-                
+
                 // Content
                 if isSearching {
                     loadingView
@@ -51,6 +51,7 @@ struct RecipeBrowserView: View {
                     recipeGrid
                 }
             }
+            .background(Color.mpBackground)
             .navigationTitle("Recipes")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
@@ -62,6 +63,7 @@ struct RecipeBrowserView: View {
                         }
                     } label: {
                         Image(systemName: "plus.circle.fill")
+                            .foregroundStyle(Color.mpPrimary)
                     }
                 }
             }
@@ -72,35 +74,37 @@ struct RecipeBrowserView: View {
             }
         }
     }
-    
+
     // MARK: - Search Bar
-    
+
     private var searchBar: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: MPSpacing.md) {
             HStack {
                 Image(systemName: "magnifyingglass")
-                    .foregroundColor(.secondary)
-                
+                    .foregroundStyle(Color.mpTextTertiary)
+
                 TextField("Search recipes...", text: $searchText)
+                    .font(.mpBody)
                     .autocorrectionDisabled()
                     .onSubmit {
                         searchOnline()
                     }
-                
+
                 if !searchText.isEmpty {
                     Button {
                         searchText = ""
                         searchResults = []
                     } label: {
                         Image(systemName: "xmark.circle.fill")
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(Color.mpTextTertiary)
                     }
                 }
             }
-            .padding(10)
-            .background(Color.cardBackground)
-            .cornerRadius(10)
-            
+            .padding(MPSpacing.sm + 2)
+            .background(Color.mpSurface)
+            .clipShape(RoundedRectangle(cornerRadius: MPCornerRadius.medium))
+            .shadow(color: .black.opacity(0.04), radius: 2, y: 1)
+
             Button {
                 withAnimation {
                     showFilters.toggle()
@@ -108,32 +112,33 @@ struct RecipeBrowserView: View {
             } label: {
                 Image(systemName: "slider.horizontal.3")
                     .font(.title2)
-                    .foregroundColor(hasActiveFilters ? .accentColor : .secondary)
+                    .foregroundStyle(hasActiveFilters ? Color.mpPrimary : Color.mpTextTertiary)
             }
         }
-        .padding()
+        .padding(.horizontal, MPSpacing.md)
+        .padding(.vertical, MPSpacing.sm)
     }
-    
+
     private var hasActiveFilters: Bool {
         selectedCuisine != nil || (selectedDietary != nil && selectedDietary != .some(.none))
     }
-    
+
     // MARK: - Filters Section
-    
+
     private var filtersSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: MPSpacing.md) {
             // Cuisine filter
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: MPSpacing.sm) {
                 Text("Cuisine")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                
+                    .font(.mpCaptionBold)
+                    .foregroundStyle(Color.mpTextSecondary)
+
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: MPSpacing.sm) {
                         FilterChip(title: "All", isSelected: selectedCuisine == nil) {
                             selectedCuisine = nil
                         }
-                        
+
                         ForEach(CuisineType.allCases, id: \.self) { cuisine in
                             FilterChip(title: cuisine.rawValue, isSelected: selectedCuisine == cuisine) {
                                 selectedCuisine = cuisine
@@ -142,15 +147,15 @@ struct RecipeBrowserView: View {
                     }
                 }
             }
-            
+
             // Dietary filter
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: MPSpacing.sm) {
                 Text("Dietary")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
+                    .font(.mpCaptionBold)
+                    .foregroundStyle(Color.mpTextSecondary)
 
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: MPSpacing.sm) {
                         FilterChip(title: "All", isSelected: selectedDietary == nil || selectedDietary == .some(.none)) {
                             selectedDietary = nil
                         }
@@ -164,16 +169,16 @@ struct RecipeBrowserView: View {
                 }
             }
         }
-        .padding(.horizontal)
-        .padding(.bottom)
+        .padding(.horizontal, MPSpacing.md)
+        .padding(.bottom, MPSpacing.md)
         .transition(.move(edge: .top).combined(with: .opacity))
     }
-    
+
     // MARK: - Recipe Grid
-    
+
     private var recipeGrid: some View {
         ScrollView {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 16)], spacing: 16) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: MPSpacing.md)], spacing: MPSpacing.md) {
                 ForEach(displayedRecipes) { recipe in
                     RecipeCardView(
                         recipe: recipe,
@@ -185,68 +190,68 @@ struct RecipeBrowserView: View {
                     }
                 }
             }
-            .padding()
+            .padding(MPSpacing.md)
         }
     }
-    
+
     // MARK: - Loading View
-    
+
     private var loadingView: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: MPSpacing.md) {
             ProgressView()
                 .scaleEffect(1.5)
-            
+
             Text("Searching recipes...")
-                .font(.subheadline)
-                .foregroundColor(.secondary)
+                .font(.mpSubheadline)
+                .foregroundStyle(Color.mpTextSecondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
-    
+
     // MARK: - Empty State
-    
+
     private var emptyState: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: MPSpacing.md) {
             Image(systemName: "book.closed")
                 .font(.system(size: 60))
-                .foregroundColor(.secondary)
+                .foregroundStyle(Color.mpTextTertiary)
 
             if let cuisine = selectedCuisine {
                 Text("No \(cuisine.rawValue) recipes yet")
-                    .font(.title2)
-                    .fontWeight(.semibold)
+                    .font(.mpTitle)
+                    .foregroundStyle(Color.mpTextPrimary)
 
                 Text("Try selecting additional cuisines in Settings, or check back after an update.")
-                    .font(.body)
-                    .foregroundColor(.secondary)
+                    .font(.mpBody)
+                    .foregroundStyle(Color.mpTextSecondary)
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, 40)
+                    .padding(.horizontal, MPSpacing.xxl)
             } else {
                 Text("No recipes found")
-                    .font(.title2)
-                    .fontWeight(.semibold)
+                    .font(.mpTitle)
+                    .foregroundStyle(Color.mpTextPrimary)
 
                 Text("Search online or generate recipes from your inventory")
-                    .font(.body)
-                    .foregroundColor(.secondary)
+                    .font(.mpBody)
+                    .foregroundStyle(Color.mpTextSecondary)
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, 40)
+                    .padding(.horizontal, MPSpacing.xxl)
 
                 Button {
                     generateRecipesFromInventory()
                 } label: {
                     Label("Generate Recipes", systemImage: "sparkles")
-                        .font(.headline)
-                        .padding()
-                        .background(Color.accentColor)
-                        .foregroundColor(.white)
-                        .cornerRadius(12)
+                        .font(.mpHeadline)
+                        .padding(MPSpacing.md)
+                        .background(Color.mpAccent)
+                        .foregroundStyle(.white)
+                        .clipShape(RoundedRectangle(cornerRadius: MPCornerRadius.medium))
                 }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
-    
+
     // MARK: - Actions
 
     private func isFavorite(_ recipe: Recipe) -> Bool {
@@ -264,21 +269,19 @@ struct RecipeBrowserView: View {
         }
         try? modelContext.save()
     }
-    
+
     private func searchOnline() {
-        // Offline/local-only: search within the Recipe tab source-of-truth
         guard !searchText.isEmpty else { return }
         isSearching = true
         let matches = savedRecipes.filter { $0.title.localizedCaseInsensitiveContains(searchText) }
         searchResults = applyFilters(to: matches, excludeAIGenerated: false)
         isSearching = false
     }
-    
+
     private func generateRecipesFromInventory() {
         isSearching = true
-        
+
         Task {
-            // Local-only: reuse the Recipe tab as the single source of truth.
             let candidates = applyFilters(to: savedRecipes, excludeAIGenerated: false)
             searchResults = candidates
             if searchResults.isEmpty {

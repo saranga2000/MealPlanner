@@ -24,34 +24,35 @@ struct MainTabView: View {
         TabView(selection: $selectedTab) {
             HomeView()
                 .tabItem {
-                    Label("Calendar", systemImage: "calendar")
+                    Label("Calendar", systemImage: selectedTab == 0 ? "calendar.circle.fill" : "calendar")
                 }
                 .tag(0)
-            
+
             InventoryView()
                 .tabItem {
-                    Label("Inventory", systemImage: "refrigerator")
+                    Label("Inventory", systemImage: selectedTab == 1 ? "refrigerator.fill" : "refrigerator")
                 }
                 .tag(1)
-            
+
             RecipeBrowserView()
                 .tabItem {
-                    Label("Recipes", systemImage: "book")
+                    Label("Recipes", systemImage: selectedTab == 2 ? "book.fill" : "book")
                 }
                 .tag(2)
-            
+
             ShoppingListView()
                 .tabItem {
-                    Label("Shopping", systemImage: "cart")
+                    Label("Shopping", systemImage: selectedTab == 3 ? "cart.fill" : "cart")
                 }
                 .tag(3)
-            
+
             SettingsView()
                 .tabItem {
-                    Label("Settings", systemImage: "gear")
+                    Label("Settings", systemImage: selectedTab == 4 ? "gearshape.fill" : "gearshape")
                 }
                 .tag(4)
         }
+        .tint(Color.mpPrimary)
     }
 }
 

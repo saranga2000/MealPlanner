@@ -262,35 +262,35 @@ struct FilterChip: View {
     var count: Int = 0
     var icon: String? = nil
     let action: () -> Void
-    
+
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 4) {
+            HStack(spacing: MPSpacing.xs) {
                 if let icon = icon {
                     Text(icon)
-                        .font(.caption)
+                        .font(.mpCaption)
                 }
-                
+
                 Text(title)
-                    .font(.subheadline)
-                
+                    .font(.mpSubheadline)
+
                 if count > 0 {
                     Text("\(count)")
-                        .font(.caption)
+                        .font(.mpCaption)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
-                        .background(isSelected ? Color.white.opacity(0.3) : Color.gray.opacity(0.2))
-                        .cornerRadius(8)
+                        .background(isSelected ? Color.white.opacity(0.3) : Color.mpTextTertiary.opacity(0.2))
+                        .clipShape(Capsule())
                 }
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .background(isSelected ? Color.accentColor : Color.cardBackground)
-            .foregroundColor(isSelected ? .white : .primary)
-            .cornerRadius(20)
+            .padding(.horizontal, MPSpacing.md)
+            .padding(.vertical, MPSpacing.sm)
+            .background(isSelected ? Color.mpPrimary : Color.mpSurface)
+            .foregroundStyle(isSelected ? .white : Color.mpTextPrimary)
+            .clipShape(Capsule())
             .overlay(
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(isSelected ? Color.clear : Color.gray.opacity(0.2), lineWidth: 1)
+                Capsule()
+                    .stroke(isSelected ? Color.clear : Color.mpTextTertiary.opacity(0.3), lineWidth: 1)
             )
         }
         .buttonStyle(.plain)

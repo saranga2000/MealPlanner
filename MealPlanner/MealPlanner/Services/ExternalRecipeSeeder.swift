@@ -329,7 +329,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_ind_3", title: "Chana Masala", description: "Spicy chickpea curry.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/chana_masala.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
+            image: "https://www.themealdb.com/images/media/meals/tvtxpq1511464705.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
             dietary: [.vegan, .vegetarian], prepMinutes: 10, cookMinutes: 25, servings: 4,
             calories: 280, protein: 12.0, carbs: 38.0, fat: 8.0,
             instructions: ["Sauté onions and spices.", "Add tomatoes and chickpeas.", "Simmer until thickened.", "Garnish with cilantro."],
@@ -337,7 +337,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_ind_4", title: "Aloo Gobi", description: "Potato and cauliflower stir fry.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/aloo_gobi.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
+            image: "https://www.themealdb.com/images/media/meals/73o3vq1765317873.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
             dietary: [.vegan, .vegetarian], prepMinutes: 15, cookMinutes: 25, servings: 4,
             calories: 220, protein: 5.0, carbs: 32.0, fat: 8.0,
             instructions: ["Fry potatoes and cauliflower.", "Add turmeric, cumin, and chili.", "Cook until tender.", "Serve with roti."],
@@ -345,7 +345,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_ind_5", title: "Dal Tadka", description: "Yellow lentils with tempered spices.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/dal_tadka.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
+            image: "https://www.themealdb.com/images/media/meals/wuxrtu1483564410.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
             dietary: [.vegan, .vegetarian], prepMinutes: 10, cookMinutes: 30, servings: 4,
             calories: 250, protein: 14.0, carbs: 36.0, fat: 6.0,
             instructions: ["Boil lentils until soft.", "Fry cumin, garlic, and chili in ghee.", "Pour tempering over lentils.", "Serve with steamed rice."],
@@ -354,7 +354,7 @@ struct ExternalRecipeSeeder {
         // Additional Indian vegetarian
         seeds.append(makeSimpleRecipe(
             id: "seed_ind_6", title: "Baingan Bharta", description: "Smoky roasted eggplant mash with spices.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/baingan_bharta.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
+            image: "https://www.themealdb.com/images/media/meals/urtpqw1487341253.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
             dietary: [.vegan, .vegetarian], prepMinutes: 10, cookMinutes: 35, servings: 4,
             calories: 180, protein: 4.0, carbs: 18.0, fat: 10.0,
             instructions: ["Roast eggplant over flame until charred.", "Peel and mash the flesh.", "Sauté onions, tomatoes, and spices.", "Mix in mashed eggplant and simmer."],
@@ -362,7 +362,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_ind_7", title: "Rajma Masala", description: "Red kidney bean curry in tomato gravy.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/rajma.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
+            image: "https://www.themealdb.com/images/media/meals/sywrsu1511463066.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
             dietary: [.vegan, .vegetarian], prepMinutes: 10, cookMinutes: 35, servings: 4,
             calories: 310, protein: 15.0, carbs: 42.0, fat: 7.0,
             instructions: ["Soak kidney beans overnight and pressure cook.", "Sauté onions, ginger, and garlic.", "Add tomato puree and spices.", "Add beans, simmer until thick."],
@@ -370,7 +370,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_ind_8", title: "Vegetable Biryani", description: "Fragrant layered rice with mixed vegetables.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/veg_biryani.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
+            image: "https://www.themealdb.com/images/media/meals/xrttsx1487339558.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
             dietary: [.vegetarian], prepMinutes: 20, cookMinutes: 40, servings: 4,
             calories: 380, protein: 9.0, carbs: 52.0, fat: 14.0,
             instructions: ["Soak basmati rice for 30 minutes.", "Cook mixed vegetables with whole spices.", "Layer rice and vegetables in pot.", "Seal and cook on low heat (dum)."],
@@ -378,7 +378,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_ind_9", title: "Samosa", description: "Crispy pastry filled with spiced potatoes and peas.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/samosa.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
+            image: "https://www.themealdb.com/images/media/meals/grhn401765687086.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
             dietary: [.vegan, .vegetarian], prepMinutes: 30, cookMinutes: 20, servings: 4,
             calories: 290, protein: 6.0, carbs: 36.0, fat: 14.0,
             instructions: ["Make dough with flour, oil, and water.", "Cook potato-pea filling with cumin and coriander.", "Shape into triangles and fill.", "Deep fry until golden and crispy."],
@@ -386,7 +386,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_ind_10", title: "Paneer Tikka", description: "Marinated paneer cubes grilled with peppers.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/paneer_tikka.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
+            image: "https://www.themealdb.com/images/media/meals/xxpqsy1511452222.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
             dietary: [.vegetarian], prepMinutes: 20, cookMinutes: 15, servings: 4,
             calories: 340, protein: 20.0, carbs: 8.0, fat: 24.0,
             instructions: ["Cut paneer into cubes.", "Marinate in yogurt, tikka spices, and lemon juice.", "Thread onto skewers with peppers and onion.", "Grill or broil until charred."],
@@ -422,7 +422,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_it_4", title: "Pesto Pasta", description: "Fusilli with fresh basil pesto.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/pesto_pasta.jpg", source: "Local", sourceType: .userCreated, cuisine: .italian,
+            image: "https://www.themealdb.com/images/media/meals/wvqpwt1468339226.jpg", source: "Local", sourceType: .userCreated, cuisine: .italian,
             dietary: [.vegetarian], prepMinutes: 10, cookMinutes: 12, servings: 4,
             calories: 480, protein: 14.0, carbs: 46.0, fat: 28.0,
             instructions: ["Blend basil, nuts, cheese, and oil.", "Cook pasta al dente.", "Toss pasta with pesto.", "Top with extra pine nuts."],
@@ -430,7 +430,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_it_5", title: "Caprese Salad", description: "Fresh tomato and mozzarella salad.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/caprese.jpg", source: "Local", sourceType: .userCreated, cuisine: .italian,
+            image: "https://www.themealdb.com/images/media/meals/6cskio1763338156.jpg", source: "Local", sourceType: .userCreated, cuisine: .italian,
             dietary: [.vegetarian], prepMinutes: 10, cookMinutes: 0, servings: 4,
             calories: 220, protein: 12.0, carbs: 6.0, fat: 16.0,
             instructions: ["Slice tomatoes and mozzarella.", "Layer with basil leaves.", "Drizzle with olive oil and balsamic.", "Season with salt and pepper."],
@@ -450,7 +450,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_mex_2", title: "Guacamole & Chips", description: "Fresh avocado dip.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/guacamole.jpg", source: "Local", sourceType: .userCreated, cuisine: .mexican,
+            image: "https://www.themealdb.com/images/media/meals/1549542994.jpg", source: "Local", sourceType: .userCreated, cuisine: .mexican,
             dietary: [.vegan, .vegetarian], prepMinutes: 10, cookMinutes: 0, servings: 4,
             calories: 260, protein: 3.0, carbs: 14.0, fat: 22.0,
             instructions: ["Mash ripe avocados.", "Mix with diced onion, tomato, cilantro.", "Add lime juice and salt.", "Serve with tortilla chips."],
@@ -458,7 +458,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_mex_3", title: "Vegetarian Enchiladas", description: "Tortillas stuffed with beans and cheese.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/enchiladas.jpg", source: "Local", sourceType: .userCreated, cuisine: .mexican,
+            image: "https://www.themealdb.com/images/media/meals/qtuwxu1468233098.jpg", source: "Local", sourceType: .userCreated, cuisine: .mexican,
             dietary: [.vegetarian], prepMinutes: 15, cookMinutes: 25, servings: 4,
             calories: 420, protein: 18.0, carbs: 48.0, fat: 16.0,
             instructions: ["Fill tortillas with beans and corn.", "Roll and place in baking dish.", "Cover with enchilada sauce and cheese.", "Bake until bubbly."],
@@ -474,7 +474,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_mex_5", title: "Quesadilla", description: "Cheesy toasted tortillas.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/quesadilla.jpg", source: "Local", sourceType: .userCreated, cuisine: .mexican,
+            image: "https://www.themealdb.com/images/media/meals/7b862e1763194846.jpg", source: "Local", sourceType: .userCreated, cuisine: .mexican,
             dietary: [.vegetarian], prepMinutes: 5, cookMinutes: 8, servings: 4,
             calories: 310, protein: 14.0, carbs: 28.0, fat: 16.0,
             instructions: ["Place cheese on tortilla.", "Fold in half and fry.", "Cut into wedges.", "Serve with salsa and sour cream."],
@@ -494,7 +494,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_us_2", title: "Mac and Cheese", description: "Creamy homemade macaroni.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/mac_cheese.jpg", source: "Local", sourceType: .userCreated, cuisine: .american,
+            image: "https://www.themealdb.com/images/media/meals/urzj1d1587670726.jpg", source: "Local", sourceType: .userCreated, cuisine: .american,
             dietary: [.vegetarian], prepMinutes: 10, cookMinutes: 20, servings: 4,
             calories: 480, protein: 18.0, carbs: 46.0, fat: 24.0,
             instructions: ["Cook macaroni al dente.", "Make roux with butter and flour.", "Add milk and stir until thick, then add cheese.", "Combine with pasta and bake."],
@@ -510,7 +510,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_us_4", title: "Grilled Cheese", description: "Toasted cheese sandwich.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/grilled_cheese.jpg", source: "Local", sourceType: .userCreated, cuisine: .american,
+            image: "https://www.themealdb.com/images/media/meals/xutquv1505330523.jpg", source: "Local", sourceType: .userCreated, cuisine: .american,
             dietary: [.vegetarian], prepMinutes: 5, cookMinutes: 8, servings: 2,
             calories: 380, protein: 14.0, carbs: 30.0, fat: 22.0,
             instructions: ["Butter one side of each bread slice.", "Place cheese between unbuttered sides.", "Grill in pan until golden on both sides.", "Serve hot."],
@@ -518,7 +518,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_us_5", title: "Caesar Salad", description: "Romaine with parmesan and croutons.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/caesar.jpg", source: "Local", sourceType: .userCreated, cuisine: .american,
+            image: "https://www.themealdb.com/images/media/meals/7ytdtz1784833420.jpg", source: "Local", sourceType: .userCreated, cuisine: .american,
             dietary: [.vegetarian], prepMinutes: 10, cookMinutes: 5, servings: 4,
             calories: 220, protein: 8.0, carbs: 14.0, fat: 16.0,
             instructions: ["Chop romaine lettuce.", "Toss with Caesar dressing.", "Top with croutons and shaved parmesan.", "Serve immediately."],
@@ -530,7 +530,7 @@ struct ExternalRecipeSeeder {
         // ═══════════════════════════════════════════════════════════════
         seeds.append(makeSimpleRecipe(
             id: "seed_th_1", title: "Pad Thai", description: "Stir-fried rice noodles with tamarind sauce.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/pad_thai.jpg", source: "Local", sourceType: .userCreated, cuisine: .thai,
+            image: "https://www.themealdb.com/images/media/meals/rg9ze01763479093.jpg", source: "Local", sourceType: .userCreated, cuisine: .thai,
             dietary: [.vegan, .vegetarian], prepMinutes: 15, cookMinutes: 10, servings: 4,
             calories: 380, protein: 12.0, carbs: 52.0, fat: 14.0,
             instructions: ["Soak rice noodles in warm water.", "Stir fry tofu until crispy.", "Add noodles, egg, and pad thai sauce.", "Toss with peanuts and bean sprouts."],
@@ -538,7 +538,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_th_2", title: "Thai Green Curry", description: "Coconut curry with vegetables and basil.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/green_curry.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .thai,
+            image: "https://www.themealdb.com/images/media/meals/sstssx1487349585.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .thai,
             dietary: [.none], prepMinutes: 15, cookMinutes: 20, servings: 4,
             calories: 450, protein: 28.0, carbs: 18.0, fat: 30.0,
             instructions: ["Fry green curry paste in coconut cream.", "Add chicken and cook through.", "Pour in coconut milk with vegetables.", "Finish with Thai basil and fish sauce."],
@@ -546,7 +546,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_th_3", title: "Tom Yum Soup", description: "Hot and sour prawn soup with lemongrass.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/tom_yum.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .thai,
+            image: "https://www.themealdb.com/images/media/meals/l50vz41763422681.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .thai,
             dietary: [.none], prepMinutes: 10, cookMinutes: 15, servings: 4,
             calories: 180, protein: 20.0, carbs: 8.0, fat: 6.0,
             instructions: ["Bring stock to boil with lemongrass and galangal.", "Add mushrooms and tomatoes.", "Add prawns and cook until pink.", "Season with lime juice, fish sauce, and chili."],
@@ -554,7 +554,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_th_4", title: "Massaman Curry", description: "Rich peanut curry with potatoes.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/massaman.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .thai,
+            image: "https://www.themealdb.com/images/media/meals/tvttqv1504640475.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .thai,
             dietary: [.none], prepMinutes: 15, cookMinutes: 40, servings: 4,
             calories: 520, protein: 30.0, carbs: 32.0, fat: 28.0,
             instructions: ["Fry massaman paste in oil.", "Add beef and coat with paste.", "Pour in coconut milk, add potatoes and peanuts.", "Simmer until beef is tender and potatoes cooked."],
@@ -562,7 +562,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_th_5", title: "Thai Pumpkin Soup", description: "Creamy coconut pumpkin soup with lemongrass.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/thai_pumpkin.jpg", source: "Local", sourceType: .userCreated, cuisine: .thai,
+            image: "https://www.themealdb.com/images/media/meals/1brbso1763585098.jpg", source: "Local", sourceType: .userCreated, cuisine: .thai,
             dietary: [.vegan, .vegetarian], prepMinutes: 10, cookMinutes: 25, servings: 4,
             calories: 220, protein: 4.0, carbs: 24.0, fat: 12.0,
             instructions: ["Sauté onion, ginger, and lemongrass.", "Add pumpkin and coconut milk.", "Simmer until pumpkin is tender.", "Blend smooth and season with lime."],
@@ -582,7 +582,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_jp_2", title: "Chicken Karaage", description: "Japanese fried chicken with ginger marinade.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/karaage.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .japanese,
+            image: "https://www.themealdb.com/images/media/meals/tyywsw1505930373.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .japanese,
             dietary: [.none], prepMinutes: 20, cookMinutes: 10, servings: 4,
             calories: 400, protein: 28.0, carbs: 20.0, fat: 22.0,
             instructions: ["Cut chicken thigh into bite-size pieces.", "Marinate in soy, sake, ginger, and garlic.", "Coat in cornstarch.", "Deep fry until golden and crispy."],
@@ -590,7 +590,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_jp_3", title: "Teriyaki Salmon", description: "Glazed salmon with sweet soy teriyaki.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/teriyaki_salmon.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .japanese,
+            image: "https://www.themealdb.com/images/media/meals/xxyupu1468262513.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .japanese,
             dietary: [.none, .dairyFree], prepMinutes: 10, cookMinutes: 15, servings: 4,
             calories: 360, protein: 32.0, carbs: 14.0, fat: 18.0,
             instructions: ["Season salmon fillets.", "Pan sear skin-side down.", "Add teriyaki sauce and glaze.", "Serve with steamed rice."],
@@ -598,7 +598,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_jp_4", title: "Japanese Gohan Rice", description: "Perfectly steamed Japanese white rice.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/gohan.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .japanese,
+            image: "https://www.themealdb.com/images/media/meals/kw92t41604181871.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .japanese,
             dietary: [.vegan, .vegetarian], prepMinutes: 5, cookMinutes: 20, servings: 4,
             calories: 240, protein: 5.0, carbs: 52.0, fat: 0.5,
             instructions: ["Wash rice until water runs clear.", "Soak for 30 minutes.", "Cook with exact water ratio.", "Let rest covered for 10 minutes."],
@@ -606,7 +606,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_jp_5", title: "Katsu Curry", description: "Breaded chicken cutlet with Japanese curry sauce.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/katsu_curry.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .japanese,
+            image: "https://www.themealdb.com/images/media/meals/lwsnkl1604181187.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .japanese,
             dietary: [.none], prepMinutes: 20, cookMinutes: 25, servings: 4,
             calories: 620, protein: 32.0, carbs: 56.0, fat: 28.0,
             instructions: ["Bread chicken with flour, egg, and panko.", "Deep fry until golden.", "Make curry sauce with onion, carrot, and curry roux.", "Serve katsu over rice with curry."],
@@ -662,7 +662,7 @@ struct ExternalRecipeSeeder {
         // ═══════════════════════════════════════════════════════════════
         seeds.append(makeSimpleRecipe(
             id: "seed_med_1", title: "Greek Salad", description: "Fresh salad with feta and olives.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/greek_salad.jpg", source: "Local", sourceType: .userCreated, cuisine: .mediterranean,
+            image: "https://www.themealdb.com/images/media/meals/k29viq1585565980.jpg", source: "Local", sourceType: .userCreated, cuisine: .mediterranean,
             dietary: [.vegetarian], prepMinutes: 10, cookMinutes: 0, servings: 4,
             calories: 230, protein: 8.0, carbs: 10.0, fat: 18.0,
             instructions: ["Chop tomatoes, cucumber, and red onion.", "Add kalamata olives and feta cubes.", "Drizzle with olive oil and oregano.", "Season with salt and pepper."],
@@ -670,7 +670,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_med_2", title: "Moussaka", description: "Layered eggplant bake with meat sauce.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/moussaka.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .mediterranean,
+            image: "https://www.themealdb.com/images/media/meals/ctg8jd1585563097.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .mediterranean,
             dietary: [.none], prepMinutes: 30, cookMinutes: 45, servings: 6,
             calories: 480, protein: 24.0, carbs: 28.0, fat: 28.0,
             instructions: ["Slice and salt eggplant, let drain.", "Brown lamb mince with onion and tomatoes.", "Layer eggplant and meat in baking dish.", "Top with béchamel sauce and bake."],
@@ -678,7 +678,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_med_3", title: "Spanakopita", description: "Flaky spinach and feta pie.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/spanakopita.jpg", source: "Local", sourceType: .userCreated, cuisine: .mediterranean,
+            image: "https://www.themealdb.com/images/media/meals/wspuvp1511303478.jpg", source: "Local", sourceType: .userCreated, cuisine: .mediterranean,
             dietary: [.vegetarian], prepMinutes: 20, cookMinutes: 35, servings: 6,
             calories: 320, protein: 12.0, carbs: 24.0, fat: 20.0,
             instructions: ["Sauté spinach with onion and dill.", "Mix with crumbled feta and eggs.", "Layer phyllo sheets brushed with butter.", "Fill, fold, and bake until golden."],
@@ -686,7 +686,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_med_4", title: "Lamb Souvlaki", description: "Grilled lamb skewers with tzatziki.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/souvlaki.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .mediterranean,
+            image: "https://www.themealdb.com/images/media/meals/rjhf741585564676.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .mediterranean,
             dietary: [.none], prepMinutes: 20, cookMinutes: 12, servings: 4,
             calories: 420, protein: 32.0, carbs: 8.0, fat: 28.0,
             instructions: ["Cube lamb and marinate in olive oil, lemon, and oregano.", "Thread onto skewers with peppers.", "Grill until charred and cooked through.", "Serve with pita and tzatziki."],
@@ -694,7 +694,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_med_5", title: "Gigantes Plaki", description: "Baked giant beans in tomato sauce.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/gigantes.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .mediterranean,
+            image: "https://www.themealdb.com/images/media/meals/b79r6f1585566277.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .mediterranean,
             dietary: [.vegan, .vegetarian], prepMinutes: 15, cookMinutes: 60, servings: 4,
             calories: 310, protein: 16.0, carbs: 44.0, fat: 8.0,
             instructions: ["Soak giant beans overnight.", "Sauté onion, garlic, and carrot.", "Add tomato sauce, herbs, and beans.", "Bake until beans are tender and sauce is thick."],
@@ -706,7 +706,7 @@ struct ExternalRecipeSeeder {
         // ═══════════════════════════════════════════════════════════════
         seeds.append(makeSimpleRecipe(
             id: "seed_fr_1", title: "Ratatouille", description: "Provençal vegetable stew.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/ratatouille.jpg", source: "Local", sourceType: .userCreated, cuisine: .french,
+            image: "https://www.themealdb.com/images/media/meals/wrpwuu1511786491.jpg", source: "Local", sourceType: .userCreated, cuisine: .french,
             dietary: [.vegan, .vegetarian], prepMinutes: 20, cookMinutes: 40, servings: 4,
             calories: 180, protein: 4.0, carbs: 20.0, fat: 10.0,
             instructions: ["Dice eggplant, zucchini, and bell peppers.", "Sauté each vegetable separately.", "Combine with tomato sauce and herbs de Provence.", "Simmer gently until tender."],
@@ -714,7 +714,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_fr_2", title: "Quiche Lorraine", description: "Savory custard tart with bacon and cheese.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/quiche.jpg", source: "Local", sourceType: .userCreated, cuisine: .french,
+            image: "https://www.themealdb.com/images/media/meals/ryspuw1511786688.jpg", source: "Local", sourceType: .userCreated, cuisine: .french,
             dietary: [.none], prepMinutes: 20, cookMinutes: 35, servings: 6,
             calories: 420, protein: 16.0, carbs: 24.0, fat: 30.0,
             instructions: ["Line tart pan with pastry dough.", "Cook lardons until crispy.", "Whisk eggs, cream, and nutmeg.", "Fill with bacon and custard, bake until set."],
@@ -722,7 +722,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_fr_3", title: "Coq au Vin", description: "Chicken braised in red wine.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/coq_au_vin.jpg", source: "Local", sourceType: .userCreated, cuisine: .french,
+            image: "https://www.themealdb.com/images/media/meals/qstyvs1505931190.jpg", source: "Local", sourceType: .userCreated, cuisine: .french,
             dietary: [.none], prepMinutes: 20, cookMinutes: 60, servings: 4,
             calories: 520, protein: 36.0, carbs: 12.0, fat: 26.0,
             instructions: ["Brown chicken pieces in butter.", "Sauté mushrooms, onions, and bacon.", "Deglaze with red wine.", "Braise covered until chicken is tender."],
@@ -730,7 +730,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_fr_4", title: "French Onion Soup", description: "Caramelized onion soup with Gruyère crouton.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/onion_soup.jpg", source: "Local", sourceType: .userCreated, cuisine: .french,
+            image: "https://www.themealdb.com/images/media/meals/xvrrux1511783685.jpg", source: "Local", sourceType: .userCreated, cuisine: .french,
             dietary: [.vegetarian], prepMinutes: 15, cookMinutes: 50, servings: 4,
             calories: 350, protein: 14.0, carbs: 32.0, fat: 18.0,
             instructions: ["Slowly caramelize sliced onions in butter.", "Add white wine and beef stock.", "Simmer for 30 minutes.", "Ladle into bowls, top with bread and Gruyère, broil."],
@@ -738,7 +738,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_fr_5", title: "Crêpes", description: "Thin French pancakes with sweet or savory filling.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/crepes.jpg", source: "Local", sourceType: .userCreated, cuisine: .french,
+            image: "https://www.themealdb.com/images/media/meals/rwuyqx1511383174.jpg", source: "Local", sourceType: .userCreated, cuisine: .french,
             dietary: [.vegetarianWithEggs], prepMinutes: 10, cookMinutes: 20, servings: 4,
             calories: 280, protein: 8.0, carbs: 36.0, fat: 12.0,
             instructions: ["Whisk flour, eggs, milk, and melted butter.", "Rest batter for 30 minutes.", "Cook thin crêpes in buttered pan.", "Fill with Nutella, fruit, or ham and cheese."],
@@ -750,7 +750,7 @@ struct ExternalRecipeSeeder {
         // ═══════════════════════════════════════════════════════════════
         seeds.append(makeSimpleRecipe(
             id: "seed_me_1", title: "Falafel", description: "Crispy chickpea fritters with herbs.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/falafel.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .middleEastern,
+            image: "https://www.themealdb.com/images/media/meals/u5e9qq1763795441.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .middleEastern,
             dietary: [.vegan, .vegetarian], prepMinutes: 20, cookMinutes: 10, servings: 4,
             calories: 340, protein: 14.0, carbs: 38.0, fat: 16.0,
             instructions: ["Soak chickpeas overnight (do not cook).", "Blend with parsley, cilantro, garlic, and cumin.", "Shape into balls or patties.", "Deep fry until golden brown."],
@@ -758,7 +758,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_me_2", title: "Shakshuka", description: "Eggs poached in spiced tomato sauce.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/shakshuka.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .middleEastern,
+            image: "https://www.themealdb.com/images/media/meals/g373701551450225.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .middleEastern,
             dietary: [.vegetarianWithEggs], prepMinutes: 10, cookMinutes: 20, servings: 4,
             calories: 280, protein: 14.0, carbs: 18.0, fat: 16.0,
             instructions: ["Sauté onion, garlic, and bell pepper.", "Add cumin, paprika, and crushed tomatoes.", "Simmer until slightly thickened.", "Crack eggs into sauce, cover and cook until set."],
@@ -766,7 +766,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_me_3", title: "Hummus", description: "Creamy chickpea dip with tahini.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/hummus.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .middleEastern,
+            image: "https://www.themealdb.com/images/media/meals/gpon5u1763801180.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .middleEastern,
             dietary: [.vegan, .vegetarian], prepMinutes: 10, cookMinutes: 0, servings: 6,
             calories: 180, protein: 8.0, carbs: 16.0, fat: 10.0,
             instructions: ["Blend chickpeas with tahini, lemon juice, and garlic.", "Add ice water gradually for smooth texture.", "Season with salt and cumin.", "Serve drizzled with olive oil and paprika."],
@@ -774,7 +774,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_me_4", title: "Lamb Tagine", description: "Slow-cooked Moroccan lamb with apricots.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/tagine.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .middleEastern,
+            image: "https://www.themealdb.com/images/media/meals/yuwtuu1511295751.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .middleEastern,
             dietary: [.none], prepMinutes: 20, cookMinutes: 90, servings: 4,
             calories: 520, protein: 34.0, carbs: 32.0, fat: 26.0,
             instructions: ["Brown lamb pieces in olive oil.", "Add onion, garlic, and Moroccan spices.", "Add tomatoes, dried apricots, and stock.", "Cover and slow cook until lamb is tender."],
@@ -782,7 +782,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_me_5", title: "Tabbouleh", description: "Fresh parsley and bulgur salad.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/tabbouleh.jpg", source: "Local", sourceType: .userCreated, cuisine: .middleEastern,
+            image: "https://www.themealdb.com/images/media/meals/qxytrx1511304021.jpg", source: "Local", sourceType: .userCreated, cuisine: .middleEastern,
             dietary: [.vegan, .vegetarian], prepMinutes: 15, cookMinutes: 0, servings: 4,
             calories: 170, protein: 5.0, carbs: 24.0, fat: 8.0,
             instructions: ["Soak bulgur wheat in hot water.", "Finely chop parsley, mint, tomato, and onion.", "Combine with drained bulgur.", "Dress with olive oil and lemon juice."],
@@ -794,7 +794,7 @@ struct ExternalRecipeSeeder {
         // ═══════════════════════════════════════════════════════════════
         seeds.append(makeSimpleRecipe(
             id: "seed_kr_1", title: "Bibimbap", description: "Mixed rice bowl with vegetables and gochujang.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/bibimbap.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
+            image: "https://www.themealdb.com/images/media/meals/wuyd2h1765655837.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
             dietary: [.vegetarianWithEggs], prepMinutes: 20, cookMinutes: 15, servings: 4,
             calories: 480, protein: 16.0, carbs: 62.0, fat: 18.0,
             instructions: ["Cook rice and prepare vegetable toppings.", "Sauté spinach, carrots, zucchini, and bean sprouts separately.", "Arrange toppings over rice with fried egg.", "Serve with gochujang sauce, mix before eating."],
@@ -802,7 +802,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_kr_2", title: "Kimchi Jjigae", description: "Spicy kimchi stew with tofu and pork.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/kimchi_jjigae.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
+            image: "https://www.themealdb.com/images/media/meals/1529445893.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
             dietary: [.none], prepMinutes: 10, cookMinutes: 25, servings: 4,
             calories: 350, protein: 22.0, carbs: 18.0, fat: 20.0,
             instructions: ["Sauté pork belly slices until golden.", "Add aged kimchi and stir-fry.", "Pour in water or stock.", "Add tofu cubes and simmer."],
@@ -810,7 +810,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_kr_3", title: "Japchae", description: "Stir-fried glass noodles with vegetables.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/japchae.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
+            image: "https://www.themealdb.com/images/media/meals/wrustq1511475474.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
             dietary: [.vegan, .vegetarian], prepMinutes: 15, cookMinutes: 15, servings: 4,
             calories: 320, protein: 8.0, carbs: 48.0, fat: 12.0,
             instructions: ["Soak sweet potato noodles in hot water.", "Stir-fry spinach, carrots, mushrooms, and peppers separately.", "Cook noodles and toss with soy sauce and sesame oil.", "Combine everything and garnish with sesame seeds."],
@@ -818,7 +818,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_kr_4", title: "Korean Fried Chicken", description: "Twice-fried chicken with sweet-spicy glaze.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/kfc.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
+            image: "https://www.themealdb.com/images/media/meals/40r49m1763197022.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
             dietary: [.none], prepMinutes: 20, cookMinutes: 25, servings: 4,
             calories: 520, protein: 30.0, carbs: 32.0, fat: 28.0,
             instructions: ["Coat chicken wings in cornstarch batter.", "First fry at 160°C until cooked through.", "Rest, then fry again at 190°C for crispiness.", "Toss in gochujang-honey glaze."],
@@ -826,7 +826,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_kr_5", title: "Bulgogi", description: "Marinated grilled beef with sweet soy flavor.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/bulgogi.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
+            image: "https://www.themealdb.com/images/media/meals/kyuxew1763479470.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
             dietary: [.none, .dairyFree], prepMinutes: 15, cookMinutes: 10, servings: 4,
             calories: 380, protein: 28.0, carbs: 22.0, fat: 18.0,
             instructions: ["Slice beef thin against the grain.", "Marinate in soy sauce, sugar, sesame oil, garlic, and pear.", "Grill or pan-fry until caramelized.", "Serve with rice and lettuce wraps."],
@@ -834,7 +834,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_kr_6", title: "Tteokbokki", description: "Spicy rice cakes in gochujang sauce.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/tteokbokki.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
+            image: "https://www.themealdb.com/images/media/meals/fycrai1782690897.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
             dietary: [.vegan, .vegetarian], prepMinutes: 5, cookMinutes: 15, servings: 4,
             calories: 340, protein: 6.0, carbs: 56.0, fat: 8.0,
             instructions: ["Soak rice cakes if using dried.", "Bring stock to boil with gochujang and sugar.", "Add rice cakes and simmer until soft.", "Add fish cakes if desired, garnish with spring onion."],
@@ -842,7 +842,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_kr_7", title: "Kimchi Fried Rice", description: "Quick fried rice with kimchi and egg.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/kimchi_rice.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
+            image: "https://www.themealdb.com/images/media/meals/wuyd2h1765655837.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
             dietary: [.vegetarianWithEggs], prepMinutes: 5, cookMinutes: 10, servings: 2,
             calories: 420, protein: 14.0, carbs: 56.0, fat: 16.0,
             instructions: ["Stir-fry chopped kimchi in sesame oil.", "Add day-old rice and break up clumps.", "Season with soy sauce and gochugaru.", "Top with a fried egg and sesame seeds."],
@@ -850,7 +850,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_kr_8", title: "Doenjang Jjigae", description: "Fermented soybean paste stew.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/doenjang.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
+            image: "https://www.themealdb.com/images/media/meals/tnwy8m1628770384.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
             dietary: [.vegetarian], prepMinutes: 10, cookMinutes: 20, servings: 4,
             calories: 280, protein: 16.0, carbs: 22.0, fat: 14.0,
             instructions: ["Sauté onion and zucchini in sesame oil.", "Add doenjang paste and anchovy stock.", "Add tofu, potato, and mushrooms.", "Simmer until vegetables are tender."],
@@ -858,7 +858,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_kr_9", title: "Korean Pancakes (Pajeon)", description: "Crispy scallion pancakes.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/pajeon.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
+            image: "https://www.themealdb.com/images/media/meals/rwuyqx1511383174.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
             dietary: [.vegetarianWithEggs], prepMinutes: 10, cookMinutes: 10, servings: 4,
             calories: 260, protein: 8.0, carbs: 32.0, fat: 12.0,
             instructions: ["Mix flour, egg, and ice water into thin batter.", "Fold in sliced scallions.", "Pour into hot oiled pan and cook until crispy.", "Flip and cook other side, serve with dipping sauce."],
@@ -866,7 +866,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_kr_10", title: "Sundubu Jjigae", description: "Soft tofu stew with seafood.",
-            image: "https://www.themealdb.com/images/media/meals/user-media/sundubu.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
+            image: "https://www.themealdb.com/images/media/meals/1525874812.jpg", source: "Local", sourceType: .userCreated, cuisine: .korean,
             dietary: [.none], prepMinutes: 10, cookMinutes: 15, servings: 4,
             calories: 290, protein: 22.0, carbs: 12.0, fat: 16.0,
             instructions: ["Sauté garlic and gochugaru in sesame oil.", "Add stock and bring to boil.", "Add soft tofu, clams, and shrimp.", "Crack an egg in at the end, serve bubbling."],

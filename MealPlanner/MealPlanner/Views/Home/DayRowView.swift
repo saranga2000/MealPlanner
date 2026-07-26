@@ -7,24 +7,29 @@ struct DayRowView: View {
     let onTap: () -> Void
     let onMealComplete: (PlannedMeal) -> Void
     var onAddMeal: ((MealType) -> Void)?
-    
+
     private var hasMeals: Bool {
         !meals.isEmpty
     }
-    
+
     private var completedCount: Int {
         meals.filter { $0.isCompleted }.count
     }
-    
+
     private var isPast: Bool {
         Calendar.current.compare(date, to: Date(), toGranularity: .day) == .orderedAscending
     }
-    
+
     private var missingMealTypes: [MealType] {
         let existingTypes = Set(meals.map { $0.mealType })
         return [.breakfast, .lunch, .dinner].filter { !existingTypes.contains($0) }
     }
-    
+
+    private var dailyCalories: Int? {
+        let cals = meals.compactMap { $0.recipe?.caloriesPerServing }
+        return cals.isEmpty ? nil : Int(cals.reduce(0, +))
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             // Header
@@ -32,18 +37,30 @@ struct DayRowView: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(date.fullDayName)
-                            .font(.headline)
-                            .foregroundColor(date.isToday ? .accentColor : .primary)
-                        
-                        Text(date.formattedDate)
-                            .font(.caption)
-                            .foregroundColor(.secondary)
+                            .font(.mpHeadline)
+                            .foregroundStyle(date.isToday ? Color.mpPrimary : Color.mpTextPrimary)
+
+                        HStack(spacing: MPSpacing.sm) {
+                            Text(date.formattedDate)
+                                .font(.mpCaption)
+                                .foregroundStyle(Color.mpTextSecondary)
+
+                            if let cal = dailyCalories {
+                                HStack(spacing: 2) {
+                                    Image(systemName: "flame.fill")
+                                        .font(.caption2)
+                                    Text("\(cal) cal")
+                                        .font(.mpCaptionBold)
+                                }
+                                .foregroundStyle(Color.mpCalorie)
+                            }
+                        }
                     }
-                    
+
                     Spacer()
-                    
+
                     // Meal indicators
-                    HStack(spacing: 8) {
+                    HStack(spacing: MPSpacing.sm) {
                         ForEach([MealType.breakfast, .lunch, .dinner], id: \.self) { mealType in
                             if let meal = meals.first(where: { $0.mealType == mealType }) {
                                 MealIndicator(
@@ -58,21 +75,21 @@ struct DayRowView: View {
                             }
                         }
                     }
-                    
+
                     Image(systemName: "chevron.right")
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(Color.mpTextTertiary)
                         .rotationEffect(.degrees(isExpanded ? 90 : 0))
                 }
-                .padding()
-                .background(date.isToday ? Color.accentColor.opacity(0.1) : Color.cardBackground)
-                .cornerRadius(isExpanded ? 12 : 12)
+                .padding(MPSpacing.md)
+                .background(date.isToday ? Color.mpPrimary.opacity(0.08) : Color.mpSurface)
+                .clipShape(RoundedRectangle(cornerRadius: MPCornerRadius.medium))
             }
             .buttonStyle(.plain)
-            
+
             // Expanded content
             if isExpanded {
-                VStack(spacing: 8) {
+                VStack(spacing: MPSpacing.sm) {
                     if hasMeals {
                         ForEach(meals.sorted { $0.mealType.sortOrder < $1.mealType.sortOrder }) { meal in
                             MealCardView(
@@ -82,19 +99,19 @@ struct DayRowView: View {
                             )
                         }
                     }
-                    
+
                     // Add meal buttons for missing meal types
                     if !isPast || date.isToday, let addMeal = onAddMeal {
                         if !missingMealTypes.isEmpty {
-                            VStack(spacing: 8) {
+                            VStack(spacing: MPSpacing.sm) {
                                 if meals.isEmpty {
                                     Text("No meals planned")
-                                        .font(.subheadline)
-                                        .foregroundColor(.secondary)
-                                        .padding(.top, 8)
+                                        .font(.mpSubheadline)
+                                        .foregroundStyle(Color.mpTextSecondary)
+                                        .padding(.top, MPSpacing.sm)
                                 }
-                                
-                                HStack(spacing: 12) {
+
+                                HStack(spacing: MPSpacing.md) {
                                     ForEach(missingMealTypes, id: \.self) { mealType in
                                         Button {
                                             addMeal(mealType)
@@ -102,31 +119,38 @@ struct DayRowView: View {
                                             HStack(spacing: 6) {
                                                 Text(mealType.emoji)
                                                 Text("Add \(mealType.rawValue)")
-                                                    .font(.caption)
+                                                    .font(.mpCaption)
                                             }
-                                            .padding(.horizontal, 12)
-                                            .padding(.vertical, 8)
+                                            .padding(.horizontal, MPSpacing.md)
+                                            .padding(.vertical, MPSpacing.sm)
                                             .background(mealType.color.opacity(0.15))
-                                            .foregroundColor(mealType.color)
-                                            .cornerRadius(8)
+                                            .foregroundStyle(mealType.color)
+                                            .clipShape(RoundedRectangle(cornerRadius: MPCornerRadius.small))
                                         }
                                     }
                                 }
-                                .padding(.vertical, 8)
+                                .padding(.vertical, MPSpacing.sm)
                             }
                         }
                     } else if meals.isEmpty {
                         EmptyMealsView(date: date, onAddMeal: nil)
                     }
                 }
-                .padding(.horizontal)
-                .padding(.bottom, 12)
-                .background(Color.cardBackground)
-                .cornerRadius(12, corners: [.bottomLeft, .bottomRight])
+                .padding(.horizontal, MPSpacing.md)
+                .padding(.bottom, MPSpacing.md)
+                .background(Color.mpSurface)
+                .clipShape(
+                    .rect(
+                        topLeadingRadius: 0,
+                        bottomLeadingRadius: MPCornerRadius.medium,
+                        bottomTrailingRadius: MPCornerRadius.medium,
+                        topTrailingRadius: 0
+                    )
+                )
             }
         }
-        .background(Color.cardBackground)
-        .cornerRadius(12)
+        .background(Color.mpSurface)
+        .clipShape(RoundedRectangle(cornerRadius: MPCornerRadius.medium))
         .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
         .opacity(isPast && !date.isToday ? 0.7 : 1)
     }
@@ -137,21 +161,21 @@ struct MealIndicator: View {
     let mealType: MealType
     var isCompleted: Bool = false
     var isEmpty: Bool = false
-    
+
     var body: some View {
         ZStack {
             Circle()
-                .fill(isEmpty ? Color.gray.opacity(0.2) : mealType.color.opacity(isCompleted ? 1 : 0.3))
+                .fill(isEmpty ? Color.mpTextTertiary.opacity(0.2) : mealType.color.opacity(isCompleted ? 1 : 0.3))
                 .frame(width: 24, height: 24)
-            
+
             if isCompleted {
                 Image(systemName: "checkmark")
                     .font(.caption2.weight(.bold))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
             } else if !isEmpty {
                 Text(mealType.shortName)
                     .font(.system(size: 9, weight: .medium))
-                    .foregroundColor(mealType.color)
+                    .foregroundStyle(mealType.color)
             }
         }
     }
@@ -161,33 +185,33 @@ struct MealIndicator: View {
 struct EmptyMealsView: View {
     let date: Date
     var onAddMeal: ((MealType) -> Void)?
-    
+
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: MPSpacing.sm) {
             Image(systemName: "fork.knife")
                 .font(.title)
-                .foregroundColor(.secondary)
-            
+                .foregroundStyle(Color.mpTextTertiary)
+
             Text("No meals planned")
-                .font(.subheadline)
-                .foregroundColor(.secondary)
-            
+                .font(.mpSubheadline)
+                .foregroundStyle(Color.mpTextSecondary)
+
             if let addMeal = onAddMeal {
-                HStack(spacing: 8) {
+                HStack(spacing: MPSpacing.sm) {
                     ForEach([MealType.breakfast, .lunch, .dinner], id: \.self) { mealType in
                         Button {
                             addMeal(mealType)
                         } label: {
                             Text("Add \(mealType.rawValue)")
-                                .font(.caption)
-                                .foregroundColor(.accentColor)
+                                .font(.mpCaption)
+                                .foregroundStyle(Color.mpPrimary)
                         }
                     }
                 }
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 24)
+        .padding(.vertical, MPSpacing.lg)
     }
 }
 
@@ -201,7 +225,7 @@ extension MealType {
         case .snack: return .purple
         }
     }
-    
+
     var shortName: String {
         switch self {
         case .breakfast: return "B"
@@ -233,7 +257,7 @@ extension MealType {
             onMealComplete: { _ in },
             onAddMeal: { _ in }
         )
-        
+
         DayRowView(
             date: Date().addingTimeInterval(86400),
             meals: [],
@@ -244,4 +268,5 @@ extension MealType {
         )
     }
     .padding()
+    .background(Color.mpBackground)
 }

@@ -5,15 +5,13 @@ struct RecipeCardView: View {
     let isFavorite: Bool
     let onTap: () -> Void
     let onToggleFavorite: () -> Void
-    
+
     var body: some View {
         Button(action: onTap) {
-            VStack(alignment: .leading, spacing: 8) {
-                // Image placeholder or actual image
-                ZStack {
-                    Rectangle()
-                        .fill(Color.gray.opacity(0.2))
-                    
+            VStack(alignment: .leading, spacing: 0) {
+                // Food photo — 16:10 aspect ratio, fills 60% of card
+                ZStack(alignment: .bottom) {
+                    // Image layer
                     if let imageURL = recipe.imageURL, let url = URL(string: imageURL) {
                         AsyncImage(url: url) { phase in
                             switch phase {
@@ -21,19 +19,48 @@ struct RecipeCardView: View {
                                 image
                                     .resizable()
                                     .aspectRatio(contentMode: .fill)
+                                    .transition(.opacity.animation(.easeIn(duration: 0.25)))
                             case .failure:
-                                imagePlaceholder
+                                RecipeImagePlaceholder()
                             case .empty:
-                                ProgressView()
+                                RecipeImagePlaceholder()
+                                    .shimmer()
                             @unknown default:
-                                imagePlaceholder
+                                RecipeImagePlaceholder()
                             }
                         }
                     } else {
-                        imagePlaceholder
+                        RecipeImagePlaceholder()
                     }
-                    
-                    // Source badge
+
+                    // Gradient overlay at bottom for cuisine badge + cook time
+                    LinearGradient(
+                        colors: [.clear, .black.opacity(0.6)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                    .frame(height: 56)
+
+                    // Bottom overlay content: cuisine badge + cook time
+                    HStack {
+                        if let cuisine = recipe.cuisineType {
+                            Text(cuisine.rawValue)
+                                .font(.mpCaptionBold)
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, MPSpacing.sm)
+                                .padding(.vertical, MPSpacing.xs)
+                                .background(.white.opacity(0.2))
+                                .clipShape(Capsule())
+                        }
+                        Spacer()
+                        Label(recipe.totalTimeFormatted, systemImage: "clock")
+                            .font(.mpCaptionBold)
+                            .foregroundStyle(.white)
+                    }
+                    .padding(.horizontal, MPSpacing.sm)
+                    .padding(.bottom, MPSpacing.sm)
+
+                    // Top overlay: favorite + source badge
                     VStack {
                         HStack {
                             favoriteButton
@@ -41,98 +68,110 @@ struct RecipeCardView: View {
                             if recipe.youtubeVideoId != nil {
                                 Image(systemName: "play.circle.fill")
                                     .font(.title2)
-                                    .foregroundColor(.white)
+                                    .foregroundStyle(.white)
                                     .shadow(radius: 2)
-                                    .padding(8)
                             }
                             SourceBadge(source: recipe.sourceType)
-                                .padding(8)
                         }
+                        .padding(MPSpacing.sm)
                         Spacer()
                     }
                 }
-                .frame(height: 120)
+                .aspectRatio(16.0/10.0, contentMode: .fill)
                 .clipped()
-                .cornerRadius(12, corners: [.topLeft, .topRight])
-                
-                // Content
-                VStack(alignment: .leading, spacing: 4) {
+
+                // Content section
+                VStack(alignment: .leading, spacing: MPSpacing.xs) {
                     Text(recipe.title)
-                        .font(.subheadline)
-                        .fontWeight(.semibold)
+                        .font(.mpHeadline)
+                        .foregroundStyle(Color.mpTextPrimary)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
-                    
-                    HStack(spacing: 8) {
-                        Label("\(recipe.prepTimeMinutes + recipe.cookTimeMinutes) min", systemImage: "clock")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                        
-                        Label("\(recipe.servings)", systemImage: "person.2")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
+
+                    if let desc = recipe.descriptionText, !desc.isEmpty {
+                        Text(desc)
+                            .font(.mpCaption)
+                            .foregroundStyle(Color.mpTextSecondary)
+                            .lineLimit(2)
                     }
-                    
-                    if let cuisine = recipe.cuisineType {
-                        Text(cuisine.rawValue)
-                            .font(.caption2)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 2)
-                            .background(Color.accentColor.opacity(0.1))
-                            .foregroundColor(.accentColor)
-                            .cornerRadius(4)
+
+                    // Calorie badge + dietary pill
+                    HStack(spacing: MPSpacing.sm) {
+                        if recipe.hasNutritionalData, let cal = recipe.caloriesPerServing {
+                            HStack(spacing: MPSpacing.xs) {
+                                Image(systemName: "flame.fill")
+                                    .font(.caption2)
+                                    .foregroundStyle(Color.mpCalorie)
+                                Text("\(Int(cal)) cal")
+                                    .font(.mpCaptionBold)
+                                    .foregroundStyle(Color.mpCalorie)
+                            }
+                        }
+
+                        if let pill = dietaryPillText {
+                            Text(pill)
+                                .font(.mpCaptionBold)
+                                .foregroundStyle(Color.mpPrimary)
+                                .padding(.horizontal, MPSpacing.sm)
+                                .padding(.vertical, 2)
+                                .background(Color.mpPrimary.opacity(0.12))
+                                .clipShape(Capsule())
+                        }
+
+                        Spacer()
                     }
                 }
-                .padding(.horizontal, 12)
-                .padding(.bottom, 12)
+                .padding(.horizontal, MPSpacing.md)
+                .padding(.vertical, MPSpacing.sm)
             }
-            .background(Color.cardBackground)
-            .cornerRadius(12)
-            .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
+            .background(Color.mpSurface)
+            .clipShape(RoundedRectangle(cornerRadius: MPCornerRadius.card))
+            .shadow(color: .black.opacity(0.08), radius: 8, y: 4)
         }
         .buttonStyle(.plain)
+    }
+
+    private var dietaryPillText: String? {
+        let dietary = recipe.dietaryInfo.filter { $0 != .none }
+        if dietary.contains(.vegan) { return "Vegan" }
+        if dietary.contains(.vegetarian) || dietary.contains(.vegetarianWithEggs) { return "Veg" }
+        if dietary.contains(.glutenFree) { return "GF" }
+        if dietary.contains(.dairyFree) { return "DF" }
+        return nil
     }
 
     private var favoriteButton: some View {
         Button(action: onToggleFavorite) {
             Image(systemName: isFavorite ? "heart.fill" : "heart")
                 .font(.caption)
-                .foregroundColor(isFavorite ? .red : .white)
+                .foregroundStyle(isFavorite ? .red : .white)
                 .padding(6)
-                .background(Color.black.opacity(0.25))
+                .background(.black.opacity(0.25))
                 .clipShape(Circle())
         }
         .buttonStyle(.plain)
-    }
-    
-    private var imagePlaceholder: some View {
-        VStack {
-            Image(systemName: "fork.knife")
-                .font(.title)
-                .foregroundColor(.gray)
-        }
     }
 }
 
 // MARK: - Source Badge
 struct SourceBadge: View {
     let source: RecipeSourceType
-    
+
     var body: some View {
         HStack(spacing: 4) {
             Image(systemName: iconName)
                 .font(.caption2)
-            
+
             Text(source.displayName)
                 .font(.caption2)
         }
         .padding(.horizontal, 6)
         .padding(.vertical, 3)
         .background(backgroundColor.opacity(0.9))
-        .foregroundColor(.white)
-        .cornerRadius(4)
+        .foregroundStyle(.white)
+        .clipShape(RoundedRectangle(cornerRadius: MPCornerRadius.small))
     }
-    
+
     private var iconName: String {
         switch source {
         case .mealDB: return "book.closed"
@@ -142,7 +181,7 @@ struct SourceBadge: View {
         case .userCreated: return "person"
         }
     }
-    
+
     private var backgroundColor: Color {
         switch source {
         case .mealDB: return .orange
@@ -158,55 +197,66 @@ struct SourceBadge: View {
 struct CompactRecipeCard: View {
     let recipe: Recipe
     let onTap: () -> Void
-    
+
     var body: some View {
         Button(action: onTap) {
-            HStack(spacing: 12) {
+            HStack(spacing: MPSpacing.md) {
                 // Thumbnail
                 ZStack {
-                    RoundedRectangle(cornerRadius: 8)
-                        .fill(Color.gray.opacity(0.2))
-                    
                     if let imageURL = recipe.imageURL, let url = URL(string: imageURL) {
-                        AsyncImage(url: url) { image in
-                            image.resizable().aspectRatio(contentMode: .fill)
-                        } placeholder: {
-                            Image(systemName: "fork.knife")
-                                .foregroundColor(.gray)
+                        AsyncImage(url: url) { phase in
+                            switch phase {
+                            case .success(let image):
+                                image.resizable().aspectRatio(contentMode: .fill)
+                            case .failure:
+                                RecipeImagePlaceholder()
+                            case .empty:
+                                RecipeImagePlaceholder().shimmer()
+                            @unknown default:
+                                RecipeImagePlaceholder()
+                            }
                         }
                     } else {
-                        Image(systemName: "fork.knife")
-                            .foregroundColor(.gray)
+                        RecipeImagePlaceholder()
                     }
                 }
-                .frame(width: 60, height: 60)
-                .clipShape(RoundedRectangle(cornerRadius: 8))
-                
+                .frame(width: 64, height: 64)
+                .clipShape(RoundedRectangle(cornerRadius: MPCornerRadius.medium))
+
                 // Info
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: MPSpacing.xs) {
                     Text(recipe.title)
-                        .font(.subheadline)
-                        .fontWeight(.medium)
+                        .font(.mpSubheadline)
+                        .foregroundStyle(Color.mpTextPrimary)
                         .lineLimit(2)
-                    
-                    HStack(spacing: 8) {
-                        Label("\(recipe.totalTimeMinutes) min", systemImage: "clock")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                        
-                        SourceBadge(source: recipe.sourceType)
+
+                    HStack(spacing: MPSpacing.sm) {
+                        Label(recipe.totalTimeFormatted, systemImage: "clock")
+                            .font(.mpCaption)
+                            .foregroundStyle(Color.mpTextSecondary)
+
+                        if recipe.hasNutritionalData, let cal = recipe.caloriesPerServing {
+                            HStack(spacing: 2) {
+                                Image(systemName: "flame.fill")
+                                    .font(.caption2)
+                                Text("\(Int(cal)) cal")
+                                    .font(.mpCaption)
+                            }
+                            .foregroundStyle(Color.mpCalorie)
+                        }
                     }
                 }
-                
+
                 Spacer()
-                
+
                 Image(systemName: "chevron.right")
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(Color.mpTextTertiary)
             }
-            .padding()
-            .background(Color.cardBackground)
-            .cornerRadius(12)
+            .padding(MPSpacing.md)
+            .background(Color.mpSurface)
+            .clipShape(RoundedRectangle(cornerRadius: MPCornerRadius.medium))
+            .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
         }
         .buttonStyle(.plain)
     }
@@ -228,36 +278,41 @@ extension Recipe {
                     sourceType: .spoonacular,
                     prepTimeMinutes: 15,
                     cookTimeMinutes: 25,
-                    cuisineType: .mediterranean
+                    cuisineType: .mediterranean,
+                    caloriesPerServing: 380,
+                    proteinGrams: 28
                 ),
                 isFavorite: true,
                 onTap: {},
                 onToggleFavorite: {}
             )
-            
+
             RecipeCardView(
                 recipe: Recipe(
                     title: "Quick Pasta Primavera",
                     sourceType: .aiGenerated,
                     prepTimeMinutes: 10,
                     cookTimeMinutes: 20,
-                    cuisineType: .italian
+                    cuisineType: .italian,
+                    caloriesPerServing: 420
                 ),
                 isFavorite: false,
                 onTap: {},
                 onToggleFavorite: {}
             )
         }
-        
+
         CompactRecipeCard(
             recipe: Recipe(
                 title: "Grilled Salmon with Lemon",
                 sourceType: .userCreated,
                 prepTimeMinutes: 10,
-                cookTimeMinutes: 15
+                cookTimeMinutes: 15,
+                caloriesPerServing: 310
             ),
             onTap: {}
         )
     }
     .padding()
+    .background(Color.mpBackground)
 }
