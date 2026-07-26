@@ -53,7 +53,8 @@ struct GeneratedRecipe: Identifiable, Equatable {
     let instructions: [String]
     let imageURL: String?
     let isEatingOut: Bool
-    
+    let caloriesPerServing: Double?
+
     init(
         title: String,
         description: String = "",
@@ -67,7 +68,8 @@ struct GeneratedRecipe: Identifiable, Equatable {
         ingredients: [GeneratedIngredient] = [],
         instructions: [String] = [],
         imageURL: String? = nil,
-        isEatingOut: Bool = false
+        isEatingOut: Bool = false,
+        caloriesPerServing: Double? = nil
     ) {
         self.title = title
         self.description = description
@@ -82,6 +84,7 @@ struct GeneratedRecipe: Identifiable, Equatable {
         self.instructions = instructions
         self.imageURL = imageURL
         self.isEatingOut = isEatingOut
+        self.caloriesPerServing = caloriesPerServing
     }
     
     var totalTimeMinutes: Int { prepTimeMinutes + cookTimeMinutes }
@@ -136,14 +139,22 @@ struct MealPlanSummary {
     let uniqueRecipes: Int
     let availableIngredientsCount: Int
     let missingIngredientsCount: Int
-    let availableIngredients: [GeneratedIngredient]  // Added: list of available ingredients
+    let availableIngredients: [GeneratedIngredient]
     let missingIngredients: [GeneratedIngredient]
     let cuisineCoverage: [CuisineType: Int]
-    
+    let totalCalories: Double?
+    let dailyCalories: [Date: Double]
+
     var inventoryCoverage: Double {
         let total = availableIngredientsCount + missingIngredientsCount
         guard total > 0 else { return 0 }
         return Double(availableIngredientsCount) / Double(total) * 100
+    }
+
+    var averageDailyCalories: Double? {
+        guard !dailyCalories.isEmpty else { return nil }
+        let total = dailyCalories.values.reduce(0, +)
+        return total / Double(dailyCalories.count)
     }
 }
 
@@ -442,21 +453,32 @@ final class MealPlanGeneratorService {
         var cuisineCounts: [CuisineType: Int] = [:]
         var uniqueRecipeIds = Set<UUID>()
         var eatingOutCount = 0
-        
+        var weeklyCalories: Double = 0
+        var hasAnyCalories = false
+        var dailyCals: [Date: Double] = [:]
+
         for meal in meals {
             if meal.recipe.isEatingOut {
                 eatingOutCount += 1
                 continue
             }
-            
+
             uniqueRecipeIds.insert(meal.recipe.id)
             allIngredients.append(contentsOf: meal.recipe.ingredients)
-            
+
             if let cuisine = meal.recipe.cuisineType {
                 cuisineCounts[cuisine, default: 0] += 1
             }
+
+            if let cal = meal.recipe.caloriesPerServing {
+                let mealCal = cal * Double(meal.servings)
+                weeklyCalories += mealCal
+                hasAnyCalories = true
+                let day = Calendar.current.startOfDay(for: meal.date)
+                dailyCals[day, default: 0] += mealCal
+            }
         }
-        
+
         // Deduplicate ingredients by name
         var seenNames = Set<String>()
         var uniqueIngredients: [GeneratedIngredient] = []
@@ -467,10 +489,10 @@ final class MealPlanGeneratorService {
                 uniqueIngredients.append(ingredient)
             }
         }
-        
+
         let available = uniqueIngredients.filter { $0.isAvailable }
         let missing = uniqueIngredients.filter { !$0.isAvailable }
-        
+
         return MealPlanSummary(
             totalMeals: meals.count,
             mealsToCoook: meals.count - eatingOutCount,
@@ -480,7 +502,9 @@ final class MealPlanGeneratorService {
             missingIngredientsCount: missing.count,
             availableIngredients: available,
             missingIngredients: missing,
-            cuisineCoverage: cuisineCounts
+            cuisineCoverage: cuisineCounts,
+            totalCalories: hasAnyCalories ? weeklyCalories : nil,
+            dailyCalories: dailyCals
         )
     }
     
@@ -519,7 +543,8 @@ final class MealPlanGeneratorService {
                 cookTimeMinutes: generatedMeal.recipe.cookTimeMinutes,
                 instructions: generatedMeal.recipe.instructions,
                 cuisineType: generatedMeal.recipe.cuisineType,
-                dietaryInfo: generatedMeal.recipe.dietaryInfo
+                dietaryInfo: generatedMeal.recipe.dietaryInfo,
+                caloriesPerServing: generatedMeal.recipe.caloriesPerServing
             )
             
             // Add ingredients
@@ -841,7 +866,8 @@ final class MealPlanGeneratorService {
             ingredients: ingredients,
             instructions: chosen.instructions,
             imageURL: chosen.imageURL,
-            isEatingOut: false
+            isEatingOut: false,
+            caloriesPerServing: chosen.caloriesPerServing
         )
     }
 

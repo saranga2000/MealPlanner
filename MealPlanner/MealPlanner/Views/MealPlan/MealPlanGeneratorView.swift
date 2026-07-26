@@ -352,6 +352,75 @@ struct MealPlanGeneratorView: View {
                 }
                 StatCard(title: "Recipes", value: "\(summary.uniqueRecipes)", icon: "book")
             }
+
+            // Weekly calorie summary
+            if let totalCal = summary.totalCalories {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack {
+                        Image(systemName: "flame.fill")
+                            .foregroundColor(Color.mpCalorie)
+                        Text("Weekly Nutrition")
+                            .font(.headline)
+                    }
+
+                    HStack(spacing: 16) {
+                        VStack(spacing: 4) {
+                            Text("\(Int(totalCal))")
+                                .font(.title2)
+                                .fontWeight(.bold)
+                                .foregroundColor(Color.mpCalorie)
+                            Text("Total cal")
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        }
+                        .frame(maxWidth: .infinity)
+
+                        if let avgCal = summary.averageDailyCalories {
+                            Divider().frame(height: 40)
+                            VStack(spacing: 4) {
+                                Text("\(Int(avgCal))")
+                                    .font(.title2)
+                                    .fontWeight(.bold)
+                                    .foregroundColor(Color.mpCalorie)
+                                Text("Avg/day")
+                                    .font(.caption)
+                                    .foregroundColor(.secondary)
+                            }
+                            .frame(maxWidth: .infinity)
+                        }
+                    }
+
+                    // Per-day breakdown
+                    if !summary.dailyCalories.isEmpty {
+                        Divider()
+
+                        VStack(spacing: 6) {
+                            ForEach(summary.dailyCalories.keys.sorted(), id: \.self) { date in
+                                if let dayCal = summary.dailyCalories[date] {
+                                    HStack {
+                                        Text(dayLabel(for: date))
+                                            .font(.caption)
+                                            .foregroundColor(.secondary)
+                                            .frame(width: 80, alignment: .leading)
+
+                                        ProgressView(value: min(dayCal / 2500, 1.0))
+                                            .tint(Color.mpCalorie)
+
+                                        Text("\(Int(dayCal)) cal")
+                                            .font(.caption)
+                                            .fontWeight(.medium)
+                                            .foregroundColor(Color.mpCalorie)
+                                            .frame(width: 70, alignment: .trailing)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                .padding()
+                .background(Color(.systemGray6))
+                .cornerRadius(12)
+            }
             
             // Inventory coverage (adjusted for marked items)
             VStack(alignment: .leading, spacing: 12) {
@@ -611,6 +680,12 @@ struct MealPlanGeneratorView: View {
     }
     
     // MARK: - Helpers
+    private func dayLabel(for date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "EEE, MMM d"
+        return formatter.string(from: date)
+    }
+
     private var formattedWeekRange: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "MMM d"

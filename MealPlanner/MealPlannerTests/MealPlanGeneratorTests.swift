@@ -187,7 +187,9 @@ final class MealPlanGeneratorTests: XCTestCase {
             missingIngredientsCount: 2,
             availableIngredients: available,
             missingIngredients: missing,
-            cuisineCoverage: [.indian: 1]
+            cuisineCoverage: [.indian: 1],
+            totalCalories: nil,
+            dailyCalories: [:]
         )
 
         XCTAssertEqual(summary.inventoryCoverage, 60.0, accuracy: 0.01, "3 available / 5 total = 60%")
