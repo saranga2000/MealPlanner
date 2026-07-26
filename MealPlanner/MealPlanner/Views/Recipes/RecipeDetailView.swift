@@ -99,6 +99,9 @@ struct RecipeDetailView: View {
                 }
             }
         }
+        .onAppear {
+            AnalyticsService.track(.recipeViewed, parameters: ["cuisine": recipe.cuisineType?.rawValue ?? "unknown"])
+        }
         .sheet(isPresented: $showAddToMealPlan) {
             AddToMealPlanSheet(recipe: recipe)
         }

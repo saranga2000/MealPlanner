@@ -40,6 +40,11 @@ struct AppConstants {
     static let secondaryColorName = "SecondaryColor"
 }
 
+// MARK: - Analytics
+struct AnalyticsConfig {
+    static let telemetryDeckAppID = ""  // Set after creating TelemetryDeck account
+}
+
 // MARK: - Notification Names
 extension Notification.Name {
     static let inventoryUpdated = Notification.Name("inventoryUpdated")

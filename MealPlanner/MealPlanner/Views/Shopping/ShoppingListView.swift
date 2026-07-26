@@ -278,6 +278,7 @@ struct ShoppingListView: View {
         }
 
         try? modelContext.save()
+        AnalyticsService.track(.shoppingListGenerated)
     }
 }
 

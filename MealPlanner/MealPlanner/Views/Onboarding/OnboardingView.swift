@@ -70,6 +70,9 @@ struct OnboardingView: View {
             .padding(.bottom, 40)
         }
         .background(Color.appBackground)
+        .onAppear {
+            AnalyticsService.track(.onboardingStarted)
+        }
     }
     
     // MARK: - Pages
@@ -226,6 +229,7 @@ struct OnboardingView: View {
     // MARK: - Complete Onboarding
     
     private func completeOnboarding() {
+        AnalyticsService.track(.onboardingCompleted)
         // Ensure cuisines have a value; default to all when none chosen
         DataResetter.wipePreferenceDependentData(context: modelContext)
         let preferences = UserPreferences(

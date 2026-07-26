@@ -572,6 +572,13 @@ struct CreateRecipeView: View {
         recipe.saveOriginal()
         modelContext.insert(recipe)
         try? modelContext.save()
+
+        if importURL.isEmpty {
+            AnalyticsService.track(.recipeCreatedManually)
+        } else {
+            AnalyticsService.track(.recipeImportedFromURL)
+        }
+
         dismiss()
     }
 

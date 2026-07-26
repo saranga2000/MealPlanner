@@ -73,6 +73,7 @@ struct AddIngredientModal: View {
                     if mode == .manual {
                         Button("Add") {
                             onAdd(name, category, quantity, unit, hasExpiry ? expirationDate : nil)
+                            AnalyticsService.track(.inventoryItemAdded)
                             dismiss()
                         }
                         .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)

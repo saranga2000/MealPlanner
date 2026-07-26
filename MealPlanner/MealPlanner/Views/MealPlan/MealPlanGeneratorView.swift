@@ -908,10 +908,17 @@ struct MealPlanGeneratorView: View {
                 context: modelContext
             )
             appState.currentWeekStart = weekStartDate
-            
+
+            // Analytics
+            AnalyticsService.track(.weeklyMealPlanGenerated)
+            if !UserDefaults.standard.bool(forKey: "hasGeneratedMealPlan") {
+                AnalyticsService.track(.firstMealPlanGenerated)
+                UserDefaults.standard.set(true, forKey: "hasGeneratedMealPlan")
+            }
+
             // Add missing ingredients to shopping list (excluding marked as available)
             addMissingIngredientsToShoppingList()
-            
+
             dismiss()
         } catch {
             errorMessage = "Failed to save meal plan: \(error.localizedDescription)"

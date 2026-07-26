@@ -497,7 +497,8 @@ class CameraScanViewModel: ObservableObject, CameraFrameHandler {
                 cameraManager.status = .analyzing
                 let items = try await visionService.analyzeImage(image)
                 recognizedItems = items
-                
+                AnalyticsService.track(.cameraScanUsed)
+
                 if items.isEmpty {
                     cameraManager.status = .ready
                 } else {
@@ -530,6 +531,7 @@ class CameraScanViewModel: ObservableObject, CameraFrameHandler {
                 if let product = try await barcodeService.lookupFromImage(image) {
                     scannedProduct = product
                     cameraManager.status = .detected(count: 1)
+                    AnalyticsService.track(.barcodeScanUsed)
                 } else {
                     cameraManager.status = .error("No barcode found")
                 }

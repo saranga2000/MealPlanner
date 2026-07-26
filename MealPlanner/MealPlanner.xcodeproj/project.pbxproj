@@ -62,6 +62,7 @@
 		E7A1B2C3D4E5F6A7B8C9D0E2 /* RecipeImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7A1B2C3D4E5F6A7B8C9D0E1 /* RecipeImportService.swift */; };
 		E7A1B2C3D4E5F6A7B8C9D0E4 /* RecipeImportServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7A1B2C3D4E5F6A7B8C9D0E3 /* RecipeImportServiceTests.swift */; };
 		E7B1C2D3E4F5A6B7C8D9E0F2 /* CreateRecipeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7B1C2D3E4F5A6B7C8D9E0F1 /* CreateRecipeView.swift */; };
+		D10000022D4E000100000001 /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000012D4E000100000001 /* AnalyticsService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -122,6 +123,7 @@
 		E7B1C2D3E4F5A6B7C8D9E0F1 /* CreateRecipeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateRecipeView.swift; sourceTree = "<group>"; };
 		E7A1B2C3D4E5F6A7B8C9D0E1 /* RecipeImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeImportService.swift; sourceTree = "<group>"; };
 		E7A1B2C3D4E5F6A7B8C9D0E3 /* RecipeImportServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeImportServiceTests.swift; sourceTree = "<group>"; };
+		D10000012D4E000100000001 /* AnalyticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -211,6 +213,7 @@
 				A10000052D4B000100000003 /* ShoppingListService.swift */,
 				A10000072D4B000100000004 /* AppState.swift */,
 				E7A1B2C3D4E5F6A7B8C9D0E1 /* RecipeImportService.swift */,
+				D10000012D4E000100000001 /* AnalyticsService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -442,6 +445,7 @@
 				E91000D62D4A001500000130 /* RecipePreloader.swift in Sources */,
 				E91000D82D4A001600000140 /* ExternalRecipeSeeder.swift in Sources */,
 				E91000C32D4A001400000110 /* CalendarService.swift in Sources */,
+				D10000022D4E000100000001 /* AnalyticsService.swift in Sources */,
 				E91000402D4A000600000030 /* HomeView.swift in Sources */,
 				E91000412D4A000600000031 /* WeekSelectorView.swift in Sources */,
 				E91000422D4A000600000032 /* DayRowView.swift in Sources */,

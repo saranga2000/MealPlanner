@@ -5,6 +5,7 @@ import SwiftData
 struct MealPlannerApp: App {
     let modelContainer: ModelContainer
     @StateObject private var appState = AppState()
+    @Environment(\.scenePhase) private var scenePhase
     
     init() {
         do {
@@ -45,6 +46,11 @@ struct MealPlannerApp: App {
                 .environmentObject(appState)
         }
         .modelContainer(modelContainer)
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active {
+                AnalyticsService.track(.appOpened)
+            }
+        }
     }
 
     private func performFreshInstallResetIfNeeded() {
