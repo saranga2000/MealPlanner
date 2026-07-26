@@ -22,6 +22,9 @@ struct RecipeBrowserView: View {
     @State private var isSearching = false
     @State private var showFilters = false
     @State private var selectedRecipe: Recipe?
+    @State private var showCreateRecipe = false
+    @State private var showImportRecipe = false
+    @State private var showMyRecipesOnly = false
 
     private var filteredRecipes: [Recipe] {
         applyFilters(to: savedRecipes)
@@ -61,6 +64,18 @@ struct RecipeBrowserView: View {
                         } label: {
                             Label("Show Matches", systemImage: "sparkles")
                         }
+
+                        Button {
+                            showCreateRecipe = true
+                        } label: {
+                            Label("Create Recipe", systemImage: "square.and.pencil")
+                        }
+
+                        Button {
+                            showImportRecipe = true
+                        } label: {
+                            Label("Import from URL", systemImage: "link")
+                        }
                     } label: {
                         Image(systemName: "plus.circle.fill")
                             .foregroundStyle(Color.mpPrimary)
@@ -70,6 +85,16 @@ struct RecipeBrowserView: View {
             .sheet(item: $selectedRecipe) { recipe in
                 NavigationStack {
                     RecipeDetailView(recipe: recipe)
+                }
+            }
+            .sheet(isPresented: $showCreateRecipe) {
+                NavigationStack {
+                    CreateRecipeView()
+                }
+            }
+            .sheet(isPresented: $showImportRecipe) {
+                NavigationStack {
+                    CreateRecipeView(startWithURLImport: true)
                 }
             }
         }
@@ -120,7 +145,7 @@ struct RecipeBrowserView: View {
     }
 
     private var hasActiveFilters: Bool {
-        selectedCuisine != nil || (selectedDietary != nil && selectedDietary != .some(.none))
+        selectedCuisine != nil || (selectedDietary != nil && selectedDietary != .some(.none)) || showMyRecipesOnly
     }
 
     // MARK: - Filters Section
@@ -135,13 +160,20 @@ struct RecipeBrowserView: View {
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: MPSpacing.sm) {
-                        FilterChip(title: "All", isSelected: selectedCuisine == nil) {
+                        FilterChip(title: "All", isSelected: selectedCuisine == nil && !showMyRecipesOnly) {
                             selectedCuisine = nil
+                            showMyRecipesOnly = false
+                        }
+
+                        FilterChip(title: "My Recipes", isSelected: showMyRecipesOnly, icon: "person") {
+                            showMyRecipesOnly.toggle()
+                            if showMyRecipesOnly { selectedCuisine = nil }
                         }
 
                         ForEach(CuisineType.allCases, id: \.self) { cuisine in
                             FilterChip(title: cuisine.rawValue, isSelected: selectedCuisine == cuisine) {
                                 selectedCuisine = cuisine
+                                showMyRecipesOnly = false
                             }
                         }
                     }
@@ -309,6 +341,10 @@ struct RecipeBrowserView: View {
         var filtered = uniqueRecipes(recipes)
         if excludeAIGenerated {
             filtered = filtered.filter { $0.sourceType != .aiGenerated }
+        }
+
+        if showMyRecipesOnly {
+            filtered = filtered.filter { $0.sourceType == .userCreated }
         }
 
         if let cuisine = selectedCuisine {
