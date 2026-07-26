@@ -223,6 +223,24 @@ final class RecipeImportServiceTests: XCTestCase {
         XCTAssertEqual(result?.imageURL, "https://example.com/img.jpg")
     }
 
+    func testParseJSONLDMultipleScriptTags() {
+        // Recipe is in the second script tag, not the first
+        let html = """
+        <html><head>
+        <script type="application/ld+json">
+        {"@type": "WebSite", "name": "Food Blog"}
+        </script>
+        <script type="application/ld+json">
+        {"@type": "Recipe", "name": "Second Tag Recipe", "recipeIngredient": ["1 cup rice"], "recipeInstructions": ["Cook rice"]}
+        </script>
+        </head><body></body></html>
+        """
+
+        let result = RecipeImportService.parseJSONLD(from: html)
+        XCTAssertNotNil(result)
+        XCTAssertEqual(result?.title, "Second Tag Recipe")
+    }
+
     func testParseJSONLDArrayOfRecipes() {
         // JSON-LD as a top-level array
         let html = """
