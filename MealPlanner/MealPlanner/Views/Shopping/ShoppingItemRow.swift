@@ -9,40 +9,44 @@ struct ShoppingItemRow: View {
     @State private var showEditSheet = false
     
     var body: some View {
-        HStack(spacing: 12) {
-            // Checkbox
-            Button(action: onToggle) {
+        HStack(spacing: MPSpacing.sm + 4) {
+            // Checkbox with haptic feedback
+            Button {
+                let generator = UIImpactFeedbackGenerator(style: .light)
+                generator.impactOccurred()
+                onToggle()
+            } label: {
                 Image(systemName: item.isPurchased ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
-                    .foregroundColor(item.isPurchased ? .green : .gray)
+                    .foregroundColor(item.isPurchased ? .mpSuccess : .mpTextTertiary)
             }
             .buttonStyle(.plain)
-            
+
             // Item info
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: MPSpacing.xs) {
                 Text(item.ingredientName)
-                    .font(.body)
+                    .font(.mpBody)
                     .strikethrough(item.isPurchased)
-                    .foregroundColor(item.isPurchased ? .secondary : .primary)
-                
-                HStack(spacing: 8) {
+                    .foregroundColor(item.isPurchased ? .mpTextTertiary : .mpTextPrimary)
+
+                HStack(spacing: MPSpacing.sm) {
                     if let displayAmount = item.displayAmount {
                         Text(displayAmount)
-                            .font(.caption)
-                            .foregroundColor(.secondary)
+                            .font(.mpCaption)
+                            .foregroundColor(.mpTextSecondary)
                     }
-                    
+
                     if !item.linkedRecipeIds.isEmpty {
                         Text("• \(item.recipeCountText)")
-                            .font(.caption)
-                            .foregroundColor(.accentColor)
+                            .font(.mpCaption)
+                            .foregroundColor(.mpAccent)
                     }
                 }
             }
-            
+
             Spacer()
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, MPSpacing.xs)
         .contentShape(Rectangle())
         .swipeActions(edge: .trailing) {
             Button(role: .destructive, action: onDelete) {
@@ -142,23 +146,23 @@ struct EditShoppingItemSheet: View {
 // MARK: - Compact Shopping Item (for inline display)
 struct CompactShoppingItem: View {
     let item: ShoppingListItem
-    
+
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: MPSpacing.xs) {
             if item.isPurchased {
                 Image(systemName: "checkmark")
-                    .font(.caption)
-                    .foregroundColor(.green)
+                    .font(.mpCaption)
+                    .foregroundColor(.mpSuccess)
             }
-            
+
             Text(item.ingredientName)
-                .font(.caption)
+                .font(.mpCaption)
                 .strikethrough(item.isPurchased)
-            
+
             if let displayAmount = item.displayAmount {
                 Text("(\(displayAmount))")
-                    .font(.caption2)
-                    .foregroundColor(.secondary)
+                    .font(.system(size: 11))
+                    .foregroundColor(.mpTextSecondary)
             }
         }
     }

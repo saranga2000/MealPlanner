@@ -20,15 +20,17 @@ struct SettingsView: View {
                 Section("Household") {
                     HStack {
                         Label("Household Size", systemImage: "person.2")
+                            .font(.mpBody)
                         Spacer()
                         Stepper("\(userPrefs?.householdSize ?? 2)", value: Binding(
                             get: { userPrefs?.householdSize ?? 2 },
                             set: { updateHouseholdSize($0) }
                         ), in: 1...12)
                     }
-                    
+
                     HStack {
                         Label("Default Servings", systemImage: "fork.knife")
+                            .font(.mpBody)
                         Spacer()
                         Stepper("\(userPrefs?.defaultServings ?? 4)", value: Binding(
                             get: { userPrefs?.defaultServings ?? 4 },
@@ -36,7 +38,7 @@ struct SettingsView: View {
                         ), in: 1...12)
                     }
                 }
-                
+
                 // Dietary Preferences
                 Section("Dietary Preferences") {
                     NavigationLink {
@@ -44,35 +46,41 @@ struct SettingsView: View {
                     } label: {
                         HStack {
                             Label("Dietary Restrictions", systemImage: "leaf")
+                                .font(.mpBody)
                             Spacer()
                             Text("\(userPrefs?.dietaryRestrictions.count ?? 0) selected")
-                                .foregroundColor(.secondary)
+                                .font(.mpCaption)
+                                .foregroundColor(.mpTextSecondary)
                         }
                     }
-                    
+
                     NavigationLink {
                         CuisinePreferencesView(preferences: userPrefs)
                     } label: {
                         HStack {
                             Label("Cuisine Preferences", systemImage: "globe")
+                                .font(.mpBody)
                             Spacer()
                             Text("\(userPrefs?.cuisinePreferences.count ?? 0) selected")
-                                .foregroundColor(.secondary)
+                                .font(.mpCaption)
+                                .foregroundColor(.mpTextSecondary)
                         }
                     }
-                    
+
                     NavigationLink {
                         FavoriteRecipesView(preferences: userPrefs)
                     } label: {
                         HStack {
                             Label("Weekly Favorites", systemImage: "heart.fill")
+                                .font(.mpBody)
                             Spacer()
                             Text("\(userPrefs?.favoriteRecipeIds.count ?? 0) recipes")
-                                .foregroundColor(.secondary)
+                                .font(.mpCaption)
+                                .foregroundColor(.mpTextSecondary)
                         }
                     }
                 }
-                
+
                 // Meal Planning
                 Section("Meal Planning") {
                     Toggle(isOn: Binding(
@@ -80,23 +88,29 @@ struct SettingsView: View {
                         set: { updateMealEnabled(.breakfast, $0) }
                     )) {
                         Label("Breakfast", systemImage: "sunrise")
+                            .font(.mpBody)
                     }
-                    
+                    .tint(.mpPrimary)
+
                     Toggle(isOn: Binding(
                         get: { userPrefs?.lunchEnabled ?? true },
                         set: { updateMealEnabled(.lunch, $0) }
                     )) {
                         Label("Lunch", systemImage: "sun.max")
+                            .font(.mpBody)
                     }
-                    
+                    .tint(.mpPrimary)
+
                     Toggle(isOn: Binding(
                         get: { userPrefs?.dinnerEnabled ?? true },
                         set: { updateMealEnabled(.dinner, $0) }
                     )) {
                         Label("Dinner", systemImage: "moon.stars")
+                            .font(.mpBody)
                     }
+                    .tint(.mpPrimary)
                 }
-                
+
                 // API Configuration
                 Section("API Configuration") {
                     NavigationLink {
@@ -104,45 +118,54 @@ struct SettingsView: View {
                     } label: {
                         HStack {
                             Label("API Keys", systemImage: "key")
+                                .font(.mpBody)
                             Spacer()
                             APIStatusIndicator(status: apiKeyStatus)
                         }
                     }
                 }
-                
+
                 // Data Management
                 Section("Data Management") {
                     Button {
                         showOnboarding = true
                     } label: {
                         Label("Re-run Onboarding", systemImage: "arrow.counterclockwise")
+                            .font(.mpBody)
                     }
-                    
+
                     Button(role: .destructive) {
                         showClearDataConfirmation = true
                     } label: {
                         Label("Clear All Data", systemImage: "trash")
+                            .font(.mpBody)
                     }
                 }
-                
+
                 // About
                 Section("About") {
                     HStack {
                         Label("Version", systemImage: "info.circle")
+                            .font(.mpBody)
                         Spacer()
                         Text("1.0.0")
-                            .foregroundColor(.secondary)
+                            .font(.mpCaption)
+                            .foregroundColor(.mpTextSecondary)
                     }
-                    
+
                     Link(destination: URL(string: "https://github.com")!) {
                         Label("GitHub", systemImage: "link")
+                            .font(.mpBody)
                     }
-                    
+
                     Link(destination: URL(string: "mailto:support@mealplanner.app")!) {
                         Label("Contact Support", systemImage: "envelope")
+                            .font(.mpBody)
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Color.mpBackground)
             .navigationTitle("Settings")
             .onAppear {
                 checkAPIKeyStatus()
@@ -231,28 +254,28 @@ enum APIKeyStatus {
 
 struct APIStatusIndicator: View {
     let status: APIKeyStatus
-    
+
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: MPSpacing.xs) {
             Circle()
                 .fill(statusColor)
                 .frame(width: 8, height: 8)
-            
+
             Text(statusText)
-                .font(.caption)
-                .foregroundColor(.secondary)
+                .font(.mpCaption)
+                .foregroundColor(.mpTextSecondary)
         }
     }
-    
+
     private var statusColor: Color {
         switch status {
-        case .unknown: return .gray
-        case .notConfigured: return .red
-        case .partial: return .orange
-        case .configured: return .green
+        case .unknown: return .mpTextTertiary
+        case .notConfigured: return .mpError
+        case .partial: return .mpWarning
+        case .configured: return .mpSuccess
         }
     }
-    
+
     private var statusText: String {
         switch status {
         case .unknown: return "Unknown"
@@ -272,29 +295,32 @@ struct DietaryPreferencesView: View {
         List {
             ForEach(DietaryType.allCases, id: \.self) { diet in
                 HStack {
-                    VStack(alignment: .leading, spacing: 4) {
+                    VStack(alignment: .leading, spacing: MPSpacing.xs) {
                         HStack {
                             Image(systemName: diet.icon)
-                                .foregroundColor(.accentColor)
+                                .foregroundColor(.mpPrimary)
                             Text(diet.rawValue)
+                                .font(.mpBody)
                         }
                         Text(diet.description)
-                            .font(.caption)
-                            .foregroundColor(.secondary)
+                            .font(.mpCaption)
+                            .foregroundColor(.mpTextSecondary)
                     }
                     Spacer()
                     if preferences?.dietaryRestrictions.contains(diet) ?? false {
-                        Image(systemName: "checkmark")
-                            .foregroundColor(.accentColor)
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundColor(.mpPrimary)
                     }
                 }
                 .contentShape(Rectangle())
                 .onTapGesture {
                     toggleDietary(diet)
                 }
-                .padding(.vertical, 4)
+                .padding(.vertical, MPSpacing.xs)
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(Color.mpBackground)
         .navigationTitle("Dietary Restrictions")
         .onAppear {
             ensureDefaultDietary()
@@ -327,10 +353,11 @@ struct CuisinePreferencesView: View {
             ForEach(CuisineType.allCases, id: \.self) { cuisine in
                 HStack {
                     Text(cuisine.rawValue)
+                        .font(.mpBody)
                     Spacer()
                     if preferences?.cuisinePreferences.contains(cuisine) ?? false {
-                        Image(systemName: "checkmark")
-                            .foregroundColor(.accentColor)
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundColor(.mpPrimary)
                     }
                 }
                 .contentShape(Rectangle())
@@ -339,6 +366,8 @@ struct CuisinePreferencesView: View {
                 }
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(Color.mpBackground)
         .navigationTitle("Cuisine Preferences")
     }
     
@@ -361,39 +390,47 @@ struct APIConfigurationView: View {
     @AppStorage("googleVisionAPIKey") private var googleVisionKey = ""
     @AppStorage("spoonacularAPIKey") private var spoonacularKey = ""
     @AppStorage("openAIAPIKey") private var openAIKey = ""
-    
+
     var body: some View {
         Form {
             Section {
                 Text("API keys are required for full functionality. Get your keys from the respective service providers.")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
+                    .font(.mpCaption)
+                    .foregroundColor(.mpTextSecondary)
             }
-            
+
             Section("Google Cloud Vision") {
                 SecureField("API Key", text: $googleVisionKey)
                     .textContentType(.password)
-                
+                    .font(.mpBody)
+
                 Link("Get API Key", destination: URL(string: "https://console.cloud.google.com/apis/credentials")!)
-                    .font(.caption)
+                    .font(.mpCaption)
+                    .foregroundColor(.mpPrimary)
             }
-            
+
             Section("Spoonacular") {
                 SecureField("API Key", text: $spoonacularKey)
                     .textContentType(.password)
-                
+                    .font(.mpBody)
+
                 Link("Get API Key", destination: URL(string: "https://spoonacular.com/food-api")!)
-                    .font(.caption)
+                    .font(.mpCaption)
+                    .foregroundColor(.mpPrimary)
             }
-            
+
             Section("OpenAI") {
                 SecureField("API Key", text: $openAIKey)
                     .textContentType(.password)
-                
+                    .font(.mpBody)
+
                 Link("Get API Key", destination: URL(string: "https://platform.openai.com/api-keys")!)
-                    .font(.caption)
+                    .font(.mpCaption)
+                    .foregroundColor(.mpPrimary)
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(Color.mpBackground)
         .navigationTitle("API Configuration")
     }
 }
@@ -408,46 +445,48 @@ struct FavoriteRecipesView: View {
         List {
             Section {
                 Text("Select recipes you'd like to include in your weekly meal plans. These will be prioritized when generating meal plans.")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
+                    .font(.mpCaption)
+                    .foregroundColor(.mpTextSecondary)
             }
-            
+
             if savedRecipes.isEmpty {
                 Section {
-                    VStack(spacing: 12) {
+                    VStack(spacing: MPSpacing.sm + 4) {
                         Image(systemName: "book.closed")
                             .font(.largeTitle)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(.mpTextTertiary)
                         Text("No saved recipes yet")
-                            .font(.headline)
+                            .font(.mpHeadline)
+                            .foregroundColor(.mpTextPrimary)
                         Text("Generate meal plans to build your recipe collection")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
+                            .font(.mpCaption)
+                            .foregroundColor(.mpTextSecondary)
                             .multilineTextAlignment(.center)
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 20)
+                    .padding(.vertical, MPSpacing.lg)
                 }
             } else {
                 Section("Your Recipes") {
                     ForEach(savedRecipes) { recipe in
                         HStack {
-                            VStack(alignment: .leading, spacing: 4) {
+                            VStack(alignment: .leading, spacing: MPSpacing.xs) {
                                 Text(recipe.title)
-                                    .font(.body)
+                                    .font(.mpBody)
+                                    .foregroundColor(.mpTextPrimary)
                                 if let cuisine = recipe.cuisineType {
                                     Text(cuisine.rawValue)
-                                        .font(.caption)
-                                        .foregroundColor(.secondary)
+                                        .font(.mpCaption)
+                                        .foregroundColor(.mpTextSecondary)
                                 }
                             }
                             Spacer()
                             if isRecipeFavorite(recipe) {
                                 Image(systemName: "heart.fill")
-                                    .foregroundColor(.red)
+                                    .foregroundColor(.mpError)
                             } else {
                                 Image(systemName: "heart")
-                                    .foregroundColor(.secondary)
+                                    .foregroundColor(.mpTextTertiary)
                             }
                         }
                         .contentShape(Rectangle())
@@ -458,6 +497,8 @@ struct FavoriteRecipesView: View {
                 }
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(Color.mpBackground)
         .navigationTitle("Weekly Favorites")
     }
     

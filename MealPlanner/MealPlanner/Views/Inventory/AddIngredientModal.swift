@@ -125,8 +125,9 @@ struct AddIngredientModal: View {
                 HStack {
                     TextField("Amount", text: $quantity)
                         .keyboardType(.decimalPad)
+                        .font(.mpBody)
                         .frame(width: 80)
-                    
+
                     Picker("Unit", selection: $unit) {
                         ForEach(commonUnits, id: \.self) { unit in
                             Text(unit).tag(unit)
@@ -134,16 +135,20 @@ struct AddIngredientModal: View {
                     }
                     .pickerStyle(.menu)
                 }
-                
+
                 // Quick quantity buttons
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: MPSpacing.sm) {
                         ForEach(["0.5", "1", "2", "5", "10"], id: \.self) { q in
                             Button(q) {
                                 quantity = q
                             }
-                            .buttonStyle(.bordered)
-                            .tint(quantity == q ? .accentColor : .gray)
+                            .font(.mpCallout)
+                            .padding(.horizontal, MPSpacing.sm + 4)
+                            .padding(.vertical, MPSpacing.xs + 2)
+                            .background(quantity == q ? Color.mpPrimary : Color.mpPrimary.opacity(0.08))
+                            .foregroundColor(quantity == q ? .white : .mpPrimary)
+                            .clipShape(Capsule())
                         }
                     }
                 }
@@ -169,13 +174,17 @@ struct AddIngredientModal: View {
             if !suggestedItems.isEmpty {
                 Section("Suggestions") {
                     ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
+                        HStack(spacing: MPSpacing.sm) {
                             ForEach(suggestedItems, id: \.self) { suggestion in
                                 Button(suggestion) {
                                     name = suggestion
                                 }
-                                .buttonStyle(.bordered)
-                                .tint(name == suggestion ? .accentColor : .gray)
+                                .font(.mpCallout)
+                                .padding(.horizontal, MPSpacing.sm + 4)
+                                .padding(.vertical, MPSpacing.xs + 2)
+                                .background(name == suggestion ? Color.mpPrimary : Color.mpPrimary.opacity(0.08))
+                                .foregroundColor(name == suggestion ? .white : .mpPrimary)
+                                .clipShape(Capsule())
                             }
                         }
                     }
@@ -189,10 +198,10 @@ struct AddIngredientModal: View {
     private var starterKitView: some View {
         Form {
             Section {
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: MPSpacing.sm) {
                     Text("Select your preferred cuisines and dietary restrictions to get a personalized list of common ingredients.")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
+                        .font(.mpBody)
+                        .foregroundColor(.mpTextSecondary)
                 }
             }
             
@@ -232,18 +241,20 @@ struct AddIngredientModal: View {
                 } label: {
                     HStack {
                         Image(systemName: "wand.and.stars")
+                            .foregroundColor(.mpAccent)
                         Text("Generate Starter Kit")
+                            .font(.mpHeadline)
                         Spacer()
                         if !selectedCuisines.isEmpty {
                             Text("\(selectedCuisines.count) cuisine(s)")
-                                .font(.caption)
-                                .foregroundColor(.secondary)
+                                .font(.mpCaption)
+                                .foregroundColor(.mpTextSecondary)
                         }
                     }
                 }
                 .disabled(selectedCuisines.isEmpty)
             }
-            
+
             // Preview count
             if !selectedCuisines.isEmpty {
                 Section {
@@ -252,13 +263,13 @@ struct AddIngredientModal: View {
                         cuisines: Array(selectedCuisines),
                         dietaryRestrictions: previewDietary
                     ).count
-                    
+
                     HStack {
                         Image(systemName: "info.circle")
-                            .foregroundColor(.blue)
+                            .foregroundColor(.mpPrimary)
                         Text("This will generate approximately \(previewCount) ingredients")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
+                            .font(.mpCaption)
+                            .foregroundColor(.mpTextSecondary)
                     }
                 }
             }
@@ -304,17 +315,21 @@ struct CuisineChip: View {
     let cuisine: CuisineType
     let isSelected: Bool
     let onTap: () -> Void
-    
+
     var body: some View {
         Button(action: onTap) {
             Text(cuisine.rawValue)
-                .font(.caption)
+                .font(.mpCallout)
                 .fontWeight(isSelected ? .semibold : .regular)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(isSelected ? Color.accentColor : Color.gray.opacity(0.2))
-                .foregroundColor(isSelected ? .white : .primary)
-                .cornerRadius(16)
+                .padding(.horizontal, MPSpacing.sm + 4)
+                .padding(.vertical, MPSpacing.sm)
+                .background(isSelected ? Color.mpPrimary : Color.mpSurface)
+                .foregroundColor(isSelected ? .white : .mpTextPrimary)
+                .clipShape(Capsule())
+                .overlay(
+                    Capsule()
+                        .stroke(isSelected ? Color.clear : Color.mpTextTertiary.opacity(0.3), lineWidth: 1)
+                )
         }
         .buttonStyle(.plain)
     }
@@ -325,17 +340,21 @@ struct DietaryChip: View {
     let dietary: DietaryType
     let isSelected: Bool
     let onTap: () -> Void
-    
+
     var body: some View {
         Button(action: onTap) {
             Text(dietary.rawValue)
-                .font(.caption)
+                .font(.mpCallout)
                 .fontWeight(isSelected ? .semibold : .regular)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(isSelected ? Color.green : Color.gray.opacity(0.2))
-                .foregroundColor(isSelected ? .white : .primary)
-                .cornerRadius(16)
+                .padding(.horizontal, MPSpacing.sm + 4)
+                .padding(.vertical, MPSpacing.sm)
+                .background(isSelected ? Color.mpPrimary : Color.mpSurface)
+                .foregroundColor(isSelected ? .white : .mpTextPrimary)
+                .clipShape(Capsule())
+                .overlay(
+                    Capsule()
+                        .stroke(isSelected ? Color.clear : Color.mpTextTertiary.opacity(0.3), lineWidth: 1)
+                )
         }
         .buttonStyle(.plain)
     }
@@ -345,13 +364,17 @@ struct DietaryChip: View {
 struct QuickExpiryButton: View {
     let days: Int
     @Binding var currentDate: Date
-    
+
     var body: some View {
         Button("\(days)d") {
             currentDate = Calendar.current.date(byAdding: .day, value: days, to: Date()) ?? Date()
         }
-        .buttonStyle(.bordered)
-        .tint(.gray)
+        .font(.mpCallout)
+        .padding(.horizontal, MPSpacing.sm + 4)
+        .padding(.vertical, MPSpacing.xs + 2)
+        .background(Color.mpPrimary.opacity(0.08))
+        .foregroundColor(.mpPrimary)
+        .clipShape(Capsule())
     }
 }
 
@@ -392,28 +415,30 @@ struct StarterListEditor: View {
                 // Stats bar
                 HStack {
                     Text("\(selectedCount) of \(ingredients.count) selected")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-                    
+                        .font(.mpSubheadline)
+                        .foregroundColor(.mpTextSecondary)
+
                     Spacer()
-                    
+
                     Button("Select All") {
                         for i in ingredients.indices {
                             ingredients[i].isSelected = true
                         }
                     }
-                    .font(.caption)
-                    
+                    .font(.mpCaption)
+                    .foregroundColor(.mpPrimary)
+
                     Button("Deselect All") {
                         for i in ingredients.indices {
                             ingredients[i].isSelected = false
                         }
                     }
-                    .font(.caption)
+                    .font(.mpCaption)
+                    .foregroundColor(.mpPrimary)
                 }
-                .padding(.horizontal)
-                .padding(.vertical, 8)
-                .background(Color.cardBackground)
+                .padding(.horizontal, MPSpacing.md)
+                .padding(.vertical, MPSpacing.sm)
+                .background(Color.mpSurface)
                 
                 // Category filter
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -485,24 +510,28 @@ struct CategoryFilterChip: View {
     let count: Int
     var icon: String? = nil
     let onTap: () -> Void
-    
+
     var body: some View {
         Button(action: onTap) {
-            HStack(spacing: 4) {
+            HStack(spacing: MPSpacing.xs) {
                 if let icon = icon {
                     Text(icon)
                 }
                 Text(title)
-                    .font(.caption)
+                    .font(.mpCallout)
                 Text("(\(count))")
-                    .font(.caption2)
-                    .foregroundColor(.secondary)
+                    .font(.mpCaption)
+                    .foregroundColor(isSelected ? .white.opacity(0.7) : .mpTextSecondary)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
-            .background(isSelected ? Color.accentColor : Color.gray.opacity(0.2))
-            .foregroundColor(isSelected ? .white : .primary)
-            .cornerRadius(16)
+            .padding(.horizontal, MPSpacing.sm + 4)
+            .padding(.vertical, MPSpacing.xs + 2)
+            .background(isSelected ? Color.mpPrimary : Color.mpSurface)
+            .foregroundColor(isSelected ? .white : .mpTextPrimary)
+            .clipShape(Capsule())
+            .overlay(
+                Capsule()
+                    .stroke(isSelected ? Color.clear : Color.mpTextTertiary.opacity(0.3), lineWidth: 1)
+            )
         }
         .buttonStyle(.plain)
     }
@@ -511,33 +540,33 @@ struct CategoryFilterChip: View {
 // MARK: - Ingredient Row
 struct IngredientRow: View {
     @Binding var ingredient: CommonIngredient
-    
+
     var body: some View {
         HStack {
             Button {
                 ingredient.isSelected.toggle()
             } label: {
                 Image(systemName: ingredient.isSelected ? "checkmark.circle.fill" : "circle")
-                    .foregroundColor(ingredient.isSelected ? .accentColor : .gray)
+                    .foregroundColor(ingredient.isSelected ? .mpPrimary : .mpTextTertiary)
             }
             .buttonStyle(.plain)
-            
-            VStack(alignment: .leading, spacing: 2) {
+
+            VStack(alignment: .leading, spacing: MPSpacing.xs) {
                 Text(ingredient.name)
-                    .font(.body)
-                    .foregroundColor(ingredient.isSelected ? .primary : .secondary)
-                
+                    .font(.mpBody)
+                    .foregroundColor(ingredient.isSelected ? .mpTextPrimary : .mpTextSecondary)
+
                 Text(ingredient.unit)
-                    .font(.caption)
-                    .foregroundColor(.secondary)
+                    .font(.mpCaption)
+                    .foregroundColor(.mpTextSecondary)
             }
-            
+
             Spacer()
-            
+
             if let isVeg = ingredient.isVegetarian {
                 Image(systemName: isVeg ? "leaf.fill" : "fork.knife")
-                    .font(.caption)
-                    .foregroundColor(isVeg ? .green : .orange)
+                    .font(.mpCaption)
+                    .foregroundColor(isVeg ? .mpPrimary : .mpAccent)
             }
         }
         .contentShape(Rectangle())

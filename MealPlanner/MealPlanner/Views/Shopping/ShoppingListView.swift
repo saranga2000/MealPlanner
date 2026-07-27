@@ -105,7 +105,7 @@ struct ShoppingListView: View {
     
     private var aisleFilter: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: MPSpacing.sm) {
                 FilterChip(
                     title: "All",
                     isSelected: selectedAisle == nil,
@@ -113,7 +113,7 @@ struct ShoppingListView: View {
                 ) {
                     selectedAisle = nil
                 }
-                
+
                 ForEach(sortedAisles, id: \.self) { aisle in
                     let count = groupedItems[aisle]?.count ?? 0
                     FilterChip(
@@ -125,10 +125,10 @@ struct ShoppingListView: View {
                     }
                 }
             }
-            .padding(.horizontal)
-            .padding(.vertical, 8)
+            .padding(.horizontal, MPSpacing.md)
+            .padding(.vertical, MPSpacing.sm)
         }
-        .background(Color.cardBackground)
+        .background(Color.mpSurface)
     }
     
     // MARK: - Shopping List
@@ -176,53 +176,54 @@ struct ShoppingListView: View {
     // MARK: - Empty State
     
     private var emptyState: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: MPSpacing.md) {
             Image(systemName: "cart")
                 .font(.system(size: 60))
-                .foregroundColor(.secondary)
-            
+                .foregroundColor(.mpTextTertiary)
+
             Text("Shopping list is empty")
-                .font(.title2)
-                .fontWeight(.semibold)
-            
+                .font(.mpTitle)
+                .foregroundColor(.mpTextPrimary)
+
             Text("Generate a list from your meal plan or add items manually")
-                .font(.body)
-                .foregroundColor(.secondary)
+                .font(.mpBody)
+                .foregroundColor(.mpTextSecondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
-            
-            HStack(spacing: 16) {
+
+            HStack(spacing: MPSpacing.md) {
                 Button {
                     showGenerateSheet = true
                 } label: {
                     Label("Generate", systemImage: "sparkles")
-                        .font(.headline)
+                        .font(.mpHeadline)
                         .padding()
                         .frame(width: 140)
-                        .background(Color.accentColor)
+                        .background(Color.mpAccent)
                         .foregroundColor(.white)
-                        .cornerRadius(12)
+                        .clipShape(RoundedRectangle(cornerRadius: MPCornerRadius.medium))
                 }
-                
+
                 Button {
                     addManualItem()
                 } label: {
                     Label("Add", systemImage: "plus")
-                        .font(.headline)
+                        .font(.mpHeadline)
                         .padding()
                         .frame(width: 140)
-                        .background(Color.cardBackground)
-                        .foregroundColor(.primary)
-                        .cornerRadius(12)
+                        .background(Color.mpSurface)
+                        .foregroundColor(.mpTextPrimary)
+                        .clipShape(RoundedRectangle(cornerRadius: MPCornerRadius.medium))
                         .overlay(
-                            RoundedRectangle(cornerRadius: 12)
-                                .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                            RoundedRectangle(cornerRadius: MPCornerRadius.medium)
+                                .stroke(Color.mpTextTertiary.opacity(0.3), lineWidth: 1)
                         )
                 }
             }
-            .padding(.top, 8)
+            .padding(.top, MPSpacing.sm)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.mpBackground)
     }
     
     // MARK: - Actions
@@ -294,41 +295,43 @@ struct GenerateShoppingListSheet: View {
     
     var body: some View {
         NavigationStack {
-            VStack(spacing: 24) {
+            VStack(spacing: MPSpacing.lg) {
                 Image(systemName: "cart.badge.plus")
                     .font(.system(size: 60))
-                    .foregroundColor(.accentColor)
-                
+                    .foregroundColor(.mpAccent)
+
                 Text("Generate Shopping List")
-                    .font(.title)
-                    .fontWeight(.bold)
-                
+                    .font(.mpTitle)
+                    .foregroundColor(.mpTextPrimary)
+
                 Text("Select a meal plan to generate your shopping list. We'll compare against your current inventory.")
-                    .font(.body)
-                    .foregroundColor(.secondary)
+                    .font(.mpBody)
+                    .foregroundColor(.mpTextSecondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
-                
+
                 if mealPlans.isEmpty {
                     Text("No meal plans available")
-                        .foregroundColor(.secondary)
+                        .font(.mpBody)
+                        .foregroundColor(.mpTextSecondary)
                         .padding()
                 } else {
                     List(mealPlans, selection: $selectedPlan) { plan in
                         HStack {
                             VStack(alignment: .leading) {
                                 Text(plan.weekRangeString)
-                                    .font(.headline)
+                                    .font(.mpHeadline)
+                                    .foregroundColor(.mpTextPrimary)
                                 Text("\(plan.meals.count) meals")
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
+                                    .font(.mpCaption)
+                                    .foregroundColor(.mpTextSecondary)
                             }
-                            
+
                             Spacer()
-                            
+
                             if selectedPlan?.id == plan.id {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(.accentColor)
+                                    .foregroundColor(.mpPrimary)
                             }
                         }
                         .contentShape(Rectangle())
@@ -339,9 +342,9 @@ struct GenerateShoppingListSheet: View {
                     .listStyle(.insetGrouped)
                     .frame(maxHeight: 200)
                 }
-                
+
                 Spacer()
-                
+
                 Button {
                     if let plan = selectedPlan {
                         onGenerate(plan)
@@ -349,12 +352,12 @@ struct GenerateShoppingListSheet: View {
                     }
                 } label: {
                     Text("Generate List")
-                        .font(.headline)
+                        .font(.mpHeadline)
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(selectedPlan != nil ? Color.accentColor : Color.gray)
+                        .background(selectedPlan != nil ? Color.mpAccent : Color.mpTextTertiary)
                         .foregroundColor(.white)
-                        .cornerRadius(12)
+                        .clipShape(RoundedRectangle(cornerRadius: MPCornerRadius.medium))
                 }
                 .disabled(selectedPlan == nil)
                 .padding(.horizontal)
@@ -411,20 +414,20 @@ struct ExportShoppingListSheet: View {
                 Section("Items (\(items.count))") {
                     ForEach(items.prefix(5)) { item in
                         Text("• \(item.ingredientName)")
-                            .font(.caption)
+                            .font(.mpCaption)
                     }
-                    
+
                     if items.count > 5 {
                         Text("... and \(items.count - 5) more")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
+                            .font(.mpCaption)
+                            .foregroundColor(.mpTextSecondary)
                     }
                 }
-                
+
                 if let error = exportError {
                     Section {
                         Text(error)
-                            .foregroundColor(.red)
+                            .foregroundColor(.mpError)
                     }
                 }
             }

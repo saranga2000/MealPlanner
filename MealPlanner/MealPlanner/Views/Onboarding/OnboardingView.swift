@@ -13,35 +13,36 @@ struct OnboardingView: View {
     var body: some View {
         VStack(spacing: 0) {
             // Progress indicator
-            HStack(spacing: 8) {
+            HStack(spacing: MPSpacing.sm) {
                 ForEach(0..<totalPages, id: \.self) { index in
-                    Circle()
-                        .fill(index <= currentPage ? Color.accentColor : Color.gray.opacity(0.3))
-                        .frame(width: 10, height: 10)
+                    Capsule()
+                        .fill(index <= currentPage ? Color.mpPrimary : Color.mpTextTertiary.opacity(0.3))
+                        .frame(width: index == currentPage ? 24 : 10, height: 10)
+                        .animation(.spring(response: 0.3), value: currentPage)
                 }
             }
-            .padding(.top, 20)
-            
+            .padding(.top, MPSpacing.lg)
+
             TabView(selection: $currentPage) {
                 // Page 1: Welcome
                 welcomePage
                     .tag(0)
-                
+
                 // Page 2: Household Size
                 householdPage
                     .tag(1)
-                
+
                 // Page 3: Dietary Restrictions
                 dietaryPage
                     .tag(2)
-                
+
                 // Page 4: Cuisine Preferences
                 cuisinePage
                     .tag(3)
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
             .animation(.easeInOut, value: currentPage)
-            
+
             // Navigation buttons
             HStack {
                 if currentPage > 0 {
@@ -50,12 +51,13 @@ struct OnboardingView: View {
                             currentPage -= 1
                         }
                     }
-                    .foregroundColor(.secondary)
+                    .font(.mpSubheadline)
+                    .foregroundColor(.mpTextSecondary)
                 }
-                
+
                 Spacer()
-                
-                Button(currentPage == totalPages - 1 ? "Get Started" : "Next") {
+
+                Button {
                     if currentPage == totalPages - 1 {
                         completeOnboarding()
                     } else {
@@ -63,13 +65,20 @@ struct OnboardingView: View {
                             currentPage += 1
                         }
                     }
+                } label: {
+                    Text(currentPage == totalPages - 1 ? "Get Started" : "Next")
+                        .font(.mpHeadline)
+                        .foregroundColor(.white)
+                        .padding(.horizontal, MPSpacing.lg)
+                        .padding(.vertical, MPSpacing.sm + 4)
+                        .background(Color.mpAccent)
+                        .clipShape(Capsule())
                 }
-                .buttonStyle(.borderedProminent)
             }
-            .padding(.horizontal, 24)
+            .padding(.horizontal, MPSpacing.lg)
             .padding(.bottom, 40)
         }
-        .background(Color.appBackground)
+        .background(Color.mpBackground)
         .onAppear {
             AnalyticsService.track(.onboardingStarted)
         }
@@ -78,97 +87,103 @@ struct OnboardingView: View {
     // MARK: - Pages
     
     private var welcomePage: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: MPSpacing.lg) {
             Spacer()
-            
+
             Image(systemName: "fork.knife.circle.fill")
                 .font(.system(size: 100))
-                .foregroundColor(.accentColor)
-            
+                .foregroundStyle(
+                    LinearGradient(colors: [.mpPrimary, .mpPrimaryLight], startPoint: .topLeading, endPoint: .bottomTrailing)
+                )
+
             Text("Welcome to MealPlanner")
-                .font(.largeTitle)
-                .fontWeight(.bold)
-            
+                .font(.mpLargeTitle)
+                .foregroundColor(.mpTextPrimary)
+
             Text("Plan your weekly meals with AI-powered recipe suggestions based on what you have in your kitchen.")
-                .font(.body)
-                .foregroundColor(.secondary)
+                .font(.mpBody)
+                .foregroundColor(.mpTextSecondary)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, 32)
-            
+                .padding(.horizontal, MPSpacing.xl)
+
             Spacer()
-            
-            VStack(spacing: 16) {
+
+            VStack(spacing: MPSpacing.md) {
                 FeatureRow(icon: "camera.fill", title: "Scan Ingredients", description: "Use your camera to identify groceries")
                 FeatureRow(icon: "book.fill", title: "Smart Recipes", description: "Get recipes based on what you have")
                 FeatureRow(icon: "calendar", title: "Weekly Planning", description: "Plan your meals for the entire week")
             }
-            .padding(.horizontal, 24)
-            
+            .padding(.horizontal, MPSpacing.lg)
+
             Spacer()
         }
     }
     
     private var householdPage: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: MPSpacing.lg) {
             Spacer()
-            
+
             Image(systemName: "person.2.fill")
                 .font(.system(size: 80))
-                .foregroundColor(.accentColor)
-            
+                .foregroundColor(.mpPrimary)
+
             Text("Household Size")
-                .font(.largeTitle)
-                .fontWeight(.bold)
-            
+                .font(.mpLargeTitle)
+                .foregroundColor(.mpTextPrimary)
+
             Text("How many people will you be cooking for?")
-                .font(.body)
-                .foregroundColor(.secondary)
-            
+                .font(.mpBody)
+                .foregroundColor(.mpTextSecondary)
+
             Spacer()
-            
-            HStack(spacing: 12) {
+
+            HStack(spacing: MPSpacing.sm + 4) {
                 ForEach(1...6, id: \.self) { size in
                     Button {
                         householdSize = size
                     } label: {
                         Text(size == 6 ? "6+" : "\(size)")
-                            .font(.title2)
-                            .fontWeight(.semibold)
+                            .font(.mpHeadline)
                             .frame(width: 50, height: 50)
-                            .background(householdSize == size ? Color.accentColor : Color.gray.opacity(0.2))
-                            .foregroundColor(householdSize == size ? .white : .primary)
+                            .background(householdSize == size ? Color.mpPrimary : Color.mpSurface)
+                            .foregroundColor(householdSize == size ? .white : .mpTextPrimary)
                             .clipShape(Circle())
+                            .overlay(
+                                Circle()
+                                    .stroke(householdSize == size ? Color.clear : Color.mpTextTertiary.opacity(0.3), lineWidth: 1)
+                            )
                     }
+                    .buttonStyle(.plain)
                 }
             }
-            
+
             Text("\(householdSize == 6 ? "6+" : "\(householdSize)") \(householdSize == 1 ? "person" : "people")")
-                .font(.headline)
-                .foregroundColor(.secondary)
-            
+                .font(.mpSubheadline)
+                .foregroundColor(.mpTextSecondary)
+
             Spacer()
             Spacer()
         }
     }
     
     private var dietaryPage: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: MPSpacing.lg) {
             Spacer()
-            
+
             Image(systemName: "leaf.fill")
                 .font(.system(size: 80))
-                .foregroundColor(.green)
-            
+                .foregroundColor(.mpPrimary)
+
             Text("Dietary Restrictions")
-                .font(.largeTitle)
-                .fontWeight(.bold)
-            
+                .font(.mpLargeTitle)
+                .foregroundColor(.mpTextPrimary)
+
             Text("Choose one (optional)")
-                .font(.body)
-                .foregroundColor(.secondary)
-            
+                .font(.mpBody)
+                .foregroundColor(.mpTextSecondary)
+
             Spacer()
-            
+
             ChipSelectionView(
                 items: DietaryType.allCases,
                 selectedItems: Binding(
@@ -182,30 +197,30 @@ struct OnboardingView: View {
                 itemLabel: { $0.rawValue },
                 itemIcon: { $0.icon }
             )
-            .padding(.horizontal, 24)
-            
+            .padding(.horizontal, MPSpacing.lg)
+
             Spacer()
             Spacer()
         }
     }
     
     private var cuisinePage: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: MPSpacing.lg) {
             Spacer()
-            
+
             Text("🍽️")
                 .font(.system(size: 80))
-            
+
             Text("Cuisine Preferences")
-                .font(.largeTitle)
-                .fontWeight(.bold)
-            
+                .font(.mpLargeTitle)
+                .foregroundColor(.mpTextPrimary)
+
             Text("Select your favorite cuisines")
-                .font(.body)
-                .foregroundColor(.secondary)
-            
+                .font(.mpBody)
+                .foregroundColor(.mpTextSecondary)
+
             Spacer()
-            
+
             ScrollView {
                 ChipSelectionView(
                     items: CuisineType.allCases,
@@ -214,14 +229,14 @@ struct OnboardingView: View {
                     itemIcon: { _ in nil }
                 )
             }
-            .padding(.horizontal, 24)
-            
+            .padding(.horizontal, MPSpacing.lg)
+
             if selectedCuisines.isEmpty {
                 Text("Select at least one cuisine")
-                    .font(.caption)
-                    .foregroundColor(.orange)
+                    .font(.mpCaption)
+                    .foregroundColor(.mpWarning)
             }
-            
+
             Spacer()
         }
     }
@@ -258,22 +273,25 @@ struct FeatureRow: View {
     let icon: String
     let title: String
     let description: String
-    
+
     var body: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: MPSpacing.md) {
             Image(systemName: icon)
                 .font(.title2)
-                .foregroundColor(.accentColor)
-                .frame(width: 40)
-            
-            VStack(alignment: .leading, spacing: 2) {
+                .foregroundColor(.mpPrimary)
+                .frame(width: 44, height: 44)
+                .background(Color.mpPrimary.opacity(0.1))
+                .clipShape(RoundedRectangle(cornerRadius: MPCornerRadius.small))
+
+            VStack(alignment: .leading, spacing: MPSpacing.xs) {
                 Text(title)
-                    .font(.headline)
+                    .font(.mpHeadline)
+                    .foregroundColor(.mpTextPrimary)
                 Text(description)
-                    .font(.caption)
-                    .foregroundColor(.secondary)
+                    .font(.mpCaption)
+                    .foregroundColor(.mpTextSecondary)
             }
-            
+
             Spacer()
         }
     }

@@ -178,7 +178,7 @@ struct CameraScanView: View {
     // MARK: - Status Indicator
     
     private var statusIndicator: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: MPSpacing.sm) {
             if viewModel.status == .analyzing || viewModel.status == .capturing || viewModel.status == .initializing {
                 ProgressView()
                     .tint(.white)
@@ -186,16 +186,15 @@ struct CameraScanView: View {
                 Image(systemName: viewModel.status.icon)
                     .foregroundColor(viewModel.status.color)
             }
-            
+
             Text(viewModel.status.displayText)
-                .font(.subheadline)
-                .fontWeight(.medium)
+                .font(.mpSubheadline)
                 .foregroundColor(.white)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
+        .padding(.horizontal, MPSpacing.md)
+        .padding(.vertical, MPSpacing.sm + 2)
         .background(Color.black.opacity(0.6))
-        .cornerRadius(20)
+        .clipShape(Capsule())
     }
     
     // MARK: - Real-time Toggle
@@ -205,36 +204,34 @@ struct CameraScanView: View {
             realTimeEnabled.toggle()
             viewModel.toggleRealTime(realTimeEnabled)
         } label: {
-            HStack(spacing: 6) {
+            HStack(spacing: MPSpacing.xs + 2) {
                 Image(systemName: realTimeEnabled ? "waveform.circle.fill" : "waveform.circle")
-                    .foregroundColor(realTimeEnabled ? .green : .gray)
-                
+                    .foregroundColor(realTimeEnabled ? .mpSuccess : .gray)
+
                 Text(realTimeEnabled ? "Auto-scan ON" : "Auto-scan OFF")
-                    .font(.caption)
-                    .fontWeight(.medium)
+                    .font(.mpCallout)
                     .foregroundColor(.white)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
+            .padding(.horizontal, MPSpacing.sm + 4)
+            .padding(.vertical, MPSpacing.xs + 2)
             .background(Color.black.opacity(0.5))
-            .cornerRadius(15)
+            .clipShape(Capsule())
         }
     }
     
     // MARK: - Detected Items List
     
     private var detectedItemsList: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: MPSpacing.sm) {
             HStack {
                 Text("Detected Items")
-                    .font(.caption)
-                    .fontWeight(.semibold)
+                    .font(.mpCaptionBold)
                     .foregroundColor(.white.opacity(0.9))
-                
+
                 Spacer()
-                
+
                 Text("\(selectedItems.count)/\(recognizedItems.count) selected")
-                    .font(.caption2)
+                    .font(.mpCaption)
                     .foregroundColor(.white.opacity(0.7))
             }
             
@@ -326,11 +323,11 @@ struct CameraScanView: View {
                         Image(systemName: "checkmark")
                             .font(.title2)
                         Text("Confirm")
-                            .font(.caption2)
+                            .font(.system(size: 10, weight: .medium))
                     }
                     .foregroundColor(selectedItems.isEmpty ? .gray : .white)
                     .frame(width: 60, height: 60)
-                    .background(selectedItems.isEmpty ? Color.gray.opacity(0.3) : Color.green)
+                    .background(selectedItems.isEmpty ? Color.gray.opacity(0.3) : Color.mpSuccess)
                     .clipShape(Circle())
                 }
                 .disabled(selectedItems.isEmpty)
@@ -364,47 +361,46 @@ struct DetectedItemChip: View {
     let item: RecognizedItem
     let isSelected: Bool
     let onToggle: () -> Void
-    
+
     var body: some View {
         Button(action: onToggle) {
-            HStack(spacing: 6) {
+            HStack(spacing: MPSpacing.xs + 2) {
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .foregroundColor(isSelected ? .green : .white.opacity(0.6))
-                
+                    .foregroundColor(isSelected ? .mpSuccess : .white.opacity(0.6))
+
                 Text(item.category.icon)
-                
+
                 VStack(alignment: .leading, spacing: 2) {
                     Text(item.name)
-                        .font(.caption)
-                        .fontWeight(.medium)
+                        .font(.mpCallout)
                         .foregroundColor(.white)
-                    
+
                     Text("\(Int(item.confidence * 100))%")
-                        .font(.caption2)
+                        .font(.mpCaption)
                         .foregroundColor(confidenceColor)
                 }
             }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
+            .padding(.horizontal, MPSpacing.sm + 2)
+            .padding(.vertical, MPSpacing.xs + 2)
             .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(isSelected ? Color.green.opacity(0.3) : Color.white.opacity(0.15))
+                RoundedRectangle(cornerRadius: MPCornerRadius.medium)
+                    .fill(isSelected ? Color.mpSuccess.opacity(0.3) : Color.white.opacity(0.15))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(isSelected ? Color.green : Color.clear, lineWidth: 1)
+                        RoundedRectangle(cornerRadius: MPCornerRadius.medium)
+                            .stroke(isSelected ? Color.mpSuccess : Color.clear, lineWidth: 1)
                     )
             )
         }
         .buttonStyle(.plain)
     }
-    
+
     private var confidenceColor: Color {
         if item.confidence >= 0.8 {
-            return .green
+            return .mpSuccess
         } else if item.confidence >= 0.6 {
-            return .yellow
+            return .mpWarning
         } else {
-            return .red
+            return .mpError
         }
     }
 }
@@ -599,23 +595,23 @@ struct ConfirmItemsSheet: View {
                     HStack {
                         Text(item.category.icon)
                             .font(.title2)
-                        
-                        VStack(alignment: .leading, spacing: 4) {
+
+                        VStack(alignment: .leading, spacing: MPSpacing.xs) {
                             TextField("Name", text: $item.name)
-                                .font(.headline)
-                            
+                                .font(.mpHeadline)
+
                             HStack {
                                 ConfidenceBadge(confidence: item.confidence)
-                                
+
                                 Text("• \(item.category.rawValue)")
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
+                                    .font(.mpCaption)
+                                    .foregroundColor(.mpTextSecondary)
                             }
                         }
-                        
+
                         Spacer()
                     }
-                    .padding(.vertical, 4)
+                    .padding(.vertical, MPSpacing.xs)
                 }
                 .onDelete { indexSet in
                     editedItems.remove(atOffsets: indexSet)
@@ -642,24 +638,24 @@ struct ConfirmItemsSheet: View {
 // MARK: - Confidence Badge
 struct ConfidenceBadge: View {
     let confidence: Float
-    
+
     var body: some View {
         HStack(spacing: 2) {
             Image(systemName: "chart.bar.fill")
-                .font(.caption2)
+                .font(.system(size: 10))
             Text("\(Int(confidence * 100))%")
-                .font(.caption)
+                .font(.mpCaption)
         }
         .foregroundColor(confidenceColor)
     }
-    
+
     private var confidenceColor: Color {
         if confidence >= 0.8 {
-            return .green
+            return .mpSuccess
         } else if confidence >= 0.6 {
-            return .orange
+            return .mpWarning
         } else {
-            return .red
+            return .mpError
         }
     }
 }
