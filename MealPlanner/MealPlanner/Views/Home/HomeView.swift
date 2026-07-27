@@ -16,6 +16,7 @@ struct HomeView: View {
     @State private var selectedDateForQuickAdd: Date?
     @State private var selectedMealTypeForQuickAdd: MealType = .dinner
     @State private var isGenerating = false
+    @State private var showClearWeekAlert = false
 
     private var currentMealPlan: MealPlan? {
         mealPlans.first { plan in
@@ -104,6 +105,17 @@ struct HomeView: View {
             }
             .navigationTitle("Meal Plan")
             .toolbar {
+                if hasMealsThisWeek {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button {
+                            showClearWeekAlert = true
+                        } label: {
+                            Image(systemName: "trash")
+                                .foregroundStyle(Color.mpError)
+                        }
+                        .accessibilityLabel("Clear this week's meals")
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Menu {
                         Button {
@@ -145,6 +157,14 @@ struct HomeView: View {
                     allMealPlans: mealPlans,
                     daysInWeek: daysInWeek
                 )
+            }
+            .alert("Clear this week's meal plan?", isPresented: $showClearWeekAlert) {
+                Button("Clear Week", role: .destructive) {
+                    clearCurrentWeek()
+                }
+                Button("Cancel", role: .cancel) { }
+            } message: {
+                Text("All meals for this week will be removed. This cannot be undone.")
             }
             .overlay {
                 if isGenerating {
@@ -296,6 +316,12 @@ struct HomeView: View {
 
     private func markMealComplete(_ meal: PlannedMeal) {
         meal.isCompleted.toggle()
+        try? modelContext.save()
+    }
+
+    private func clearCurrentWeek() {
+        guard let plan = currentMealPlan else { return }
+        modelContext.delete(plan)
         try? modelContext.save()
     }
 }

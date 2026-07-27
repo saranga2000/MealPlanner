@@ -123,14 +123,15 @@ struct MealPlanGeneratorView: View {
     private func initializeDaySelections() {
         guard daySelections.isEmpty else { return }
         
-        // Default to all meals ON - user can deselect specific ones
+        // Match the meal type toggles from Settings
+        let prefs = userPreferences
         daySelections = (0..<7).map { dayOffset in
             let date = Calendar.current.date(byAdding: .day, value: dayOffset, to: weekStartDate) ?? weekStartDate
             return DayMealSelection(
                 date: date,
-                breakfastEnabled: true,
-                lunchEnabled: true,
-                dinnerEnabled: true
+                breakfastEnabled: prefs.breakfastEnabled,
+                lunchEnabled: prefs.lunchEnabled,
+                dinnerEnabled: prefs.dinnerEnabled
             )
         }
     }

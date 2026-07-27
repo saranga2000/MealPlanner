@@ -356,14 +356,15 @@ struct RecipeImageURLs {
     
     static func getImageURL(for recipeTitle: String, cuisine: CuisineType?) -> String {
         let titleLower = recipeTitle.lowercased()
-        
-        // First, try exact match on key words in the recipe title
-        for (key, url) in recipeSpecificURLs {
+
+        // Try specific match — sort keys by length descending so longer (more specific) keys win
+        let sortedKeys = recipeSpecificURLs.keys.sorted { $0.count > $1.count }
+        for key in sortedKeys {
             if titleLower.contains(key) {
-                return url
+                return recipeSpecificURLs[key]!
             }
         }
-        
+
         // Fallback to cuisine-based images
         let cuisineKey: String
         if let cuisine = cuisine {
@@ -373,11 +374,11 @@ struct RecipeImageURLs {
         } else {
             cuisineKey = "mediterranean"
         }
-        
-        // Use hash for consistent selection from cuisine images
-        let hash = abs(recipeTitle.hashValue)
+
+        // Deterministic hash (stable across launches, unlike String.hashValue)
+        let hash = titleLower.utf8.reduce(0) { ($0 &* 31) &+ Int($1) }
         let images = cuisineImages[cuisineKey] ?? cuisineImages["mediterranean"]!
-        let index = hash % images.count
+        let index = abs(hash) % images.count
         return images[index]
     }
     
