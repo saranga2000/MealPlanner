@@ -4,9 +4,10 @@ import SwiftData
 struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var preferences: [UserPreferences]
-    
+
     @State private var showOnboarding = false
     @State private var showClearDataConfirmation = false
+    @State private var showFeedback = false
     @State private var apiKeyStatus: APIKeyStatus = .unknown
     
     private var userPrefs: UserPreferences? {
@@ -142,6 +143,16 @@ struct SettingsView: View {
                     }
                 }
 
+                // Feedback
+                Section("Feedback") {
+                    Button {
+                        showFeedback = true
+                    } label: {
+                        Label("Send Feedback", systemImage: "bubble.left.and.exclamationmark.bubble.right")
+                            .font(.mpBody)
+                    }
+                }
+
                 // About
                 Section("About") {
                     HStack {
@@ -172,6 +183,9 @@ struct SettingsView: View {
             }
             .sheet(isPresented: $showOnboarding) {
                 OnboardingView()
+            }
+            .sheet(isPresented: $showFeedback) {
+                FeedbackView(currentScreen: "Settings")
             }
             .alert("Clear All Data?", isPresented: $showClearDataConfirmation) {
                 Button("Cancel", role: .cancel) {}

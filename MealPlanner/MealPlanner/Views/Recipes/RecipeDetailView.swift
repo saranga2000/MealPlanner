@@ -119,25 +119,21 @@ struct RecipeDetailView: View {
 
     private var headerImage: some View {
         ZStack(alignment: .bottomLeading) {
-            if let imageURL = recipe.imageURL, let url = URL(string: imageURL) {
-                AsyncImage(url: url) { phase in
-                    switch phase {
-                    case .success(let image):
-                        image
-                            .resizable()
-                            .aspectRatio(contentMode: .fill)
-                            .transition(.opacity.animation(.easeIn(duration: 0.25)))
-                    case .failure:
-                        RecipeImagePlaceholder()
-                    case .empty:
-                        RecipeImagePlaceholder()
-                            .shimmer()
-                    @unknown default:
-                        RecipeImagePlaceholder()
-                    }
+            AsyncImage(url: URL(string: recipe.imageURL ?? RecipeImageURLs.getImageURL(for: recipe.title, cuisine: recipe.cuisineType))) { phase in
+                switch phase {
+                case .success(let image):
+                    image
+                        .resizable()
+                        .aspectRatio(contentMode: .fill)
+                        .transition(.opacity.animation(.easeIn(duration: 0.25)))
+                case .failure:
+                    RecipeImagePlaceholder()
+                case .empty:
+                    RecipeImagePlaceholder()
+                        .shimmer()
+                @unknown default:
+                    RecipeImagePlaceholder()
                 }
-            } else {
-                RecipeImagePlaceholder()
             }
 
             // Gradient fade to content

@@ -40,6 +40,11 @@ struct AppConstants {
     static let secondaryColorName = "SecondaryColor"
 }
 
+// MARK: - Feedback
+struct FeedbackConfig {
+    static let webhookURL = "https://script.google.com/macros/s/AKfycbx4emzoaT1lVQ2gSZMvrl16B0crh5jRuFbKd4v_-QB8EaRZI-pZFBntbvJ7JXPTIOZL/exec"
+}
+
 // MARK: - Analytics
 struct AnalyticsConfig {
     static let telemetryDeckAppID = ""  // Set after creating TelemetryDeck account

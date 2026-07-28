@@ -12,25 +12,21 @@ struct RecipeCardView: View {
                 // Food photo — 16:10 aspect ratio, fills 60% of card
                 ZStack(alignment: .bottom) {
                     // Image layer
-                    if let imageURL = recipe.imageURL, let url = URL(string: imageURL) {
-                        AsyncImage(url: url) { phase in
-                            switch phase {
-                            case .success(let image):
-                                image
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fill)
-                                    .transition(.opacity.animation(.easeIn(duration: 0.25)))
-                            case .failure:
-                                RecipeImagePlaceholder()
-                            case .empty:
-                                RecipeImagePlaceholder()
-                                    .shimmer()
-                            @unknown default:
-                                RecipeImagePlaceholder()
-                            }
+                    AsyncImage(url: URL(string: recipe.imageURL ?? RecipeImageURLs.getImageURL(for: recipe.title, cuisine: recipe.cuisineType))) { phase in
+                        switch phase {
+                        case .success(let image):
+                            image
+                                .resizable()
+                                .aspectRatio(contentMode: .fill)
+                                .transition(.opacity.animation(.easeIn(duration: 0.25)))
+                        case .failure:
+                            RecipeImagePlaceholder()
+                        case .empty:
+                            RecipeImagePlaceholder()
+                                .shimmer()
+                        @unknown default:
+                            RecipeImagePlaceholder()
                         }
-                    } else {
-                        RecipeImagePlaceholder()
                     }
 
                     // Gradient overlay at bottom for cuisine badge + cook time
@@ -203,21 +199,17 @@ struct CompactRecipeCard: View {
             HStack(spacing: MPSpacing.md) {
                 // Thumbnail
                 ZStack {
-                    if let imageURL = recipe.imageURL, let url = URL(string: imageURL) {
-                        AsyncImage(url: url) { phase in
-                            switch phase {
-                            case .success(let image):
-                                image.resizable().aspectRatio(contentMode: .fill)
-                            case .failure:
-                                RecipeImagePlaceholder()
-                            case .empty:
-                                RecipeImagePlaceholder().shimmer()
-                            @unknown default:
-                                RecipeImagePlaceholder()
-                            }
+                    AsyncImage(url: URL(string: recipe.imageURL ?? RecipeImageURLs.getImageURL(for: recipe.title, cuisine: recipe.cuisineType))) { phase in
+                        switch phase {
+                        case .success(let image):
+                            image.resizable().aspectRatio(contentMode: .fill)
+                        case .failure:
+                            RecipeImagePlaceholder()
+                        case .empty:
+                            RecipeImagePlaceholder().shimmer()
+                        @unknown default:
+                            RecipeImagePlaceholder()
                         }
-                    } else {
-                        RecipeImagePlaceholder()
                     }
                 }
                 .frame(width: 64, height: 64)

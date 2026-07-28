@@ -1180,17 +1180,13 @@ struct MealReviewCard: View {
             } label: {
                 HStack(spacing: 12) {
                     // Recipe thumbnail (tappable to enlarge)
-                    if let imageURL = meal.recipe.imageURL {
-                        CachedAsyncImage(url: imageURL) {
-                            recipePlaceholder
-                        }
-                        .frame(width: 60, height: 60)
-                        .clipShape(RoundedRectangle(cornerRadius: 8))
-                        .onTapGesture {
-                            showImageViewer = true
-                        }
-                    } else {
+                    CachedAsyncImage(url: meal.recipe.imageURL ?? RecipeImageURLs.getImageURL(for: meal.recipe.title, cuisine: meal.recipe.cuisineType)) {
                         recipePlaceholder
+                    }
+                    .frame(width: 60, height: 60)
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .onTapGesture {
+                        showImageViewer = true
                     }
                     
                     VStack(alignment: .leading, spacing: 2) {
@@ -1267,9 +1263,10 @@ struct MealReviewCard: View {
         .background(Color(.systemBackground))
         .cornerRadius(10)
         .fullScreenCover(isPresented: $showImageViewer) {
-            if let imageURL = meal.recipe.imageURL {
-                RecipeImageViewer(imageURL: imageURL, recipeTitle: meal.recipe.title)
-            }
+            RecipeImageViewer(
+                imageURL: meal.recipe.imageURL ?? RecipeImageURLs.getImageURL(for: meal.recipe.title, cuisine: meal.recipe.cuisineType),
+                recipeTitle: meal.recipe.title
+            )
         }
     }
     

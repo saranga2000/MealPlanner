@@ -1,11 +1,43 @@
 import SwiftUI
 import SwiftData
 
+// MARK: - Shake Gesture Detection
+extension UIWindow {
+    open override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
+        super.motionEnded(motion, with: event)
+        if motion == .motionShake {
+            NotificationCenter.default.post(name: .deviceDidShake, object: nil)
+        }
+    }
+}
+
+extension Notification.Name {
+    static let deviceDidShake = Notification.Name("deviceDidShake")
+}
+
+struct ShakeDetector: ViewModifier {
+    let action: () -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .onReceive(NotificationCenter.default.publisher(for: .deviceDidShake)) { _ in
+                action()
+            }
+    }
+}
+
+extension View {
+    func onShake(perform action: @escaping () -> Void) -> some View {
+        modifier(ShakeDetector(action: action))
+    }
+}
+
 @main
 struct MealPlannerApp: App {
     let modelContainer: ModelContainer
     @StateObject private var appState = AppState()
     @Environment(\.scenePhase) private var scenePhase
+    @State private var showShakeFeedback = false
     
     init() {
         do {
@@ -44,6 +76,12 @@ struct MealPlannerApp: App {
         WindowGroup {
             ContentView()
                 .environmentObject(appState)
+                .onShake {
+                    showShakeFeedback = true
+                }
+                .sheet(isPresented: $showShakeFeedback) {
+                    FeedbackView(currentScreen: "Shake Gesture")
+                }
         }
         .modelContainer(modelContainer)
         .onChange(of: scenePhase) { _, newPhase in

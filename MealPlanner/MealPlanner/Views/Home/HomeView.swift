@@ -56,6 +56,29 @@ struct HomeView: View {
                     // Week days header
                     weekDaysHeader
 
+                    // Clear Week button
+                    if hasMealsThisWeek {
+                        HStack {
+                            Spacer()
+                            Button {
+                                showClearWeekAlert = true
+                            } label: {
+                                HStack(spacing: MPSpacing.xs) {
+                                    Image(systemName: "xmark.circle.fill")
+                                    Text("Clear Week")
+                                }
+                                .font(.mpCaption)
+                                .foregroundStyle(Color.mpError)
+                                .padding(.horizontal, MPSpacing.md)
+                                .padding(.vertical, MPSpacing.xs)
+                                .background(Color.mpError.opacity(0.1))
+                                .clipShape(Capsule())
+                            }
+                            .padding(.trailing, MPSpacing.md)
+                            .padding(.top, MPSpacing.sm)
+                        }
+                    }
+
                     // Days list or empty state
                     if hasMealsThisWeek {
                         ScrollView {
@@ -105,17 +128,6 @@ struct HomeView: View {
             }
             .navigationTitle("Meal Plan")
             .toolbar {
-                if hasMealsThisWeek {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button {
-                            showClearWeekAlert = true
-                        } label: {
-                            Image(systemName: "trash")
-                                .foregroundStyle(Color.mpError)
-                        }
-                        .accessibilityLabel("Clear this week's meals")
-                    }
-                }
                 ToolbarItem(placement: .primaryAction) {
                     Menu {
                         Button {
@@ -576,17 +588,13 @@ struct QuickRecipeCard: View {
         Button(action: onSelect) {
             HStack(spacing: MPSpacing.md) {
                 // Recipe thumbnail
-                if let imageURL = recipe.imageURL {
-                    CachedAsyncImage(url: imageURL) {
-                        quickRecipePlaceholder
-                    }
-                    .frame(width: 70, height: 70)
-                    .clipShape(RoundedRectangle(cornerRadius: MPCornerRadius.small))
-                    .onTapGesture {
-                        showImageViewer = true
-                    }
-                } else {
+                CachedAsyncImage(url: recipe.imageURL ?? RecipeImageURLs.getImageURL(for: recipe.title, cuisine: recipe.cuisineType)) {
                     quickRecipePlaceholder
+                }
+                .frame(width: 70, height: 70)
+                .clipShape(RoundedRectangle(cornerRadius: MPCornerRadius.small))
+                .onTapGesture {
+                    showImageViewer = true
                 }
 
                 VStack(alignment: .leading, spacing: MPSpacing.sm) {
@@ -638,9 +646,10 @@ struct QuickRecipeCard: View {
         }
         .buttonStyle(.plain)
         .fullScreenCover(isPresented: $showImageViewer) {
-            if let imageURL = recipe.imageURL {
-                RecipeImageViewer(imageURL: imageURL, recipeTitle: recipe.title)
-            }
+            RecipeImageViewer(
+                imageURL: recipe.imageURL ?? RecipeImageURLs.getImageURL(for: recipe.title, cuisine: recipe.cuisineType),
+                recipeTitle: recipe.title
+            )
         }
     }
 

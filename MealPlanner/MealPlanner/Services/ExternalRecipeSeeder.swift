@@ -337,7 +337,7 @@ struct ExternalRecipeSeeder {
         // ═══════════════════════════════════════════════════════════════
         seeds.append(makeSimpleRecipe(
             id: "seed_ind_1", title: "Butter Chicken", description: "Creamy tomato curry with tender chicken.",
-            image: "https://www.themealdb.com/images/media/meals/uyqoup1511645802.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .indian,
+            image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800", source: "TheMealDB", sourceType: .mealDB, cuisine: .indian,
             dietary: [.none], prepMinutes: 20, cookMinutes: 30, servings: 4,
             calories: 490, protein: 32.0, carbs: 12.0, fat: 28.0,
             instructions: ["Marinate chicken in yogurt and spices.", "Cook chicken until golden.", "Simmer sauce with butter, tomato puree, and cream.", "Combine chicken with sauce and serve."],
@@ -345,7 +345,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_ind_2", title: "Palak Paneer", description: "Cottage cheese cubes in spinach gravy.",
-            image: "https://www.themealdb.com/images/media/meals/rvypvv1511257635.jpg", source: "Local", sourceType: .userCreated, cuisine: .indian,
+            image: "https://images.unsplash.com/photo-1618449840665-9ed506d73a34?w=800", source: "Local", sourceType: .userCreated, cuisine: .indian,
             dietary: [.vegetarian], prepMinutes: 15, cookMinutes: 25, servings: 4,
             calories: 320, protein: 18.0, carbs: 10.0, fat: 22.0,
             instructions: ["Blanch spinach and blend smooth.", "Fry paneer cubes until golden.", "Cook spices, add spinach puree.", "Add paneer and simmer."],
@@ -430,7 +430,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_it_2", title: "Margherita Pizza", description: "Simple pizza with basil and mozzarella.",
-            image: "https://www.themealdb.com/images/media/meals/x0lk931587261296.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .italian,
+            image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800", source: "TheMealDB", sourceType: .mealDB, cuisine: .italian,
             dietary: [.vegetarian], prepMinutes: 20, cookMinutes: 15, servings: 4,
             calories: 350, protein: 14.0, carbs: 42.0, fat: 14.0,
             instructions: ["Prepare and stretch dough.", "Spread tomato sauce evenly.", "Add mozzarella and basil leaves.", "Bake at high heat until bubbly."],
@@ -438,7 +438,7 @@ struct ExternalRecipeSeeder {
         ))
         seeds.append(makeSimpleRecipe(
             id: "seed_it_3", title: "Mushroom Risotto", description: "Creamy rice with mushrooms.",
-            image: "https://www.themealdb.com/images/media/meals/xxrxxr1511815771.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .italian,
+            image: "https://images.unsplash.com/photo-1595295333158-4742f28fbd85?w=800", source: "TheMealDB", sourceType: .mealDB, cuisine: .italian,
             dietary: [.vegetarian], prepMinutes: 10, cookMinutes: 30, servings: 4,
             calories: 420, protein: 12.0, carbs: 54.0, fat: 16.0,
             instructions: ["Sauté onions and arborio rice.", "Add broth gradually, stirring.", "Stir in mushrooms and cheese.", "Finish with butter and season."],
@@ -466,7 +466,7 @@ struct ExternalRecipeSeeder {
         // ═══════════════════════════════════════════════════════════════
         seeds.append(makeSimpleRecipe(
             id: "seed_mex_1", title: "Chicken Fajitas", description: "Sizzling chicken with peppers.",
-            image: "https://www.themealdb.com/images/media/meals/vwyuut1468572010.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .mexican,
+            image: "https://images.unsplash.com/photo-1611250188496-e966043a0629?w=800", source: "TheMealDB", sourceType: .mealDB, cuisine: .mexican,
             dietary: [.none], prepMinutes: 15, cookMinutes: 15, servings: 4,
             calories: 380, protein: 30.0, carbs: 32.0, fat: 12.0,
             instructions: ["Slice chicken and peppers.", "Season with cumin and chili.", "Sear in hot pan until charred.", "Serve with warm tortillas."],
@@ -510,7 +510,7 @@ struct ExternalRecipeSeeder {
         // ═══════════════════════════════════════════════════════════════
         seeds.append(makeSimpleRecipe(
             id: "seed_us_1", title: "Classic Burger", description: "Juicy beef burger with cheese.",
-            image: "https://www.themealdb.com/images/media/meals/vyrtsp1511723027.jpg", source: "TheMealDB", sourceType: .mealDB, cuisine: .american,
+            image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800", source: "TheMealDB", sourceType: .mealDB, cuisine: .american,
             dietary: [.none], prepMinutes: 10, cookMinutes: 12, servings: 4,
             calories: 550, protein: 32.0, carbs: 36.0, fat: 28.0,
             instructions: ["Form beef into patties and season.", "Grill to preferred doneness.", "Toast buns on the grill.", "Assemble with lettuce, tomato, cheese."],

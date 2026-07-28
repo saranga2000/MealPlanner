@@ -622,8 +622,30 @@ final class MealPlanGeneratorService {
     }
 
     // Real dish names per cuisine used when the hand-curated template pool is too small.
-    private static let dishNames: [CuisineType: [String: [(name: String, desc: String)]]] = [
-        .indian: [
+    // Built lazily per-cuisine to avoid stack overflow from a single massive dictionary literal.
+    private static var dishNames: [CuisineType: [String: [(name: String, desc: String)]]] {
+        var result: [CuisineType: [String: [(name: String, desc: String)]]] = [:]
+        for cuisine in CuisineType.allCases {
+            result[cuisine] = dishNamesForCuisine(cuisine)
+        }
+        return result
+    }
+    private static func dishNamesForCuisine(_ cuisine: CuisineType) -> [String: [(name: String, desc: String)]] {
+        switch cuisine {
+        case .indian: return indianDishNames
+        case .italian: return italianDishNames
+        case .mexican: return mexicanDishNames
+        case .american: return americanDishNames
+        case .thai: return thaiDishNames
+        case .japanese: return japaneseDishNames
+        case .chinese: return chineseDishNames
+        case .korean: return koreanDishNames
+        case .mediterranean: return mediterraneanDishNames
+        case .french: return frenchDishNames
+        case .middleEastern: return middleEasternDishNames
+        }
+    }
+    private static let indianDishNames: [String: [(name: String, desc: String)]] = [
             "Lunch": [
                 ("Aloo Gobi", "Potato and cauliflower dry curry with turmeric"),
                 ("Rajma Masala", "Red kidney bean curry in tomato gravy"),
@@ -690,8 +712,8 @@ final class MealPlanGeneratorService {
                 ("Moong Dal Cheela", "Lentil crepe with paneer filling"),
                 ("Curd Rice", "Tempered yogurt rice"),
             ],
-        ],
-        .italian: [
+        ]
+    private static let italianDishNames: [String: [(name: String, desc: String)]] = [
             "Lunch": [
                 ("Pasta Primavera", "Penne with seasonal spring vegetables"),
                 ("Margherita Pizza", "Classic tomato, mozzarella, and basil pizza"),
@@ -758,8 +780,8 @@ final class MealPlanGeneratorService {
                 ("Focaccia with Olive Oil", "Warm focaccia with herbs"),
                 ("Prosciutto and Melon", "Cured ham with fresh cantaloupe"),
             ],
-        ],
-        .mexican: [
+        ]
+    private static let mexicanDishNames: [String: [(name: String, desc: String)]] = [
             "Lunch": [
                 ("Black Bean Tacos", "Soft tacos with seasoned black beans"),
                 ("Chicken Quesadilla", "Grilled tortilla with chicken and cheese"),
@@ -826,8 +848,8 @@ final class MealPlanGeneratorService {
                 ("Pan de Muerto", "Traditional sweet bread"),
                 ("Fruit with Chamoy", "Fresh fruit with chili-lime sauce"),
             ],
-        ],
-        .chinese: [
+        ]
+    private static let chineseDishNames: [String: [(name: String, desc: String)]] = [
             "Lunch": [
                 ("Vegetable Fried Rice", "Wok-fried rice with mixed vegetables"),
                 ("Kung Pao Tofu", "Spicy tofu with peanuts and chili"),
@@ -894,8 +916,8 @@ final class MealPlanGeneratorService {
                 ("Mantou", "Steamed plain flour buns"),
                 ("Dim Sum Platter", "Assorted steamed dumplings"),
             ],
-        ],
-        .thai: [
+        ]
+    private static let thaiDishNames: [String: [(name: String, desc: String)]] = [
             "Lunch": [
                 ("Pad Thai", "Stir-fried rice noodles with tamarind sauce"),
                 ("Green Papaya Salad", "Spicy shredded papaya with lime"),
@@ -962,8 +984,8 @@ final class MealPlanGeneratorService {
                 ("Sweet Roti", "Pan-fried flatbread with sugar"),
                 ("Thai Coffee with Toast", "Strong Thai coffee with buttered toast"),
             ],
-        ],
-        .japanese: [
+        ]
+    private static let japaneseDishNames: [String: [(name: String, desc: String)]] = [
             "Lunch": [
                 ("Vegetable Tempura", "Lightly battered and fried vegetables"),
                 ("Sushi Rolls", "Vegetable maki rolls with rice"),
@@ -1030,8 +1052,8 @@ final class MealPlanGeneratorService {
                 ("Furikake Rice", "Rice with seasoning flakes"),
                 ("Yakimo", "Roasted Japanese sweet potato"),
             ],
-        ],
-        .korean: [
+        ]
+    private static let koreanDishNames: [String: [(name: String, desc: String)]] = [
             "Lunch": [
                 ("Bibimbap", "Mixed rice with vegetables and gochujang"),
                 ("Japchae", "Stir-fried glass noodles with vegetables"),
@@ -1098,8 +1120,8 @@ final class MealPlanGeneratorService {
                 ("Bori Cha with Rice", "Barley tea with steamed rice"),
                 ("Mandu Guk", "Dumpling soup"),
             ],
-        ],
-        .mediterranean: [
+        ]
+    private static let mediterraneanDishNames: [String: [(name: String, desc: String)]] = [
             "Lunch": [
                 ("Falafel Bowl", "Crispy chickpea fritters with tahini"),
                 ("Greek Salad", "Fresh salad with feta and olives"),
@@ -1166,8 +1188,8 @@ final class MealPlanGeneratorService {
                 ("Khobz", "Moroccan semolina bread"),
                 ("Fig and Ricotta Toast", "Toast with fresh figs and ricotta"),
             ],
-        ],
-        .american: [
+        ]
+    private static let americanDishNames: [String: [(name: String, desc: String)]] = [
             "Lunch": [
                 ("Veggie Burger", "Plant-based patty with all the fixings"),
                 ("Caesar Salad", "Romaine with parmesan and croutons"),
@@ -1234,8 +1256,8 @@ final class MealPlanGeneratorService {
                 ("Banana Bread", "Warm sliced banana bread with butter"),
                 ("Steel-Cut Oats", "Slow-cooked oats with brown sugar"),
             ],
-        ],
-        .french: [
+        ]
+    private static let frenchDishNames: [String: [(name: String, desc: String)]] = [
             "Lunch": [
                 ("Ratatouille", "Provençal vegetable stew"),
                 ("Croque Monsieur", "Grilled ham and cheese sandwich"),
@@ -1302,8 +1324,8 @@ final class MealPlanGeneratorService {
                 ("Cannelés", "Caramelized custard cakes from Bordeaux"),
                 ("Gâteau Basque", "Basque custard-filled cake"),
             ],
-        ],
-        .middleEastern: [
+        ]
+    private static let middleEasternDishNames: [String: [(name: String, desc: String)]] = [
             "Lunch": [
                 ("Falafel Wrap", "Chickpea fritters in pita with tahini"),
                 ("Shakshuka", "Eggs poached in spiced tomato sauce"),
@@ -1370,13 +1392,12 @@ final class MealPlanGeneratorService {
                 ("Bourekas", "Flaky cheese-filled pastry"),
                 ("Arabian Coffee with Dates", "Cardamom coffee with dates"),
             ],
-        ],
-    ]
+        ]
 
     static func generatePlaceholderTemplates(count: Int, cuisine: CuisineType, mealType: MealType, dietary: [DietaryType], startIndex: Int = 1) -> [RecipeTemplate] {
         let safeIngredients = baseIngredients(for: dietary)
         let mealKey = mealType.rawValue
-        let pool = dishNames[cuisine]?[mealKey] ?? []
+        let pool = dishNamesForCuisine(cuisine)[mealKey] ?? []
 
         return (0..<count).map { offset in
             let index = (startIndex - 1 + offset) % max(pool.count, 1)
