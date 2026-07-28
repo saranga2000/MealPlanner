@@ -1609,6 +1609,11 @@ final class MealPlanGeneratorService {
             var s = available * 5 - missing * 2
             if favoriteTitles.contains(lower) { s += 20 }
             s -= (usageCounts[lower] ?? 0) * 3
+            // Favor everyday/home-cooking recipes (~2/3 of plan)
+            // Everyday = quick prep, moderate calories, simple ingredients
+            if recipe.prepTimeMinutes + recipe.cookTimeMinutes <= 45 { s += 10 }
+            if let cal = recipe.caloriesPerServing, cal <= 400 { s += 8 }
+            if recipe.id.hasPrefix("seed_ev_") { s += 15 }  // explicit everyday tag
             return s
         }
 

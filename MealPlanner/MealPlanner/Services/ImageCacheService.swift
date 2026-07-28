@@ -209,6 +209,11 @@ struct RecipeImageURLs {
         "dhokla":              "https://images.unsplash.com/photo-1630383249896-424e482df921?w=800",
         "moong dal cheela":    "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=800",
         "curd rice":           "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800",
+        "rasam":               "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800",
+        "pappu":               "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800",
+        "khichdi":             "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800",
+        "moong dal":           "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800",
+        "aloo sabzi":          "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800",
 
         // ── Italian ─────────────────────────────────────────────
         "spaghetti carbonara": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800",
@@ -281,6 +286,10 @@ struct RecipeImageURLs {
         "elote":               "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=800",
         "chorizo":             "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800",
         "empanadas":           "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800",
+        "arroz con frijoles":  "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800",
+        "sopa de fideo":       "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",
+        "refried beans":       "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=800",
+        "mexican rice":        "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800",
 
         // ── Chinese ─────────────────────────────────────────────
         "fried rice":          "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800",
@@ -341,6 +350,12 @@ struct RecipeImageURLs {
         "moo ping":            "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800",
         "jok":                 "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",
         "thai omelette":       "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800",
+        "khao tom":            "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",
+        "pad pak":             "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800",
+        "tom jeud":            "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",
+        "kai jeow":            "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800",
+        "tod man":             "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=800",
+        "khao pad":            "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800",
 
         // ── Japanese ────────────────────────────────────────────
         "sushi":               "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800",
@@ -369,6 +384,12 @@ struct RecipeImageURLs {
         "matcha":              "https://images.unsplash.com/photo-1590301157890-4810ed352733?w=800",
         "japanese pancakes":   "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=800",
         "miso-glazed":         "https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?w=800",
+        "yasai itame":         "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800",
+        "zosui":               "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",
+        "ochazuke":            "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800",
+        "natto":               "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800",
+        "tamago kake gohan":   "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800",
+        "yaki udon":           "https://images.unsplash.com/photo-1618841557871-b4664fbf0cb3?w=800",
 
         // ── Korean ──────────────────────────────────────────────
         "bibimbap":            "https://images.unsplash.com/photo-1590301157890-4810ed352733?w=800",
@@ -395,6 +416,12 @@ struct RecipeImageURLs {
         "bossam":              "https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=800",
         "juk":                 "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",
         "naengmyeon":          "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800",
+        "kongnamul":           "https://images.unsplash.com/photo-1583224964978-2257b960c3d3?w=800",
+        "miyeok":              "https://images.unsplash.com/photo-1583224964978-2257b960c3d3?w=800",
+        "gyeran-bap":          "https://images.unsplash.com/photo-1590301157890-4810ed352733?w=800",
+        "gyeran-mari":         "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800",
+        "hobak-juk":           "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",
+        "hobak":               "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",
 
         // ── Mediterranean / Greek ───────────────────────────────
         "falafel":             "https://images.unsplash.com/photo-1593001872095-7d5b3868fb1d?w=800",
@@ -423,6 +450,10 @@ struct RecipeImageURLs {
         "lamb chops":          "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800",
         "greek yogurt":        "https://images.unsplash.com/photo-1517673400267-0251440c45dc?w=800",
         "bourekas":            "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=800",
+        "lentil soup":         "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",
+        "white bean stew":     "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",
+        "baked eggs":          "https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=800",
+        "roasted vegetables":  "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800",
 
         // ── American ────────────────────────────────────────────
         "burger":              "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800",
@@ -464,6 +495,11 @@ struct RecipeImageURLs {
         "jambalaya":           "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800",
         "poke bowl":           "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800",
         "fish and chips":      "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=800",
+        "overnight oats":      "https://images.unsplash.com/photo-1517673400267-0251440c45dc?w=800",
+        "tuna salad":          "https://images.unsplash.com/photo-1553909489-cd47e0907980?w=800",
+        "baked potato":        "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800",
+        "sheet pan":           "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=800",
+        "tomato soup":         "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",
 
         // ── French ──────────────────────────────────────────────
         "ratatouille":         "https://images.unsplash.com/photo-1572453800999-e8d2d1589b7c?w=800",
@@ -489,6 +525,9 @@ struct RecipeImageURLs {
         "clafoutis":           "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800",
         "poulet rôti":         "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=800",
         "baguette":            "https://images.unsplash.com/photo-1574484284002-952d92456975?w=800",
+        "potage":              "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",
+        "pan bagnat":          "https://images.unsplash.com/photo-1553909489-cd47e0907980?w=800",
+        "salade niçoise":      "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800",
 
         // ── Middle Eastern ──────────────────────────────────────
         "lamb tagine":         "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800",
@@ -509,6 +548,11 @@ struct RecipeImageURLs {
         "simit":               "https://images.unsplash.com/photo-1574484284002-952d92456975?w=800",
         "knafeh":              "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800",
         "shish kebab":         "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800",
+        "shorbet adas":        "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",
+        "shorbet":             "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800",
+        "mujaddara":           "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800",
+        "koshari":             "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800",
+        "couscous":            "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800",
 
         // ── Generic categories ──────────────────────────────────
         "curry":               "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800",
