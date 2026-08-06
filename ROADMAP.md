@@ -48,10 +48,13 @@ Free tier ships and is marketed before Phase 2 begins. Revenue milestone (~$1,00
 
 ## Not Scheduled / Future Consideration
 
-- DoorDash affiliate API (needs research before committing)
-- Recipe photo/OCR import (scan a physical recipe card to create a recipe)
-- Android or web client (requires a custom backend, separate project)
-- Europe/Japan localization and market entry
-- Voice input for ingredients
-- YouTube cooking video integration
-- Instacart in-app checkout (vs. current redirect-to-Instacart flow)
+Priority: P0 = blocker, can't ship without | P1 = necessary functionality | P2 = good to have. Everything below is P2 by default (that's why it's not scheduled) unless noted otherwise.
+
+- [P2] DoorDash affiliate API (needs research before committing)
+- [P2] Recipe photo/OCR import (scan a physical recipe card to create a recipe)
+- [P2] Android or web client (requires a custom backend, separate project)
+- [P2] Europe/Japan localization and market entry
+- [P2] Voice input for ingredients
+- [P2] YouTube cooking video integration
+- [P2] Instacart in-app checkout (vs. current redirect-to-Instacart flow)
+- [P2] Tabular/flowchart recipe view ("Tabular Recipe Notation" / Cooking for Engineers format — ingredients as rows, process steps as merging columns). Prototyped the visual concept; decided against building it as the default recipe view: the creator (Michael Chu) still hand-codes every one after 20+ years, it loses step nuance/technique notes, breaks down on recipes with sub-recipes or reused ingredients, and the target audience here isn't the format's native "engineer" audience. If revisited, scope it as an opt-in view for a small hand-picked set of simple recipes, not a generator for the full recipe library (current `Recipe.instructions`/`Recipe.ingredients` data model has no merge-graph structure to auto-generate from anyway).
